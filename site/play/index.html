@@ -65,7 +65,10 @@
     padding: 9px 12px;
     min-height: 58px;
   }
-  #result { margin: 0 auto 0 0; }
+  .outcome { margin-right: auto; }
+  .outcome p { margin: 0; }
+  .save-status { color: var(--muted); font-size: 14px; }
+  .save-status button { margin-left: 8px; padding: 1px 8px; font-size: 14px; }
   button {
     background: #fff;
     border: 1px solid #cbd5e1;
@@ -118,7 +121,7 @@
   .wt-num { margin-right: 7px; color: #9ca3af; font-variant-numeric: tabular-nums; }
   [aria-current] > .wt-num { color: inherit; }
 
-  .wt-cards { display: grid; padding: 26px 0 24px; }
+  .wt-cards { display: grid; padding: 22px 0 20px; }
   .wt-card {
     grid-area: 1 / 1;
     display: grid;
@@ -180,6 +183,77 @@
   .wt-times td { padding-left: 16px; font-size: 26px; font-weight: 700; text-align: right; white-space: nowrap; }
   .wt-times .wt-you > * { color: var(--accent); border-bottom: 0; }
   .wt-times .wt-you td.is-empty { color: var(--muted); font-size: 15px; font-weight: 500; }
+  .wt-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+  /* Lap saving: the same two columns as the cards above. */
+  .wt-save {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 10px 40px;
+    padding: 12px 0 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .wt-save[hidden], .no-keyboard .wt-save { display: none; }
+  .wt-save p { margin: 0; }
+  .wt-name { display: block; margin-bottom: 4px; font-weight: 600; }
+  .wt-save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .wt-save-row input[type="text"] {
+    flex: 1 1 160px;
+    min-width: 0;
+    max-width: 240px;
+    padding: 5px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .wt-save input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
+  .wt-save-row input[aria-invalid="true"] { border-color: #b91c1c; }
+  .wt-name-error { margin-top: 4px; color: #b91c1c; }
+  .wt-name-error:empty { display: none; }
+  .wt-check { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
+  .wt-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+  .wt-save-note { color: #4b5563; }
+  .wt-details { margin-top: 4px; color: #4b5563; }
+  .wt-details summary { width: max-content; color: var(--accent); cursor: pointer; }
+  .wt-details p { margin-top: 4px; }
+
+  /* ===== Leaderboard below the game ===== */
+  .leaderboard { margin-top: 40px; }
+  .leaderboard[hidden] { display: none; }
+  .leaderboard h2 { margin: 0 0 4px; font-size: 23px; line-height: 1.3; }
+  .lb-intro { color: var(--muted); }
+  .lb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lb-table th, .lb-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+  .lb-table thead th { color: var(--muted); font-size: 14px; font-weight: 600; border-bottom-color: #cbd5e1; }
+  .lb-table tbody th { font-weight: 500; overflow-wrap: break-word; }
+  .lb-table .lb-num { text-align: right; white-space: nowrap; }
+  .lb-table .lb-rank { width: 3.5em; color: var(--muted); }
+  .lb-table .lb-time { font-weight: 650; }
+  .lb-robot > * { background: var(--panel); color: #4b5563; }
+  .lb-robot small { display: block; color: var(--muted); font-size: 13px; }
+  .lb-you > * { color: var(--accent); }
+  .lb-you th { font-weight: 650; }
+  .lb-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    border: 1px solid #d6e0f5;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    vertical-align: 1px;
+  }
+  .lb-short { display: none; }
+  .lb-state, .lb-total { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .lb-state:empty, .lb-total:empty { display: none; }
 
   .wt-footer {
     display: flex;
@@ -187,7 +261,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 14px 24px;
-    padding: 16px 0 18px;
+    padding: 14px 0 16px;
     border-top: 1px solid var(--rule);
   }
   .wt-footer p { margin: 0; }
@@ -246,6 +320,13 @@
     .wt-text h2, .wt-error h2 { font-size: 20px; }
     .wt-laps { gap: 14px; }
     .wt-times td { font-size: 22px; }
+    .wt-save { grid-template-columns: minmax(0, 1fr); }
+    .lb-table th, .lb-table td { padding: 7px 4px; font-size: 15px; }
+    .lb-table thead th { font-size: 13px; }
+    .lb-table .lb-rank { width: 1.8em; }
+    .lb-table .lb-date, .lb-long { display: none; }
+    .lb-short { display: inline; }
+    .lb-robot th { font-size: 14px; }
   }
 </style>
 <noscript><style>.wt-progress, .wt-actions { display: none; }</style></noscript>
@@ -386,7 +467,7 @@
               <div class="wt-text">
                 <h2 id="wt-robots">Two of my robot cars set these times</h2>
                 <p>In the whitepaper, my robot cars drove new laps like yours, scored the same way. Try a lap and see how you compare.</p>
-                <p><a href="../">Read how the robots learned</a></p>
+                <p class="wt-links"><a href="../">Read how the robots learned</a><a href="#leaderboard" id="wt-leaderboard-link" hidden>Leaderboard</a></p>
               </div>
               <div class="wt-figure">
                 <table class="wt-times">
@@ -409,6 +490,24 @@
                 <svg class="wt-keys" viewBox="0 0 340 192" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes. A or left arrow steers left. D or right arrow steers right. R starts a new race."><use href="#wt-keyboard"/></svg>
               </div>
             </section>
+          </div>
+
+          <div class="wt-save" id="wt-save" hidden>
+            <div>
+              <label class="wt-name" for="wt-nickname">Name for the leaderboard (optional)</label>
+              <div class="wt-save-row">
+                <input id="wt-nickname" type="text" maxlength="40" autocomplete="nickname" spellcheck="false" aria-describedby="wt-name-error">
+                <label class="wt-check"><input type="checkbox" id="wt-save-laps" checked> Save my laps</label>
+              </div>
+              <p class="wt-name-error" id="wt-name-error" aria-live="polite"></p>
+            </div>
+            <div>
+              <p class="wt-save-note">Laps you drive are saved: the lap's conditions, your steering and pedal inputs, and the result. I use them to study how people drive and to show a leaderboard.</p>
+              <details class="wt-details">
+                <summary>What is saved</summary>
+                <p>The lap, the name if you give one, and a scrambled (hashed) form of your IP address, used only to limit spam. There are no cookies and no account. Names and times on the leaderboard are public. This browser remembers your name and your choice.</p>
+              </details>
+            </div>
           </div>
 
           <div class="wt-footer">
@@ -436,7 +535,10 @@
       </section>
     </div>
     <div class="actions">
-      <p id="result" role="status"></p>
+      <div class="outcome">
+        <p id="result" role="status"></p>
+        <p class="save-status" id="save-status" role="status"></p>
+      </div>
       <button id="how-to-play" class="text-button" type="button" hidden>How to play</button>
       <button id="restart" type="button" disabled>New race</button>
       <button id="download" type="button" disabled>Download this lap</button>
@@ -445,12 +547,37 @@
 
   <p class="scoring">Adjusted time adds 3 seconds per cone hit and 1 second per second off track.</p>
   <p class="benchmarks">The weight-edited car ran 71 seconds a lap against 44 for the RL car, penalties included.</p>
+
+  <section class="leaderboard" id="leaderboard" aria-labelledby="leaderboard-title" hidden>
+    <h2 id="leaderboard-title">Leaderboard</h2>
+    <p class="lb-intro">The fastest finished laps, one per name, with two of my robot cars for comparison.</p>
+    <table class="lb-table">
+      <thead>
+        <tr>
+          <th scope="col" class="lb-rank">Rank</th>
+          <th scope="col">Name</th>
+          <th scope="col" class="lb-num"><span class="lb-long">Adjusted time</span><span class="lb-short">Time</span></th>
+          <th scope="col" class="lb-num">Cones<span class="lb-long"> hit</span></th>
+          <th scope="col" class="lb-num">Off track</th>
+          <th scope="col" class="lb-num lb-date">Date</th>
+        </tr>
+      </thead>
+      <tbody id="lb-rows"></tbody>
+    </table>
+    <p class="lb-state" id="lb-state" role="status"></p>
+    <p class="lb-total" id="lb-total"></p>
+  </section>
 </main>
 
 <script type="module">
+// Base URL of the leaderboard Worker (see leaderboard/README.md). Empty turns lap saving and the leaderboard off.
+const LEADERBOARD_URL = "https://apex-leaderboard.kumar-adarsh.workers.dev";
 const indexURL = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 const query = new URLSearchParams(location.search);
 const autodrive = query.get("autodrive") === "1";
+const leaderboardBase = chooseLeaderboardBase();
+// Autodrive laps are never saved.
+const savingAvailable = Boolean(leaderboardBase) && !autodrive;
 const status = window.apexStatus = {
   stage: "runtime", loadSeconds: 0, fps: 0, stepMsMean: 0, stepMsP95: 0, error: null,
 };
@@ -477,6 +604,14 @@ const startButton = document.querySelector("#wt-start");
 const stageLabel = document.querySelector("#wt-stage");
 const elapsedLabel = document.querySelector("#wt-elapsed");
 const note = document.querySelector("#wt-note");
+const nicknameInput = document.querySelector("#wt-nickname");
+const nicknameError = document.querySelector("#wt-name-error");
+const saveToggle = document.querySelector("#wt-save-laps");
+const saveStatus = document.querySelector("#save-status");
+const leaderboard = document.querySelector("#leaderboard");
+const leaderboardRows = document.querySelector("#lb-rows");
+const leaderboardState = document.querySelector("#lb-state");
+const leaderboardTotal = document.querySelector("#lb-total");
 
 const PHYSICS_MS = 20;
 const RASTER_SCALE = 10;
@@ -493,6 +628,16 @@ const LOAD_STAGES = new Map([
 ]);
 const CARD_SECONDS = 12;
 const SEEN_KEY = "apex-walkthrough-seen";
+const NICKNAME_KEY = "apex-nickname";
+const SAVE_KEY = "apex-save-laps";
+const BEST_KEY = "apex-best-saved-lap";
+// The Worker's nickname rule, applied after the same whitespace clean-up.
+const NICKNAME_RULE = /^[\p{L}\p{Nd} _-]{2,20}$/u;
+// Per-lap averages from the whitepaper's comparison of methods.
+const ROBOTS = [
+  { name: "The reinforcement learning car", time: 44.5 },
+  { name: "The car whose weights an AI model edited", time: 71.1 },
+];
 const noKeyboard = matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const held = new Set();
@@ -514,6 +659,11 @@ let stepTimes = [];
 let loaded = false;
 let playing = false;
 let bestLap = null;
+let bestLapRank = null;
+let bestSavedLap = readStoredJson(BEST_KEY);
+let finishedLaps = null;
+let saveAttempt = 0;
+const savedLaps = new WeakSet();
 let currentCard = 0;
 let autoAdvance = !reducedMotion.matches;
 let advanceTimer = null;
@@ -706,6 +856,7 @@ function retainLap() {
   if (!serialized) return;
   window.apexLastLap = JSON.parse(serialized);
   download.disabled = false;
+  saveLap(window.apexLastLap);
 }
 
 function finishRace() {
@@ -796,23 +947,31 @@ function animate(now) {
   }
 }
 
+function readStored(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function readStoredJson(key) {
+  try {
+    return JSON.parse(readStored(key));
+  } catch {
+    return null;
+  }
+}
+
+function store(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Private browsing can refuse storage; the page then forgets between visits.
+  }
+}
+
 // Walkthrough: explains the game while Python loads, then holds the race until the visitor starts it.
-
-function hasSeenWalkthrough() {
-  try {
-    return localStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function rememberWalkthrough() {
-  try {
-    localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Private browsing can refuse storage; the full walkthrough then shows again next time.
-  }
-}
 
 function setMode(mode) {
   walkthrough.dataset.mode = mode;
@@ -859,7 +1018,11 @@ function showReady() {
 
 function beginDriving() {
   if (!loaded || playing || status.stage === "error") return;
-  if (!autodrive) rememberWalkthrough();
+  if (savingAvailable && saveToggle.checked && !checkNickname()) {
+    nicknameInput.focus();
+    return;
+  }
+  if (!autodrive) store(SEEN_KEY, "1");
   clearTimeout(advanceTimer);
   walkthrough.hidden = true;
   howToPlay.hidden = false;
@@ -885,10 +1048,213 @@ function openHowToPlay() {
 
 function showBestLap(seconds) {
   bestLap = seconds;
-  const cell = document.querySelector("#wt-you-time");
-  cell.textContent = `${seconds.toFixed(1)} s`;
-  cell.classList.remove("is-empty");
-  document.querySelector("#wt-you-note").textContent = "Your best finished lap so far.";
+  bestLapRank = null;
+  updateYouRow();
+}
+
+function updateYouRow() {
+  const timeCell = document.querySelector("#wt-you-time");
+  timeCell.textContent = `${bestLap.toFixed(1)} s`;
+  timeCell.classList.remove("is-empty");
+  let text = "Your best finished lap so far.";
+  if (bestLapRank) {
+    const { rank, of } = bestLapRank;
+    text += of ? ` Ranked #${rank} of ${formatCount(of)} finished laps.` : ` Ranked #${rank}.`;
+  }
+  document.querySelector("#wt-you-note").textContent = text;
+}
+
+// Lap saving and the leaderboard. Everything here is off when there is no leaderboard URL.
+
+function chooseLeaderboardBase() {
+  // Test hook: ?lb=<url> points the page at a local leaderboard server. Only localhost URLs are accepted.
+  const override = query.get("lb");
+  if (override) {
+    try {
+      const url = new URL(override);
+      if (["localhost", "127.0.0.1"].includes(url.hostname) && ["http:", "https:"].includes(url.protocol)) {
+        return url.href.replace(/\/+$/, "");
+      }
+    } catch {
+      // Not a URL: fall back to the configured one.
+    }
+  }
+  return LEADERBOARD_URL.replace(/\/+$/, "");
+}
+
+function cleanNickname() {
+  return nicknameInput.value.normalize("NFC").trim().replace(/\s+/gu, " ");
+}
+
+function checkNickname() {
+  const nickname = cleanNickname();
+  const valid = !nickname || NICKNAME_RULE.test(nickname);
+  nicknameInput.setAttribute("aria-invalid", String(!valid));
+  nicknameError.textContent = valid ? "" : "Use 2 to 20 characters: letters, digits, spaces, underscores or hyphens.";
+  if (valid) {
+    nicknameInput.value = nickname;
+    store(NICKNAME_KEY, nickname);
+  }
+  return valid;
+}
+
+function hasDrivingInput(lap) {
+  return lap.commands.some(([steering, throttle, brake]) => steering !== 0 || throttle > 0 || brake > 0);
+}
+
+function saveLap(lap) {
+  if (!savingAvailable || !saveToggle.checked || savedLaps.has(lap) || !hasDrivingInput(lap)) return;
+  savedLaps.add(lap);
+  sendLap(lap);
+}
+
+// Runs in the background; the race never waits for the network.
+async function sendLap(lap) {
+  const attempt = ++saveAttempt;
+  const show = (...parts) => {
+    if (attempt === saveAttempt) saveStatus.replaceChildren(...parts);
+  };
+  const nickname = cleanNickname();
+  show("Saving…");
+  let saved;
+  try {
+    const response = await fetch(`${leaderboardBase}/laps`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nickname: NICKNAME_RULE.test(nickname) ? nickname : null, lap }),
+      signal: AbortSignal.timeout(15000),
+    });
+    saved = await response.json().catch(() => ({}));
+    // The Worker's own message explains refused laps (bad name, rate limit); server faults get the plain line.
+    if (!response.ok) saved = { error: response.status < 500 ? saved.error ?? "" : "" };
+  } catch {
+    saved = { error: "" };
+  }
+  if ("error" in saved) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Retry";
+    retry.addEventListener("click", () => sendLap(lap));
+    show(`Could not save this lap.${saved.error ? ` ${saved.error}` : ""}`, retry);
+    return;
+  }
+
+  const { finished, adjusted_time: adjustedTime, raw_time: rawTime } = lap.result;
+  if (finished && (!bestSavedLap || adjustedTime < bestSavedLap.adjusted_time)) {
+    bestSavedLap = { nickname: NICKNAME_RULE.test(nickname) ? nickname : "anonymous", adjusted_time: adjustedTime, raw_time: rawTime };
+    store(BEST_KEY, JSON.stringify(bestSavedLap));
+  }
+  await refreshLeaderboard();
+  if (!finished || !saved.rank) {
+    show("Saved. Only finished laps are ranked.");
+    return;
+  }
+  if (adjustedTime === bestLap) {
+    bestLapRank = { rank: saved.rank, of: finishedLaps };
+    updateYouRow();
+  }
+  show(finishedLaps
+    ? `Saved · you are #${saved.rank} of ${formatCount(finishedLaps)} finished laps`
+    : `Saved · you are #${saved.rank}`);
+}
+
+async function refreshLeaderboard() {
+  if (!leaderboardBase) return;
+  try {
+    const response = await fetch(`${leaderboardBase}/leaderboard?limit=20`, { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error(`Leaderboard returned HTTP ${response.status}`);
+    renderLeaderboard(await response.json());
+  } catch {
+    if (!leaderboardRows.dataset.loaded) leaderboardState.textContent = "The leaderboard could not load just now.";
+  }
+}
+
+function formatCount(count) {
+  return count.toLocaleString("en");
+}
+
+function formatDate(timestamp) {
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function tableCell(tag, text, className = "") {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function rowName(text, tag) {
+  const name = tableCell("th", text);
+  name.scope = "row";
+  name.append(tableCell("span", tag, "lb-tag"));
+  return name;
+}
+
+function robotRow(robot) {
+  const row = document.createElement("tr");
+  row.className = "lb-robot";
+  const name = rowName(robot.name, "Robot");
+  name.append(tableCell("small", "Average lap in my whitepaper"));
+  row.append(
+    tableCell("td", "", "lb-rank"), name, tableCell("td", `${robot.time.toFixed(1)} s`, "lb-num lb-time"),
+    tableCell("td", "", "lb-num"), tableCell("td", "", "lb-num"), tableCell("td", "", "lb-num lb-date"),
+  );
+  return row;
+}
+
+// Names come from other visitors, so they are only ever inserted as text.
+function lapRow(lap) {
+  const row = document.createElement("tr");
+  const mine = bestSavedLap && lap.nickname === bestSavedLap.nickname &&
+    lap.adjusted_time === bestSavedLap.adjusted_time && lap.raw_time === bestSavedLap.raw_time;
+  let name;
+  if (mine) {
+    row.className = "lb-you";
+    name = rowName(lap.nickname, "You");
+  } else {
+    name = tableCell("th", lap.nickname);
+    name.scope = "row";
+  }
+  row.append(
+    tableCell("td", String(lap.rank), "lb-rank"), name,
+    tableCell("td", `${lap.adjusted_time.toFixed(2)} s`, "lb-num lb-time"),
+    tableCell("td", String(lap.cones_hit), "lb-num"),
+    tableCell("td", `${lap.off_track_seconds.toFixed(1)} s`, "lb-num"),
+    tableCell("td", formatDate(lap.created_at), "lb-num lb-date"),
+  );
+  return row;
+}
+
+function renderLeaderboard({ laps, total_laps: totalLaps, finished_laps: finishedCount }) {
+  finishedLaps = finishedCount;
+  const robots = [...ROBOTS];
+  const rows = [];
+  for (const lap of laps) {
+    while (robots.length && robots[0].time < lap.adjusted_time) rows.push(robotRow(robots.shift()));
+    rows.push(lapRow(lap));
+  }
+  rows.push(...robots.map(robotRow));
+  leaderboardRows.replaceChildren(...rows);
+  leaderboardRows.dataset.loaded = "true";
+  leaderboardState.textContent = laps.length ? "" : "No finished laps yet. Yours could be the first.";
+  leaderboardTotal.textContent = totalLaps
+    ? `${formatCount(totalLaps)} ${totalLaps === 1 ? "lap" : "laps"} driven by everyone so far, ${formatCount(finishedCount)} of them finished.`
+    : "";
+}
+
+function startLeaderboard() {
+  if (!leaderboardBase) return;
+  leaderboard.hidden = false;
+  document.querySelector("#wt-leaderboard-link").hidden = false;
+  leaderboardRows.replaceChildren(...ROBOTS.map(robotRow));
+  leaderboardState.textContent = "Loading the leaderboard…";
+  refreshLeaderboard();
+  if (!savingAvailable) return;
+  document.querySelector("#wt-save").hidden = false;
+  nicknameInput.value = readStored(NICKNAME_KEY) ?? "";
+  saveToggle.checked = readStored(SAVE_KEY) !== "0";
 }
 
 function showError() {
@@ -920,7 +1286,16 @@ window.addEventListener("keydown", event => {
 window.addEventListener("keydown", event => {
   const mode = walkthrough.dataset.mode;
   if (walkthrough.hidden || mode === "error" || event.altKey || event.ctrlKey || event.metaKey) return;
-  const onControl = event.target instanceof Element && event.target.closest("button, a");
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest("input")) {
+    // Typing a name never moves the cards; Enter in the name field starts driving like a form.
+    if (event.key === "Enter" && target === nicknameInput && !startButton.disabled) {
+      event.preventDefault();
+      beginDriving();
+    }
+    return;
+  }
+  const onControl = target?.closest("button, a, summary");
   if ((event.key === "ArrowRight" || event.key === "ArrowLeft") && mode === "full") {
     event.preventDefault();
     showCard(currentCard + (event.key === "ArrowRight" ? 1 : -1), { manual: true });
@@ -966,6 +1341,11 @@ document.querySelector("#wt-show-all").addEventListener("click", () => {
   stepButtons[0].focus();
 });
 document.querySelector("#wt-retry").addEventListener("click", () => location.reload());
+nicknameInput.addEventListener("change", checkNickname);
+nicknameInput.addEventListener("input", () => {
+  if (nicknameInput.getAttribute("aria-invalid") === "true") checkNickname();
+});
+saveToggle.addEventListener("change", () => store(SAVE_KEY, saveToggle.checked ? "1" : "0"));
 noKeyboard.addEventListener("change", syncKeyboardNote);
 reducedMotion.addEventListener("change", () => {
   if (!reducedMotion.matches) return;
@@ -1007,9 +1387,10 @@ async function loadGame() {
 }
 
 syncKeyboardNote();
-setMode(hasSeenWalkthrough() ? "compact" : "full");
+setMode(readStored(SEEN_KEY) === "1" ? "compact" : "full");
 showCard(0);
 showLoadStage("runtime");
+startLeaderboard();
 loadGame().catch(fail);
 </script>
 </body>

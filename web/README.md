@@ -8,6 +8,10 @@ python3 -B -m http.server 8000 --directory site
 
 Open [the game](http://localhost:8000/play/) with a keyboard. The first load needs internet access to jsDelivr and PyPI. Use [the seeded autodrive run](http://localhost:8000/play/?autodrive=1&seed=42) to test without a keyboard. `seed` selects the first race; pressing **R** or clicking **New race** samples a fresh seed. The result stays on screen until you start another race.
 
+A walkthrough explains the game while it loads, and the race waits until you press **Start driving**; with `autodrive=1` it starts by itself.
+
+Lap saving and the leaderboard use the [leaderboard Worker](../leaderboard/README.md). Set its base URL in `LEADERBOARD_URL` near the top of the script in `site/play/index.html`; while it is empty, both stay off. For local testing, `?lb=http://127.0.0.1:<port>` points the page at a local server instead (only localhost URLs are accepted).
+
 ## How it works
 
 The page in `site/play/index.html` loads Pyodide 314.0.8 and unpacks `site/play/game.zip`. Python runs the desktop environment and keyboard controller at the desktop's 50 Hz step size. The page uses Canvas 2D to draw the same track geometry, surfaces, cones and car. Pygame CE supplies the desktop controller's key constants. Lidar and the bird's-eye picture are disabled in the browser.
