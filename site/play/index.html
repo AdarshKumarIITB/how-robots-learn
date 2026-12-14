@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Apex · How Robots Learn</title>
+<style>
+  :root {
+    color-scheme: light;
+    --text: #1f2937;
+    --accent: #1d4ed8;
+    --highlight: #c2410c;
+    --muted: #6b7280;
+    --rule: #e5e7eb;
+    --panel: #f7f9fe;
+    --grass: #22522c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: #fff;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 1016px; margin: auto; padding: 28px 16px 48px; }
+  h1 { margin: 12px 0 4px; font-size: 36px; line-height: 1.2; }
+  p { margin: 0 0 12px; }
+  a, button { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+  .controls { margin-bottom: 16px; }
+  kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: #f9fafb;
+    font: 600 0.85em system-ui, sans-serif;
+  }
+  .race {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--panel);
+    margin: 0;
+  }
+  .telemetry > div { min-width: 0; padding: 8px 14px; border-right: 1px solid var(--rule); }
+  .telemetry > div:last-child { border-right: 0; }
+  dt { color: var(--muted); font-size: 0.82rem; }
+  dd { margin: 0; font-size: 1.12rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+  dd small { font-weight: 500; }
+  .off-track { color: #b91c1c; }
+  /* The canvas and the walkthrough share one grid cell; a tall walkthrough extends the grass below the canvas. */
+  .viewport { display: grid; background: var(--grass); }
+  .viewport > * { grid-area: 1 / 1; min-width: 0; }
+  canvas { display: block; align-self: start; width: 100%; aspect-ratio: 16 / 8.5; }
+  canvas:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    min-height: 58px;
+  }
+  #result { margin: 0 auto 0 0; }
+  button {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--panel); }
+  button:disabled { color: var(--muted); cursor: default; }
+  .text-button { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .scoring { margin-top: 14px; }
+  .benchmarks { color: var(--muted); }
+
+  /* ===== Walkthrough: a sheet of the paper laid on the grass while the game loads ===== */
+  .walkthrough { display: grid; place-items: center; padding: 20px; }
+  .walkthrough[hidden] { display: none; }
+  .wt-sheet {
+    width: 100%;
+    max-width: 920px;
+    padding: 0 28px;
+    background: #fff;
+    border-radius: 8px;
+  }
+  .wt-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .wt-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wt-steps button {
+    margin-bottom: -1px;
+    padding: 14px 0 11px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .wt-steps button:hover:not(:disabled) { background: none; color: var(--text); }
+  .wt-steps button[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
+  .wt-num { margin-right: 7px; color: #9ca3af; font-variant-numeric: tabular-nums; }
+  [aria-current] > .wt-num { color: inherit; }
+
+  .wt-cards { display: grid; padding: 26px 0 24px; }
+  .wt-card {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 40px;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .wt-card.is-current { visibility: visible; opacity: 1; }
+  /* The old card leaves at once; only the new one fades in, so two cards never overlap. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wt-card.is-current { transition: opacity 0.2s; }
+  }
+  [data-mode="full"] .wt-compact,
+  [data-mode="compact"] .wt-card:not(.wt-compact),
+  [data-mode="compact"] .wt-steps,
+  [data-mode="compact"] .wt-pager,
+  [data-mode="error"] > .wt-sheet > :not(.wt-error),
+  .walkthrough:not([data-mode="error"]) .wt-error { display: none; }
+
+  .wt-text { font-size: 17px; line-height: 1.55; }
+  .wt-text h2 { margin: 0 0 12px; font-size: 23px; line-height: 1.3; }
+  .wt-text p { margin: 0 0 12px; }
+  .wt-text > :last-child { margin-bottom: 0; }
+  .wt-aside { color: var(--muted); font-size: 15px; }
+  .wt-text .text-button { padding: 0; }
+  .wt-figure { margin: 0; }
+  .wt-figure svg { display: block; width: 100%; height: auto; }
+  .wt-keys { max-width: 340px; margin: 0 auto; }
+
+  .wt-laps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .wt-laps figure { margin: 0; }
+  .wt-laps svg { margin-bottom: 10px; }
+  .wt-laps figcaption { font-size: 14px; line-height: 1.45; }
+  .wt-laps figcaption span { display: block; }
+  .wt-laps figcaption strong { display: block; font-size: 15px; }
+  .wt-cones { color: var(--highlight); }
+  .wt-wet { color: var(--accent); }
+
+  .wt-sum, .wt-times { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .wt-sum caption, .wt-times caption {
+    caption-side: bottom;
+    padding-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  .wt-sum th, .wt-sum td { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
+  .wt-sum th { font-weight: 500; text-align: left; }
+  .wt-sum td { padding-left: 16px; font-weight: 600; text-align: right; white-space: nowrap; }
+  .wt-sum .wt-penalty { color: var(--highlight); }
+  .wt-sum .wt-total > * { padding-top: 10px; border-top: 2px solid var(--text); border-bottom: 0; font-size: 20px; font-weight: 700; }
+
+  .wt-times th, .wt-times td { padding: 11px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  .wt-times th { font-size: 16px; font-weight: 600; line-height: 1.35; text-align: left; }
+  .wt-times th small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .wt-times td { padding-left: 16px; font-size: 26px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .wt-times .wt-you > * { color: var(--accent); border-bottom: 0; }
+  .wt-times .wt-you td.is-empty { color: var(--muted); font-size: 15px; font-weight: 500; }
+
+  .wt-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    padding: 16px 0 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .wt-footer p { margin: 0; }
+  .wt-progress { flex: 1 1 280px; min-width: 0; }
+  .wt-stage { font-weight: 600; }
+  .wt-elapsed { margin-left: 6px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .wt-sectors { display: flex; gap: 3px; max-width: 280px; margin: 6px 0 7px; }
+  .wt-sectors i { height: 4px; border-radius: 2px; background: var(--rule); }
+  /* Widths follow the usual share of each stage in a first load. */
+  .wt-sectors i:nth-child(1) { flex: 2; }
+  .wt-sectors i:nth-child(2) { flex: 10; }
+  .wt-sectors i:nth-child(3) { flex: 4; }
+  .wt-sectors i:nth-child(4) { flex: 1; }
+  .wt-sectors .is-current { background: #93c5fd; }
+  .wt-sectors .is-done { background: var(--accent); }
+  .wt-note { color: var(--muted); font-size: 14px; }
+  [data-phase="ready"] .wt-elapsed,
+  [data-phase="paused"] .wt-elapsed,
+  [data-phase="paused"] .wt-sectors { display: none; }
+  .wt-keyboard-note { display: none; flex: 1 1 260px; font-size: 15px; }
+  .wt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .wt-actions button { padding: 7px 14px; }
+  .wt-actions .wt-start {
+    min-width: 136px;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+  .wt-actions .wt-start:hover:not(:disabled) { background: #1e40af; }
+  .wt-actions .wt-start:disabled { border-color: var(--rule); background: var(--rule); color: var(--muted); }
+  .no-keyboard .wt-progress,
+  .no-keyboard .wt-start,
+  .no-keyboard .wt-you { display: none; }
+  .no-keyboard .wt-keyboard-note { display: block; }
+
+  .wt-error { padding: 28px 0 26px; font-size: 17px; }
+  .wt-error h2 { margin: 0 0 10px; font-size: 23px; line-height: 1.3; }
+  .wt-error-detail { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+  .wt-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 18px 0 0; }
+  .wt-error-actions button { padding: 7px 14px; border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
+  .wt-error-actions button:hover:not(:disabled) { background: #1e40af; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 16px; }
+    .telemetry > div { padding: 7px 5px; }
+    dt { font-size: 0.72rem; }
+    dd { font-size: 0.98rem; }
+    .walkthrough { padding: 12px; }
+    .wt-sheet { padding: 0 16px; }
+    .wt-steps { gap: 0 18px; }
+    .wt-steps button:not([aria-current]) .wt-step-name { display: none; }
+    .wt-cards { padding: 18px 0 20px; }
+    .wt-card { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+    .wt-text { font-size: 16px; }
+    .wt-text h2, .wt-error h2 { font-size: 20px; }
+    .wt-laps { gap: 14px; }
+    .wt-times td { font-size: 22px; }
+  }
+</style>
+<noscript><style>.wt-progress, .wt-actions { display: none; }</style></noscript>
+</head>
+<body>
+<main>
+  <a href="../">← How Robots Learn</a>
+  <h1>Play Apex</h1>
+  <p>Drive one lap of the racing game from the whitepaper.</p>
+  <p class="controls"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys to drive. Hold <kbd>S</kbd> or <kbd>↓</kbd> at a stop to reverse. <kbd>R</kbd> starts a new race.</p>
+
+  <section class="race" aria-label="Apex race">
+    <dl class="telemetry">
+      <div><dt>Adjusted time</dt><dd id="time">0.00 s</dd></div>
+      <div><dt>Speed</dt><dd id="speed">0 <small>km/h</small></dd></div>
+      <div><dt>Cones hit</dt><dd id="cones">0</dd></div>
+      <div><dt>Off-track time</dt><dd id="off-track">0.00 s</dd></div>
+    </dl>
+    <div class="viewport">
+      <canvas id="track" tabindex="0" width="980" height="520" aria-label="Overhead view of the Apex circuit">Apex requires Canvas 2D.</canvas>
+
+      <section class="walkthrough" id="walkthrough" aria-label="How to play" data-mode="full" data-phase="loading">
+        <svg class="wt-sprite" aria-hidden="true" focusable="false">
+          <defs>
+            <!-- Centre line of the track, traced from figure 2-2 of the whitepaper. Starts at the start line. -->
+            <path id="wt-road" pathLength="100" d="M103.8 64.1 193.1 64 213.4 64.5 222.8 63.8 225.1 63.2 227.8 61.8 230 59.6 231.6 56.9 232.5 53.9 232.6 50.8 231.9 47.7 230.8 45.6 229.4 43.8 227.2 42 222.6 40.2 217.1 39.9 187.7 40 182.8 39 175.6 35.9 170.2 34.7 167.9 34.6 164.1 35.3 155.7 38.8 150.1 40.1 144.5 40.1 137.6 38.8 131.8 36.7 126.2 33.8 119.6 29.5 100.4 15.9 94.4 12.3 88.8 9.5 81.8 6.8 73.9 4.5 63 3.4 55.2 3.7 46.8 5.3 40.8 7.3 33.7 10.6 25.8 15.6 19.7 20.5 13.6 26.6 9.7 32 6.3 38.6 4.8 43.5 3.7 49.3 3.4 58.6 4.2 66.5 5.7 73.3 8.1 79.9 11.8 86.8 15.4 91.5 18.9 95.2 24.5 99.4 29.6 102.1 33.4 103.5 39.9 104.8 45.4 104.9 50 104.2 54.9 102.6 60 99.8 65 96 70.4 90.4 73.5 85.8 75.2 82.3 77.3 72.4 78.7 68.8 81.4 65.9 84.5 64.5 87 64 103 64.1Z"/>
+            <symbol id="wt-cap" viewBox="0 0 42 44">
+              <rect x="1" y="4" width="40" height="39" rx="6" fill="#d1d5db"/>
+              <rect x="1" y="1" width="40" height="39" rx="6" fill="#fff" stroke="#9ca3af"/>
+            </symbol>
+            <symbol id="wt-keyboard" viewBox="0 0 340 192">
+              <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+                <use href="#wt-cap" x="55" y="20" width="42" height="44"/>
+                <use href="#wt-cap" x="9" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="55" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="101" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="243" y="20" width="42" height="44"/>
+                <use href="#wt-cap" x="197" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="243" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="289" y="66" width="42" height="44"/>
+                <use href="#wt-cap" x="9" y="142" width="42" height="44"/>
+                <g font-size="16" font-weight="650" fill="#1f2937">
+                  <text x="76" y="47">W</text><text x="30" y="93">A</text><text x="76" y="93">S</text><text x="122" y="93">D</text>
+                  <text x="264" y="47">↑</text><text x="218" y="93">←</text><text x="264" y="93">↓</text><text x="310" y="93">→</text>
+                  <text x="30" y="169">R</text>
+                </g>
+                <g font-size="13" fill="#4b5563">
+                  <text x="76" y="13">speed up</text><text x="264" y="13">speed up</text>
+                  <text x="30" y="128">left</text><text x="76" y="128">brake</text><text x="122" y="128">right</text>
+                  <text x="218" y="128">left</text><text x="264" y="128">brake</text><text x="310" y="128">right</text>
+                  <text x="60" y="168" text-anchor="start">new race</text>
+                </g>
+                <text x="170" y="92" font-size="14" fill="#6b7280">or</text>
+              </g>
+            </symbol>
+          </defs>
+        </svg>
+
+        <div class="wt-sheet">
+          <ol class="wt-steps" aria-label="Steps">
+            <li><button type="button" aria-current="step"><span class="wt-num">1</span><span class="wt-step-name">What this is</span></button></li>
+            <li><button type="button"><span class="wt-num">2</span><span class="wt-step-name">How to drive</span></button></li>
+            <li><button type="button"><span class="wt-num">3</span><span class="wt-step-name">Scoring</span></button></li>
+            <li><button type="button"><span class="wt-num">4</span><span class="wt-step-name">Robots to beat</span></button></li>
+          </ol>
+
+          <div class="wt-cards">
+            <section class="wt-card is-current" aria-labelledby="wt-what">
+              <div class="wt-text">
+                <h2 id="wt-what">A racing game I built to study how robots learn</h2>
+                <p>It comes from my whitepaper, How Robots Learn, where robot cars learn to drive it. Here you drive one lap yourself, seen from above.</p>
+                <p>Every lap is new. The road stays the same, but the cones, the wet patch and the grip change at random each time. The wet patch has less than half the grip of dry road, so slow down before you reach it.</p>
+              </div>
+              <div class="wt-figure wt-laps">
+                <figure>
+                  <svg viewBox="-6 -6 248 122" aria-hidden="true">
+                    <use href="#wt-road" fill="none" stroke="#9ca3af" stroke-width="7.6" stroke-linejoin="round"/>
+                    <use href="#wt-road" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linejoin="round"/>
+                    <use href="#wt-road" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="0 20.7 6.2 100"/>
+                    <line x1="103.8" y1="59.6" x2="103.8" y2="68.6" stroke="#1f2937" stroke-width="2"/>
+                    <g fill="#c2410c">
+                      <circle cx="220" cy="62.8" r="2.7"/><circle cx="231.1" cy="59.9" r="2.7"/><circle cx="230.4" cy="47.7" r="2.7"/>
+                      <circle cx="186.1" cy="38.7" r="2.7"/><circle cx="174.8" cy="36.5" r="2.7"/><circle cx="150.1" cy="39.4" r="2.7"/>
+                      <circle cx="137" cy="39.5" r="2.7"/><circle cx="75.1" cy="3.4" r="2.7"/><circle cx="59.7" cy="4.2" r="2.7"/>
+                      <circle cx="45.8" cy="4.2" r="2.7"/><circle cx="18.6" cy="23.1" r="2.7"/><circle cx="7.3" cy="79.7" r="2.7"/>
+                      <circle cx="40.3" cy="103.4" r="2.7"/>
+                    </g>
+                  </svg>
+                  <figcaption><strong>Lap 1</strong><span class="wt-cones">13 cones</span><span class="wt-wet">Wet patch on the hairpin</span></figcaption>
+                </figure>
+                <figure>
+                  <svg viewBox="-6 -6 248 122" aria-hidden="true">
+                    <use href="#wt-road" fill="none" stroke="#9ca3af" stroke-width="7.6" stroke-linejoin="round"/>
+                    <use href="#wt-road" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linejoin="round"/>
+                    <use href="#wt-road" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="0 33.3 7.6 100"/>
+                    <line x1="103.8" y1="59.6" x2="103.8" y2="68.6" stroke="#1f2937" stroke-width="2"/>
+                    <g fill="#c2410c">
+                      <circle cx="224.9" cy="64.6" r="2.7"/><circle cx="227.9" cy="43.5" r="2.7"/><circle cx="172.3" cy="33.9" r="2.7"/>
+                      <circle cx="161.9" cy="37.2" r="2.7"/><circle cx="143.2" cy="39.2" r="2.7"/><circle cx="43.3" cy="7.9" r="2.7"/>
+                      <circle cx="29.9" cy="11.5" r="2.7"/><circle cx="19.9" cy="21.5" r="2.7"/><circle cx="5.1" cy="75.5" r="2.7"/>
+                    </g>
+                  </svg>
+                  <figcaption><strong>Lap 2</strong><span class="wt-cones">9 cones</span><span class="wt-wet">Wet patch on the chicane</span></figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="wt-card" aria-labelledby="wt-drive">
+              <div class="wt-text">
+                <h2 id="wt-drive">Drive with W, A, S, D or the arrow keys</h2>
+                <p>Hold the keys down to drive. To reverse, come to a stop and hold <kbd>S</kbd> or <kbd>↓</kbd>.</p>
+                <p>Press <kbd>R</kbd> at any time for a new race, with new cones and a new wet patch.</p>
+                <p class="wt-aside">The clock starts when you first press a driving key.</p>
+              </div>
+              <div class="wt-figure">
+                <svg class="wt-keys" viewBox="0 0 340 192" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes. A or left arrow steers left. D or right arrow steers right. R starts a new race."><use href="#wt-keyboard"/></svg>
+              </div>
+            </section>
+
+            <section class="wt-card" aria-labelledby="wt-score">
+              <div class="wt-text">
+                <h2 id="wt-score">A fast, clean lap scores best</h2>
+                <p>Your score is the adjusted time above the track: the lap time, plus 3 seconds for each cone you hit, plus 1 second for each second off the track. Lower is better, so a slower clean lap can beat a faster lap with a cone hit.</p>
+                <p class="wt-aside">The run ends early if the car hits the barrier or stays off the track for 3 seconds in a row.</p>
+              </div>
+              <div class="wt-figure">
+                <table class="wt-sum">
+                  <caption>An example from my whitepaper: a 42.0 second lap with 1 cone hit and 2 seconds off the track.</caption>
+                  <tr><th scope="row">Lap time</th><td>42.0 s</td></tr>
+                  <tr class="wt-penalty"><th scope="row">1 cone hit × 3 s</th><td>+ 3.0 s</td></tr>
+                  <tr class="wt-penalty"><th scope="row">2 s off the track × 1 s</th><td>+ 2.0 s</td></tr>
+                  <tr class="wt-total"><th scope="row">Adjusted time</th><td>47.0 s</td></tr>
+                </table>
+              </div>
+            </section>
+
+            <section class="wt-card" aria-labelledby="wt-robots">
+              <div class="wt-text">
+                <h2 id="wt-robots">Two of my robot cars set these times</h2>
+                <p>In the whitepaper, my robot cars drove new laps like yours, scored the same way. Try a lap and see how you compare.</p>
+                <p><a href="../">Read how the robots learned</a></p>
+              </div>
+              <div class="wt-figure">
+                <table class="wt-times">
+                  <caption>Seconds per lap on new laps, penalties included.</caption>
+                  <tr><th scope="row">The reinforcement learning car<small>Learned by practice: try, get points, adjust.</small></th><td>44 s</td></tr>
+                  <tr><th scope="row">The car whose weights an AI model edited<small>No new training. The model wrote rules into its network.</small></th><td>71 s</td></tr>
+                  <tr class="wt-you"><th scope="row">You<small id="wt-you-note"></small></th><td class="is-empty" id="wt-you-time">No lap yet</td></tr>
+                </table>
+              </div>
+            </section>
+
+            <section class="wt-card wt-compact is-current" aria-labelledby="wt-compact">
+              <div class="wt-text">
+                <h2 id="wt-compact">How to play</h2>
+                <p>Hold the keys down to drive. To reverse, stop and hold <kbd>S</kbd> or <kbd>↓</kbd>.</p>
+                <p>Adjusted time is the lap time plus 3 seconds per cone hit and 1 second per second off the track. Lower is better. The reinforcement learning car takes about 44 seconds a lap.</p>
+                <p><button type="button" class="text-button" id="wt-show-all">Show all four steps</button></p>
+              </div>
+              <div class="wt-figure">
+                <svg class="wt-keys" viewBox="0 0 340 192" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes. A or left arrow steers left. D or right arrow steers right. R starts a new race."><use href="#wt-keyboard"/></svg>
+              </div>
+            </section>
+          </div>
+
+          <div class="wt-footer">
+            <div class="wt-progress">
+              <p class="wt-stage"><span id="wt-stage" role="status">Loading Python…</span><span class="wt-elapsed" id="wt-elapsed"></span></p>
+              <span class="wt-sectors" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <p class="wt-note" id="wt-note">The first visit takes about half a minute. Later visits take a few seconds.</p>
+            </div>
+            <p class="wt-keyboard-note">The game needs a keyboard and a wider screen. Open this page on a computer to drive, or <a href="../">read the whitepaper</a>.</p>
+            <noscript><p>Turn on JavaScript to play the game.</p></noscript>
+            <div class="wt-actions">
+              <button type="button" class="wt-pager" id="wt-back" disabled>Back</button>
+              <button type="button" class="wt-pager" id="wt-next">Next</button>
+              <button type="button" class="wt-start" id="wt-start" disabled>Loading…</button>
+            </div>
+          </div>
+
+          <div class="wt-error" role="alert">
+            <h2 id="wt-error-title">The game could not load</h2>
+            <p>Check your internet connection, then try again.</p>
+            <p class="wt-error-detail" id="wt-error-detail"></p>
+            <p class="wt-error-actions"><button type="button" id="wt-retry">Try again</button><a href="../">Back to the whitepaper</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="actions">
+      <p id="result" role="status"></p>
+      <button id="how-to-play" class="text-button" type="button" hidden>How to play</button>
+      <button id="restart" type="button" disabled>New race</button>
+      <button id="download" type="button" disabled>Download this lap</button>
+    </div>
+  </section>
+
+  <p class="scoring">Adjusted time adds 3 seconds per cone hit and 1 second per second off track.</p>
+  <p class="benchmarks">The weight-edited car ran 71 seconds a lap against 44 for the RL car, penalties included.</p>
+</main>
+
+<script type="module">
+const indexURL = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
+const query = new URLSearchParams(location.search);
+const autodrive = query.get("autodrive") === "1";
+const status = window.apexStatus = {
+  stage: "runtime", loadSeconds: 0, fps: 0, stepMsMean: 0, stepMsP95: 0, error: null,
+};
+window.apexLastLap = null;
+
+const canvas = document.querySelector("#track");
+const ctx = canvas.getContext("2d");
+const restart = document.querySelector("#restart");
+const download = document.querySelector("#download");
+const howToPlay = document.querySelector("#how-to-play");
+const result = document.querySelector("#result");
+const time = document.querySelector("#time");
+const speed = document.querySelector("#speed");
+const cones = document.querySelector("#cones");
+const offTrack = document.querySelector("#off-track");
+
+const walkthrough = document.querySelector("#walkthrough");
+const stepButtons = [...walkthrough.querySelectorAll(".wt-steps button")];
+const cards = [...walkthrough.querySelectorAll(".wt-card:not(.wt-compact)")];
+const sectors = [...walkthrough.querySelectorAll(".wt-sectors i")];
+const back = document.querySelector("#wt-back");
+const next = document.querySelector("#wt-next");
+const startButton = document.querySelector("#wt-start");
+const stageLabel = document.querySelector("#wt-stage");
+const elapsedLabel = document.querySelector("#wt-elapsed");
+const note = document.querySelector("#wt-note");
+
+const PHYSICS_MS = 20;
+const RASTER_SCALE = 10;
+const GRASS = "#22522c";
+const bindings = new Map([
+  ["w", 1], ["arrowup", 1], ["s", 2], ["arrowdown", 2],
+  ["a", 4], ["arrowleft", 4], ["d", 8], ["arrowright", 8],
+]);
+const LOAD_STAGES = new Map([
+  ["runtime", "Loading Python…"],
+  ["packages", "Loading the physics…"],
+  ["gymnasium", "Setting up the race…"],
+  ["starting", "Almost ready…"],
+]);
+const CARD_SECONDS = 12;
+const SEEN_KEY = "apex-walkthrough-seen";
+const noKeyboard = matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const held = new Set();
+const started = performance.now();
+const loadClock = setInterval(() => {
+  status.loadSeconds = (performance.now() - started) / 1000;
+  elapsedLabel.textContent = `${Math.floor(status.loadSeconds)} s`;
+}, 250);
+const world = document.createElement("canvas");
+const scenery = world.getContext("2d");
+
+let track, trackPaths, worldBounds, game, camera, frame, finished;
+let lastFrame = null;
+let elapsedPhysics = 0;
+let statsStart = null;
+let frames = 0;
+let stepTimes = [];
+// The race only advances while the visitor is driving: never before Start, nor while the walkthrough is open.
+let loaded = false;
+let playing = false;
+let bestLap = null;
+let currentCard = 0;
+let autoAdvance = !reducedMotion.matches;
+let advanceTimer = null;
+
+function showStage(stage) {
+  status.stage = stage;
+  showLoadStage(stage);
+}
+
+function fail(error) {
+  console.error(error);
+  status.error = String(error.message ?? error);
+  status.stage = "error";
+  restart.disabled = true;
+  clearInterval(loadClock);
+  showError();
+}
+
+function appendPath(path, points, close) {
+  path.moveTo(...points[0]);
+  for (const point of points.slice(1)) path.lineTo(...point);
+  if (close) path.closePath();
+}
+
+function polygon(points) {
+  const path = new Path2D();
+  appendPath(path, points, true);
+  return path;
+}
+
+function setTrack(data) {
+  track = data;
+  const road = polygon(data.left);
+  appendPath(road, data.right, true);
+  const kerbs = polygon(data.left);
+  appendPath(kerbs, data.right, true);
+  const barriers = polygon(data.barriers[0]);
+  appendPath(barriers, data.barriers[1], true);
+  trackPaths = { road, kerbs, barriers, center: polygon(data.center), sand: polygon(data.sand) };
+
+  const points = data.barriers.flat();
+  const xs = points.map(([x]) => x);
+  const ys = points.map(([, y]) => y);
+  const left = Math.min(...xs) - 2;
+  const top = Math.max(...ys) + 2;
+  world.width = Math.ceil((Math.max(...xs) + 2 - left) * RASTER_SCALE);
+  world.height = Math.ceil((top - Math.min(...ys) + 2) * RASTER_SCALE);
+  worldBounds = { left, top };
+}
+
+function stroke(path, color, width, dash = []) {
+  scenery.strokeStyle = color;
+  scenery.lineWidth = width;
+  scenery.setLineDash(dash);
+  scenery.stroke(path);
+}
+
+function paintScenery(wet) {
+  const { left, top } = worldBounds;
+  scenery.setTransform(1, 0, 0, 1, 0, 0);
+  scenery.fillStyle = GRASS;
+  scenery.fillRect(0, 0, world.width, world.height);
+  scenery.setTransform(RASTER_SCALE, 0, 0, -RASTER_SCALE, -left * RASTER_SCALE, top * RASTER_SCALE);
+  const { sand, barriers, kerbs, road, center } = trackPaths;
+  scenery.fillStyle = "#dab96b";
+  scenery.fill(sand);
+  stroke(barriers, "#d21e1e", 0.55);
+  stroke(barriers, "#f0f0f0", 0.23);
+  stroke(kerbs, "#f5f5f5", 2 * track.kerb_width);
+  stroke(kerbs, "#dc2626", 2 * track.kerb_width, [1.5, 1.5]);
+  scenery.fillStyle = "#262a30";
+  scenery.fill(road, "evenodd");
+  scenery.fillStyle = "#1c417d";
+  scenery.fill(polygon(wet));
+  stroke(center, "#d4d7dc", 0.15, [2.4, 2.4]);
+
+  const [x, y, heading] = track.start;
+  scenery.save();
+  scenery.translate(x, y);
+  scenery.rotate(heading);
+  const cell = track.road_width / 12;
+  for (let row = 0; row < 2; row += 1) {
+    for (let col = 0; col < 12; col += 1) {
+      scenery.fillStyle = (row + col) % 2 ? "#161b22" : "#f5f5f5";
+      scenery.fillRect((row - 1) * cell, (col - 6) * cell, cell, cell);
+    }
+  }
+  scenery.restore();
+}
+
+function drawCone([x, y, radius, down, angle]) {
+  ctx.save();
+  ctx.translate(x, y);
+  if (down) {
+    ctx.rotate(angle);
+    ctx.fillStyle = "#f97316";
+    ctx.fillRect(-radius, -radius * 0.6, 3 * radius, 1.2 * radius);
+    ctx.fillStyle = "#fff4df";
+    ctx.fillRect(radius * 0.6, -radius * 0.6, radius * 0.5, 1.2 * radius);
+  } else {
+    ctx.fillStyle = "#171a20";
+    ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+    ctx.fillStyle = "#ff5a00";
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.9, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#fff4df";
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.42, 0, 2 * Math.PI);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawCar([x, y, heading, steering]) {
+  const [length, width] = track.car_size;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(heading);
+  ctx.fillStyle = "#171a20";
+  for (const axle of [-1.3, 1.3]) {
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(axle, side * width * 0.48);
+      if (axle > 0) ctx.rotate(steering);
+      ctx.fillRect(-0.35, -0.14, 0.7, 0.28);
+      ctx.restore();
+    }
+  }
+  ctx.beginPath();
+  ctx.roundRect(-length / 2, -width / 2, length, width, 0.3);
+  ctx.fillStyle = "#2563eb";
+  ctx.fill();
+  ctx.strokeStyle = "#bfdbfe";
+  ctx.lineWidth = 0.08;
+  ctx.stroke();
+  ctx.fillStyle = "#152a46";
+  ctx.fillRect(-0.55, -width * 0.36, 1.35, width * 0.72);
+  ctx.fillStyle = "#f1f5f9";
+  ctx.fillRect(length / 2 - 0.18, -width * 0.38, 0.12, width * 0.76);
+  ctx.restore();
+}
+
+function draw(delta) {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.round(canvas.clientWidth * ratio);
+  const height = Math.round(canvas.clientHeight * ratio);
+  if (!width || !height) return;
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+
+  const [x, y] = frame.car;
+  const follow = 1 - Math.pow(0.85, delta / PHYSICS_MS);
+  camera[0] += (x - camera[0]) * follow;
+  camera[1] += (y - camera[1]) * follow;
+  const scale = width / 106;
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = GRASS;
+  ctx.fillRect(0, 0, width, height);
+  const viewLeft = camera[0] - width / (2 * scale);
+  const viewTop = camera[1] + height / (2 * scale);
+  ctx.drawImage(world,
+    (worldBounds.left - viewLeft) * scale, (viewTop - worldBounds.top) * scale,
+    world.width * scale / RASTER_SCALE, world.height * scale / RASTER_SCALE,
+  );
+  ctx.setTransform(scale, 0, 0, -scale, -viewLeft * scale, viewTop * scale);
+  for (const cone of frame.cones) {
+    if (Math.abs(cone[0] - camera[0]) < width / (2 * scale) + 1 &&
+        Math.abs(cone[1] - camera[1]) < height / (2 * scale) + 1) drawCone(cone);
+  }
+  drawCar(frame.car);
+}
+
+function updateFrame() {
+  frame = JSON.parse(game.frame());
+  const penalty = frame.penalty_time ? ` (+${frame.penalty_time.toFixed(2)} s)` : "";
+  time.textContent = `${frame.adjusted_time.toFixed(2)} s${penalty}`;
+  const speedLabel = `${Math.round(frame.speed_kmh)} km/h${frame.gear === "R" ? " · R" : ""}`;
+  speed.textContent = speedLabel;
+  cones.textContent = frame.cones_hit;
+  offTrack.textContent = `${frame.off_track_seconds.toFixed(2)} s`;
+  offTrack.classList.toggle("off-track", frame.off_track);
+}
+
+function retainLap() {
+  const serialized = game.record();
+  if (!serialized) return;
+  window.apexLastLap = JSON.parse(serialized);
+  download.disabled = false;
+}
+
+function finishRace() {
+  retainLap();
+  finished = true;
+  status.stage = "finished";
+  const lap = window.apexLastLap.result;
+  const labels = {
+    lap: "Lap complete",
+    barrier: "Barrier crash",
+    off_track: "Run ended off track",
+    step_limit: "Time limit reached",
+  };
+  result.textContent = `${labels[lap.reason]} · ${lap.adjusted_time.toFixed(2)} s adjusted`;
+  if (lap.finished && (bestLap === null || lap.adjusted_time < bestLap)) showBestLap(lap.adjusted_time);
+}
+
+function randomSeed() {
+  return crypto.getRandomValues(new Uint32Array(1))[0];
+}
+
+function startRace(seed) {
+  const wet = JSON.parse(game.reset(seed));
+  held.clear();
+  finished = false;
+  lastFrame = null;
+  elapsedPhysics = 0;
+  status.stage = "ready";
+  result.textContent = autodrive ? "Autodrive on" : "";
+  updateFrame();
+  camera = frame.car.slice(0, 2);
+  paintScenery(wet);
+}
+
+function restartRace() {
+  if (restart.disabled) return;
+  try {
+    if (!finished) retainLap();
+    startRace(randomSeed());
+    canvas.focus({ preventScroll: true });
+  } catch (error) {
+    fail(error);
+  }
+}
+
+function updateDiagnostics(now) {
+  if (statsStart === null) statsStart = now;
+  frames += 1;
+  const seconds = (now - statsStart) / 1000;
+  if (seconds < 0.5) return;
+  status.fps = frames / seconds;
+  if (stepTimes.length) {
+    status.stepMsMean = stepTimes.reduce((total, value) => total + value, 0) / stepTimes.length;
+    stepTimes.sort((a, b) => a - b);
+    status.stepMsP95 = stepTimes[Math.ceil(stepTimes.length * 0.95) - 1];
+    stepTimes = [];
+  }
+  frames = 0;
+  statsStart = now;
+}
+
+function animate(now) {
+  if (status.stage === "error") return;
+  try {
+    // Limit catch-up after a stall. Every simulated step still advances exactly 20 ms.
+    const delta = lastFrame === null ? 0 : Math.min(now - lastFrame, 100);
+    lastFrame = now;
+    if (playing && !document.hidden && !finished) {
+      let mask = 0;
+      for (const key of held) mask |= bindings.get(key);
+      elapsedPhysics += delta;
+      let advanced = false;
+      while (elapsedPhysics >= PHYSICS_MS && !finished) {
+        const start = performance.now();
+        const ended = game.step(mask, autodrive);
+        stepTimes.push(performance.now() - start);
+        elapsedPhysics -= PHYSICS_MS;
+        advanced = true;
+        if (ended) finishRace();
+      }
+      if (advanced) updateFrame();
+    }
+    draw(delta);
+    updateDiagnostics(now);
+    requestAnimationFrame(animate);
+  } catch (error) {
+    fail(error);
+  }
+}
+
+// Walkthrough: explains the game while Python loads, then holds the race until the visitor starts it.
+
+function hasSeenWalkthrough() {
+  try {
+    return localStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberWalkthrough() {
+  try {
+    localStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // Private browsing can refuse storage; the full walkthrough then shows again next time.
+  }
+}
+
+function setMode(mode) {
+  walkthrough.dataset.mode = mode;
+  if (mode !== "full") clearTimeout(advanceTimer);
+}
+
+function showCard(index, { manual = false } = {}) {
+  currentCard = Math.min(Math.max(index, 0), cards.length - 1);
+  cards.forEach((card, i) => card.classList.toggle("is-current", i === currentCard));
+  stepButtons.forEach((button, i) => {
+    if (i === currentCard) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+  const focused = document.activeElement;
+  back.disabled = currentCard === 0;
+  next.disabled = currentCard === cards.length - 1;
+  if (focused?.disabled) (startButton.disabled ? stepButtons[currentCard] : startButton).focus();
+
+  if (manual) autoAdvance = false;
+  clearTimeout(advanceTimer);
+  if (autoAdvance && walkthrough.dataset.mode === "full" && currentCard < cards.length - 1) {
+    advanceTimer = setTimeout(() => showCard(currentCard + 1), CARD_SECONDS * 1000);
+  }
+}
+
+function showLoadStage(stage) {
+  const position = [...LOAD_STAGES.keys()].indexOf(stage);
+  sectors.forEach((sector, i) => {
+    sector.className = i < position ? "is-done" : i === position ? "is-current" : "";
+  });
+  stageLabel.textContent = LOAD_STAGES.get(stage);
+}
+
+function showReady() {
+  loaded = true;
+  walkthrough.dataset.phase = "ready";
+  sectors.forEach(sector => { sector.className = "is-done"; });
+  stageLabel.textContent = "Ready to drive";
+  note.textContent = "Press Enter or click Start driving.";
+  startButton.textContent = "Start driving";
+  startButton.disabled = false;
+  if (autodrive) beginDriving();
+}
+
+function beginDriving() {
+  if (!loaded || playing || status.stage === "error") return;
+  if (!autodrive) rememberWalkthrough();
+  clearTimeout(advanceTimer);
+  walkthrough.hidden = true;
+  howToPlay.hidden = false;
+  restart.disabled = false;
+  held.clear();
+  lastFrame = null;
+  elapsedPhysics = 0;
+  playing = true;
+  canvas.focus({ preventScroll: true });
+}
+
+function openHowToPlay() {
+  playing = false;
+  held.clear();
+  setMode("compact");
+  walkthrough.dataset.phase = "paused";
+  stageLabel.textContent = "Race paused";
+  note.textContent = "The clock is stopped until you go back to the race.";
+  startButton.textContent = "Back to the race";
+  walkthrough.hidden = false;
+  startButton.focus({ preventScroll: true });
+}
+
+function showBestLap(seconds) {
+  bestLap = seconds;
+  const cell = document.querySelector("#wt-you-time");
+  cell.textContent = `${seconds.toFixed(1)} s`;
+  cell.classList.remove("is-empty");
+  document.querySelector("#wt-you-note").textContent = "Your best finished lap so far.";
+}
+
+function showError() {
+  playing = false;
+  clearTimeout(advanceTimer);
+  document.querySelector("#wt-error-title").textContent =
+    loaded ? "The game stopped because of an error" : "The game could not load";
+  document.querySelector("#wt-error-detail").textContent = `Details: ${status.error}`;
+  setMode("error");
+  howToPlay.hidden = true;
+  walkthrough.hidden = false;
+}
+
+function syncKeyboardNote() {
+  document.documentElement.classList.toggle("no-keyboard", noKeyboard.matches);
+}
+
+window.addEventListener("keydown", event => {
+  if (!playing || restart.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
+  const key = event.key.toLowerCase();
+  if (bindings.has(key)) {
+    event.preventDefault();
+    held.add(key);
+  } else if (key === "r" && !event.repeat) {
+    event.preventDefault();
+    restartRace();
+  }
+});
+window.addEventListener("keydown", event => {
+  const mode = walkthrough.dataset.mode;
+  if (walkthrough.hidden || mode === "error" || event.altKey || event.ctrlKey || event.metaKey) return;
+  const onControl = event.target instanceof Element && event.target.closest("button, a");
+  if ((event.key === "ArrowRight" || event.key === "ArrowLeft") && mode === "full") {
+    event.preventDefault();
+    showCard(currentCard + (event.key === "ArrowRight" ? 1 : -1), { manual: true });
+  } else if ((event.key === "Enter" || event.key === " ") && !onControl && !event.repeat) {
+    if (!startButton.disabled && !noKeyboard.matches) {
+      event.preventDefault();
+      beginDriving();
+    } else if (event.key === "Enter" && mode === "full") {
+      event.preventDefault();
+      showCard(currentCard + 1, { manual: true });
+    }
+  }
+});
+window.addEventListener("keyup", event => held.delete(event.key.toLowerCase()));
+window.addEventListener("blur", () => held.clear());
+document.addEventListener("visibilitychange", () => {
+  held.clear();
+  lastFrame = null;
+  elapsedPhysics = 0;
+  statsStart = null;
+  frames = 0;
+  stepTimes = [];
+});
+restart.addEventListener("click", restartRace);
+download.addEventListener("click", () => {
+  const lap = window.apexLastLap;
+  if (!lap) return;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(lap)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `apex-lap-${lap.seed}-${Date.parse(lap.timestamp)}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+stepButtons.forEach((button, i) => button.addEventListener("click", () => showCard(i, { manual: true })));
+back.addEventListener("click", () => showCard(currentCard - 1, { manual: true }));
+next.addEventListener("click", () => showCard(currentCard + 1, { manual: true }));
+startButton.addEventListener("click", beginDriving);
+howToPlay.addEventListener("click", openHowToPlay);
+document.querySelector("#wt-show-all").addEventListener("click", () => {
+  setMode("full");
+  showCard(0, { manual: true });
+  stepButtons[0].focus();
+});
+document.querySelector("#wt-retry").addEventListener("click", () => location.reload());
+noKeyboard.addEventListener("change", syncKeyboardNote);
+reducedMotion.addEventListener("change", () => {
+  if (!reducedMotion.matches) return;
+  autoAdvance = false;
+  clearTimeout(advanceTimer);
+});
+
+async function loadGame() {
+  const seedValue = query.get("seed");
+  if (seedValue !== null && (!/^\d+$/.test(seedValue) || !Number.isSafeInteger(Number(seedValue)))) {
+    throw new Error("The seed must be a nonnegative safe integer.");
+  }
+  const seed = seedValue === null ? randomSeed() : Number(seedValue);
+  const { loadPyodide } = await import(indexURL + "pyodide.mjs");
+  const pyodide = await loadPyodide({ indexURL, env: { PYGAME_HIDE_SUPPORT_PROMPT: "1" } });
+  showStage("packages");
+  const bundle = fetch("./game.zip").then(response => {
+    if (!response.ok) throw new Error(`Game bundle returned HTTP ${response.status}`);
+    return response.arrayBuffer();
+  });
+  const [archive] = await Promise.all([
+    bundle,
+    pyodide.loadPackage(["numpy", "scipy", "shapely", "micropip", "pygame-ce"]),
+  ]);
+  showStage("gymnasium");
+  await pyodide.runPythonAsync("import micropip; await micropip.install('gymnasium==1.3.0')");
+  showStage("starting");
+  // Let the browser paint the last loading message before synchronous world construction.
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  pyodide.unpackArchive(new Uint8Array(archive), "zip", { extractDir: pyodide.FS.cwd() });
+  game = pyodide.runPython("from apex_browser import BrowserGame; BrowserGame()");
+  setTrack(JSON.parse(game.track()));
+  startRace(seed);
+  draw(0);
+  status.loadSeconds = (performance.now() - started) / 1000;
+  clearInterval(loadClock);
+  requestAnimationFrame(animate);
+  showReady();
+}
+
+syncKeyboardNote();
+setMode(hasSeenWalkthrough() ? "compact" : "full");
+showCard(0);
+showLoadStage("runtime");
+loadGame().catch(fail);
+</script>
+</body>
+</html>
