@@ -1,0 +1,16 @@
+{
+  "name": "apex-leaderboard",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://adarshkumariitb.github.io,http://localhost:8000,http://127.0.0.1:8000,http://localhost:8765,http://127.0.0.1:8765"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apex-leaderboard",
+      "database_id": "3f550ed7-89cc-4245-8036-194f9d1c62c7"
+    }
+  ]
+}

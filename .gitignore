@@ -15,3 +15,8 @@ __pycache__/
 /imitation-learning/weight-edit/harness/cache/
 /imitation-learning/weight-edit/harness/runs/
 /figure_sources/output/
+.wrangler/
+node_modules/
+.env
+*.env
+.dev.vars
