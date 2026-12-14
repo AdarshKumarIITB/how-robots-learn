@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 566" width="760" height="566" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>One design for a robot brain, and the layer my car learned</title>
+<desc>One possible design: a stack of three layers with a fourth beside it. A person asks: please tidy the kitchen. Top layer, the planner (slow): it breaks the request into steps, with common sense from language models, the AI behind chatbots; example steps: pick up the cup, open dishwasher, put it in. It sends one step at a time to the middle layer, the skill or reflex (fast), which turns what it senses into motor commands and is learned by practice and copying. This middle layer is marked: my car learned only this layer; a small car icon notes steering and one pedal, 25 times a second. The bottom layer is the body: motors and sensors such as wheels, hands and cameras; commands go down to it and what it senses comes back up. Beside the planner and the skill, in a dashed box, is the world model, drawn as a robot imagining where a ball will fall. It imagines the answer to: what happens if I do this? So the robot can try a move in its head before making it; it links to the planner to check a plan and to the skill to try a move. Long-range prediction remains open as of December 2026: errors can grow with each imagined step. A note at the foot gives one example of the two speeds: Figure's Helix reads the scene 7 to 9 times a second with its slower model and sends motor commands 200 times a second, by its maker's own account (February 2025).</desc>
+<rect width="760" height="566" fill="#ffffff"/>
+<g transform="translate(18,17)" stroke="#1f2937" stroke-width="1.5"><rect x="2" y="11" width="11" height="12" rx="3.5" fill="#ffedd5"/><circle cx="7.5" cy="5.5" r="4" fill="#f3f4f6"/></g>
+<rect x="44" y="14" width="196.1" height="32" rx="16" fill="#ffffff" stroke="#d1d5db" stroke-width="1.25"/>
+<text x="57" y="35" font-size="15" fill="#1f2937">“Please tidy the kitchen”</text>
+<line x1="86" y1="47" x2="86" y2="63" stroke="#6b7280" stroke-width="2"/><path d="M86 72 L81 63 L91 63 Z" fill="#6b7280"/>
+<rect x="16" y="74" width="404" height="122" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="34" y="104" font-size="20" fill="#1f2937" font-weight="600">Planner</text>
+<rect x="117.14" y="87" width="46.86" height="22" rx="11" fill="none" stroke="#9ca3af" stroke-width="1.25"/><text x="126.14" y="102" font-size="13" fill="#6b7280">slow</text>
+<text x="34" y="129" font-size="15" fill="#1f2937">Breaks the request into steps, with common sense</text>
+<text x="34" y="150" font-size="15" fill="#1f2937">from language models (the AI behind chatbots).</text>
+<rect x="34" y="160" width="130.9" height="26" rx="13" fill="#ffffff" stroke="#d1d5db" stroke-width="1.25"/><circle cx="47" cy="173" r="8.5" fill="#f3f4f6" stroke="#9ca3af"/><text x="47" y="177.5" font-size="12" fill="#6b7280" font-weight="600" text-anchor="middle">1</text><text x="61" y="178" font-size="14" fill="#1f2937">pick up the cup</text>
+<rect x="170.9" y="160" width="141.54" height="26" rx="13" fill="#ffffff" stroke="#d1d5db" stroke-width="1.25"/><circle cx="183.9" cy="173" r="8.5" fill="#f3f4f6" stroke="#9ca3af"/><text x="183.9" y="177.5" font-size="12" fill="#6b7280" font-weight="600" text-anchor="middle">2</text><text x="197.9" y="178" font-size="14" fill="#1f2937">open dishwasher</text>
+<rect x="318.44" y="160" width="83.3" height="26" rx="13" fill="#ffffff" stroke="#d1d5db" stroke-width="1.25"/><circle cx="331.44" cy="173" r="8.5" fill="#f3f4f6" stroke="#9ca3af"/><text x="331.44" y="177.5" font-size="12" fill="#6b7280" font-weight="600" text-anchor="middle">3</text><text x="345.44" y="178" font-size="14" fill="#1f2937">put it in</text>
+<line x1="86" y1="198" x2="86" y2="235" stroke="#6b7280" stroke-width="2"/><path d="M86 244 L81 235 L91 235 Z" fill="#6b7280"/>
+<text x="100" y="226" font-size="13" fill="#6b7280">one step at a time</text>
+<rect x="16" y="246" width="404" height="136" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.25"/>
+<rect x="185.61" y="233" width="220.39" height="26" rx="13" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1"/>
+<text x="295.8" y="251" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">My car learned only this layer</text>
+<text x="34" y="280" font-size="20" fill="#1f2937" font-weight="600">Skill (a reflex)</text>
+<rect x="180.35" y="263" width="39.84" height="22" rx="11" fill="none" stroke="#9ca3af" stroke-width="1.25"/><text x="189.35" y="278" font-size="13" fill="#6b7280">fast</text>
+<text x="34" y="305" font-size="15" fill="#1f2937">Turns what it senses into motor commands.</text>
+<text x="34" y="326" font-size="15" fill="#1f2937">Learned by <tspan fill="#1d4ed8" font-weight="600">practice</tspan> and <tspan fill="#c2410c" font-weight="600">copying</tspan>.</text>
+<rect x="28" y="338" width="380" height="32" rx="8" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>
+<rect x="40.5" y="343.5" width="7" height="3" rx="1" fill="#1f2937"/><rect x="40.5" y="361.5" width="7" height="3" rx="1" fill="#1f2937"/><rect x="56.5" y="343.5" width="7" height="3" rx="1" fill="#1f2937"/><rect x="56.5" y="361.5" width="7" height="3" rx="1" fill="#1f2937"/><rect x="38" y="346" width="28" height="16" rx="5" fill="#1d4ed8"/><rect x="54" y="349" width="5" height="10" rx="1.5" fill="#ffffff"/>
+<text x="76" y="359" font-size="15" fill="#1d4ed8">steering and one pedal, 25 times a second</text>
+<line x1="86" y1="384" x2="86" y2="427" stroke="#6b7280" stroke-width="2"/><path d="M86 436 L81 427 L91 427 Z" fill="#6b7280"/>
+<text x="100" y="415" font-size="13" fill="#6b7280">commands</text>
+<line x1="246" y1="436" x2="246" y2="393" stroke="#6b7280" stroke-width="2"/><path d="M246 384 L251 393 L241 393 Z" fill="#6b7280"/>
+<text x="260" y="415" font-size="13" fill="#6b7280">what it senses</text>
+<rect x="16" y="438" width="404" height="60" rx="10" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="34" y="475" font-size="20" fill="#1f2937" font-weight="600">Body</text>
+<text x="92" y="474" font-size="15" fill="#1f2937">motors and sensors (wheels, hands, cameras)</text>
+<rect x="520" y="74" width="224" height="308" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.75" stroke-dasharray="7 5"/>
+<g transform="translate(536,90) scale(0.8)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1d4ed8"><line x1="15" y1="6" x2="15" y2="10"/><circle cx="15" cy="4" r="2.2" fill="#1d4ed8"/><rect x="3" y="10" width="24" height="18" rx="5" fill="#ffffff"/><circle cx="15" cy="19" r="5.5" fill="#dbeafe"/><circle cx="15" cy="19" r="1.8" fill="#1d4ed8" stroke="none"/><rect x="5" y="30" width="20" height="16" rx="4" fill="#ffffff"/><line x1="10" y1="46" x2="10" y2="53"/><line x1="20" y1="46" x2="20" y2="53"/></g><circle cx="48" cy="11" r="6" fill="#ffedd5" stroke="#1f2937"/><line x1="48" y1="20" x2="48" y2="34" stroke="#1d4ed8" stroke-dasharray="3 4"/><circle cx="48" cy="45" r="6" fill="none" stroke="#1d4ed8" stroke-dasharray="3 3"/><line x1="37" y1="54" x2="59" y2="54" stroke="#1f2937"/></g>
+<text x="596" y="120" font-size="20" fill="#1f2937" font-weight="600">World model</text>
+<text x="538" y="170" font-size="15" fill="#1f2937">Imagines the answer to</text>
+<text x="538" y="191" font-size="15" fill="#1f2937">“what happens if I do this?”</text>
+<text x="538" y="212" font-size="15" fill="#1f2937">so the robot can try a move</text>
+<text x="538" y="233" font-size="15" fill="#1f2937">in its head before making it.</text>
+<line x1="538" y1="290" x2="726" y2="290" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="538" y="318" font-size="15" fill="#1f2937" font-weight="600">Still an open problem</text>
+<text x="538" y="337" font-size="13" fill="#6b7280">(as of Dec 2026). Errors can</text>
+<text x="538" y="356" font-size="13" fill="#6b7280">grow with each imagined step.</text>
+<line x1="433" y1="140" x2="507" y2="140" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/><path d="M516 140 L507 145 L507 135 Z" fill="#9ca3af"/><path d="M424 140 L433 135 L433 145 Z" fill="#9ca3af"/>
+<text x="470" y="130" font-size="13" fill="#6b7280" text-anchor="middle">check a plan</text>
+<line x1="433" y1="312" x2="507" y2="312" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/><path d="M516 312 L507 317 L507 307 Z" fill="#9ca3af"/><path d="M424 312 L433 307 L433 317 Z" fill="#9ca3af"/>
+<text x="470" y="302" font-size="13" fill="#6b7280" text-anchor="middle">try a move</text>
+<text x="16" y="532" font-size="13" fill="#6b7280">Figure's Helix reads the scene 7 to 9 times a second with its slower model</text>
+<text x="16" y="551" font-size="13" fill="#6b7280">and sends motor commands 200 times a second, by its maker's own account (Figure, Feb 2025).</text>
+</svg>

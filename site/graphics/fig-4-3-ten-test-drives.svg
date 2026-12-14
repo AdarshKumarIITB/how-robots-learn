@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 403.5" width="760" height="403.5" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Ten test drives</title>
+<desc>Ten test drives of 64 runs each, the same runs for both cars. Runs finished: drive 1: 0 (dropped), drive 2: 0 (dropped), drive 3: 50, drive 4: 55, drive 5: 60, drive 6: 59 (dropped), drive 7: 54 (dropped), drive 8: 60, drive 9: 64, drive 10: 64. Kept drives: 3, 4, 5, 8, 9, 10. The unedited copy finished 0 in all ten drives.</desc>
+<rect width="760" height="403.5" fill="#ffffff"/>
+<defs><pattern id="fig43-dropped" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9ca3af" stroke-width="2.4"/></pattern></defs>
+<text x="34" y="24" font-size="13" fill="#6b7280" font-weight="600" text-anchor="middle">Drive</text>
+<text x="60" y="24" font-size="13" fill="#6b7280" font-weight="600">What it tried</text>
+<text x="292" y="24" font-size="13" fill="#6b7280" font-weight="600">Runs finished, of 64</text>
+<text x="562" y="24" font-size="13" fill="#6b7280" font-weight="600">What still went wrong</text>
+<line x1="16" y1="31" x2="744" y2="31" stroke="#e5e7eb" stroke-width="1"/>
+<text x="34" y="57" font-size="15" fill="#6b7280" font-weight="700" text-anchor="middle">1</text>
+<text x="60" y="57" font-size="15" fill="#6b7280">Hide its last pedal</text>
+<rect x="292" y="43.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<text x="528" y="57.5" font-size="16" fill="#6b7280" font-weight="700">0</text>
+<text x="562" y="56.5" font-size="13" fill="#6b7280">all crashed, <tspan font-weight="700" fill="#1f2937">dropped</tspan></text>
+<text x="34" y="88" font-size="15" fill="#6b7280" font-weight="700" text-anchor="middle">2</text>
+<text x="60" y="88" font-size="15" fill="#6b7280">Speed control on old wiring</text>
+<rect x="292" y="74.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<text x="528" y="88.5" font-size="16" fill="#6b7280" font-weight="700">0</text>
+<text x="562" y="87.5" font-size="13" fill="#6b7280">crashed or stalled, <tspan font-weight="700" fill="#1f2937">dropped</tspan></text>
+<text x="34" y="119" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">3</text>
+<text x="60" y="119" font-size="15" fill="#1f2937" font-weight="600">Rules for speed and steering</text>
+<rect x="292" y="105.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="105.5" width="175" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="119.5" font-size="16" fill="#0f766e" font-weight="700">50</text>
+<text x="562" y="118.5" font-size="13" fill="#6b7280">stalls, mostly on wet road</text>
+<text x="34" y="150" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">4</text>
+<text x="60" y="150" font-size="15" fill="#1f2937" font-weight="600">Wet-road switch</text>
+<rect x="292" y="136.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="136.5" width="192.5" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="150.5" font-size="16" fill="#0f766e" font-weight="700">55</text>
+<text x="562" y="149.5" font-size="13" fill="#6b7280">too fast into wet bends</text>
+<text x="34" y="181" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">5</text>
+<text x="60" y="181" font-size="15" fill="#1f2937" font-weight="600">Gentle wet speed, early brake</text>
+<rect x="292" y="167.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="167.5" width="210" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="181.5" font-size="16" fill="#0f766e" font-weight="700">60</text>
+<text x="562" y="180.5" font-size="13" fill="#6b7280">spins under hard braking</text>
+<text x="34" y="212" font-size="15" fill="#6b7280" font-weight="700" text-anchor="middle">6</text>
+<text x="60" y="212" font-size="15" fill="#6b7280">Softer brake in a slide</text>
+<rect x="292" y="198.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292.6" y="199.1" width="205.3" height="14.8" rx="3" fill="url(#fig43-dropped)" stroke="#9ca3af" stroke-width="1.25"/>
+<text x="528" y="212.5" font-size="16" fill="#6b7280" font-weight="700">59</text>
+<text x="562" y="211.5" font-size="13" fill="#6b7280">no gain, <tspan font-weight="700" fill="#1f2937">dropped</tspan></text>
+<text x="34" y="243" font-size="15" fill="#6b7280" font-weight="700" text-anchor="middle">7</text>
+<text x="60" y="243" font-size="15" fill="#6b7280">Drive 6 + brake cap</text>
+<rect x="292" y="229.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292.6" y="230.1" width="187.8" height="14.8" rx="3" fill="url(#fig43-dropped)" stroke="#9ca3af" stroke-width="1.25"/>
+<text x="528" y="243.5" font-size="16" fill="#6b7280" font-weight="700">54</text>
+<text x="562" y="242.5" font-size="13" fill="#6b7280">worse, <tspan font-weight="700" fill="#1f2937">dropped</tspan></text>
+<text x="34" y="274" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">8</text>
+<text x="60" y="274" font-size="15" fill="#1f2937" font-weight="600">Drive 5 + brake cap only</text>
+<rect x="292" y="260.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="260.5" width="210" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="274.5" font-size="16" fill="#0f766e" font-weight="700">60</text>
+<text x="562" y="273.5" font-size="13" fill="#6b7280">spins at high speed</text>
+<text x="34" y="305" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">9</text>
+<text x="60" y="305" font-size="15" fill="#1f2937" font-weight="600">Spin damper</text>
+<rect x="292" y="291.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="291.5" width="224" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="305.5" font-size="16" fill="#0f766e" font-weight="700">64</text>
+<text x="562" y="304.5" font-size="13" fill="#6b7280">none</text>
+<text x="34" y="336" font-size="15" fill="#1f2937" font-weight="700" text-anchor="middle">10</text>
+<text x="60" y="336" font-size="15" fill="#1f2937" font-weight="600">Same car, 64 new runs</text>
+<rect x="292" y="322.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<rect x="292" y="322.5" width="224" height="16" rx="3" fill="#0f766e"/>
+<text x="528" y="336.5" font-size="16" fill="#0f766e" font-weight="700">64</text>
+<text x="562" y="335.5" font-size="13" fill="#6b7280">none, <tspan font-weight="700" fill="#0f766e">submitted</tspan></text>
+<line x1="16" y1="354" x2="744" y2="354" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="383" font-size="15" fill="#c2410c" font-weight="600">Unedited copy, same runs</text>
+<rect x="292" y="369.5" width="224" height="16" rx="3" fill="#f3f4f6"/>
+<text x="528" y="383.5" font-size="16" fill="#c2410c" font-weight="700">0</text>
+<text x="562" y="382.5" font-size="13" fill="#6b7280">in all ten drives</text>
+</svg>

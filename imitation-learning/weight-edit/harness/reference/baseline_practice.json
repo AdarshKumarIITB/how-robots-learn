@@ -1,0 +1,1044 @@
+{
+ "laps": 32,
+ "finished": 0,
+ "crashes": 32,
+ "stalls": 0,
+ "ends": {
+  "barrier": 32
+ },
+ "reached_hairpin": 31,
+ "passed_hairpin": 0,
+ "mean_distance_m": 189.62295111932588,
+ "v100_median": 27.685776710510254,
+ "v100_n": 32,
+ "v170_dry_median": 36.918617248535156,
+ "v170_dry_n": 25,
+ "sim_steps": 16201,
+ "seeds": "80000-80031",
+ "weights": "harness/build/base_rounded.npz",
+ "laps_detail": [
+  {
+   "seed": 80000,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    386.43060996192537,
+    437.4553449045204
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9258781879047904,
+   "wet_mu": 0.24782095818702418,
+   "v_at": {
+    "100": 27.4927921295166,
+    "170": 36.81587600708008
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.91185709616323,
+   "furthest_pos_m": 190.91185709616323,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 256,
+   "sim_steps": 512,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80001,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    187.72462711687436,
+    249.92215033107124
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 0.9347325736351142,
+   "wet_mu": 0.30288631970423413,
+   "v_at": {
+    "100": 27.60826873779297,
+    "170": 36.364566802978516
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 189.50693979494216,
+   "furthest_pos_m": 189.50693979494216,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 255,
+   "sim_steps": 510,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80002,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    216.56854739023737,
+    286.24098775060236
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 1.038185871605346,
+   "wet_mu": 0.23631916480212856,
+   "v_at": {
+    "100": 27.766450881958008,
+    "170": 36.920196533203125
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.41698733669014,
+   "furthest_pos_m": 192.41698733669014,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 6.556510925292969e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80003,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    629.6121379161434,
+    686.4143966194237
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9641651009504758,
+   "wet_mu": 0.2318975743516338,
+   "v_at": {
+    "100": 27.62276268005371,
+    "170": 36.918617248535156
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.7542185248022,
+   "furthest_pos_m": 191.7542185248022,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 254,
+   "sim_steps": 508,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80004,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    282.1060418800429,
+    346.84039519591227
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.019526112511048,
+   "wet_mu": 0.28872506126264014,
+   "v_at": {
+    "100": 27.807178497314453,
+    "170": 36.9841423034668
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.333310191185,
+   "furthest_pos_m": 192.333310191185,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 252,
+   "sim_steps": 503,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80005,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    462.0191738124668,
+    522.5857859745324
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9662308623629364,
+   "wet_mu": 0.3289938999361053,
+   "v_at": {
+    "100": 27.648727416992188,
+    "170": 37.10776901245117
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.62183568056182,
+   "furthest_pos_m": 191.62183568056182,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 254,
+   "sim_steps": 507,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80006,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    494.6251164290622,
+    558.7178446930993
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.0368846595739867,
+   "wet_mu": 0.2502509284190444,
+   "v_at": {
+    "100": 27.757511138916016,
+    "170": 36.925819396972656
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.39709454425332,
+   "furthest_pos_m": 192.39709454425332,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 6.556510925292969e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80007,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    589.6220996170371,
+    636.9559549653654
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.043888918415148,
+   "wet_mu": 0.28705346818083916,
+   "v_at": {
+    "100": 27.80438804626465,
+    "170": 36.80681228637695
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.38095167289825,
+   "furthest_pos_m": 192.38095167289825,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80008,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    684.4550796012006,
+    745.273608842703
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9790047121013945,
+   "wet_mu": 0.2584743844874817,
+   "v_at": {
+    "100": 27.63116455078125,
+    "170": 37.10016632080078
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.8848890176559,
+   "furthest_pos_m": 191.8848890176559,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 253,
+   "sim_steps": 506,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80009,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    205.07676055038246,
+    263.7669510874623
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 0.9998250775528267,
+   "wet_mu": 0.32585850255524823,
+   "v_at": {
+    "100": 27.642480850219727,
+    "170": 37.045692443847656
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.0303448257455,
+   "furthest_pos_m": 192.0303448257455,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 252,
+   "sim_steps": 504,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80010,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    554.898795522232,
+    597.7229700594124
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.042585954018062,
+   "wet_mu": 0.26166153790111496,
+   "v_at": {
+    "100": 27.795963287353516,
+    "170": 36.78968048095703
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.96273294169498,
+   "furthest_pos_m": 192.96273294169498,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 252,
+   "sim_steps": 503,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80011,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    341.6458493253059,
+    406.1001490359191
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9511660325474832,
+   "wet_mu": 0.22921225168100948,
+   "v_at": {
+    "100": 27.63785171508789,
+    "170": 36.9028205871582
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.50014998336667,
+   "furthest_pos_m": 191.50014998336667,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 255,
+   "sim_steps": 509,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80012,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    670.1594820914434,
+    729.1906134485354
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9594317996778648,
+   "wet_mu": 0.34086205446664336,
+   "v_at": {
+    "100": 27.563331604003906,
+    "170": 36.971519470214844
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.46490787755138,
+   "furthest_pos_m": 191.46490787755138,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 254,
+   "sim_steps": 508,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80013,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    397.12326111915803,
+    442.929251200218
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.0085656272435235,
+   "wet_mu": 0.25900593129001853,
+   "v_at": {
+    "100": 27.71745491027832,
+    "170": 37.04740905761719
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.3499212127516,
+   "furthest_pos_m": 192.3499212127516,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 252,
+   "sim_steps": 504,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80014,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    525.1937399909508,
+    577.2605719186898
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9431257982790471,
+   "wet_mu": 0.30484502995605084,
+   "v_at": {
+    "100": 27.535614013671875,
+    "170": 36.924163818359375
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.96814723424228,
+   "furthest_pos_m": 190.96814723424228,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 255,
+   "sim_steps": 509,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80015,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    97.94962973583664,
+    150.30606329553848
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.01666796539027,
+   "wet_mu": 0.27183466127209577,
+   "v_at": {
+    "100": 28.82550621032715,
+    "170": -19.398273468017578
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 189.88597087428707,
+   "furthest_pos_m": 189.88597087428707,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 277,
+   "sim_steps": 553,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80016,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    525.6095617408498,
+    572.9719502836135
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9310754198050827,
+   "wet_mu": 0.27537189588643585,
+   "v_at": {
+    "100": 27.5610294342041,
+    "170": 36.90811538696289
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.90632087754136,
+   "furthest_pos_m": 190.90632087754136,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 256,
+   "sim_steps": 511,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80017,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    371.03534988751716,
+    438.20225740540593
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9960048334289512,
+   "wet_mu": 0.22409544253842545,
+   "v_at": {
+    "100": 27.7879695892334,
+    "170": 37.019412994384766
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.21005537521478,
+   "furthest_pos_m": 192.21005537521478,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 253,
+   "sim_steps": 505,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80018,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    244.70810666096799,
+    298.48199488345506
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.047203987380503,
+   "wet_mu": 0.2836597776023033,
+   "v_at": {
+    "100": 27.825359344482422,
+    "170": 36.799903869628906
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.80416102273082,
+   "furthest_pos_m": 192.80416102273082,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80019,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    187.50640525290586,
+    232.3277495295784
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 1.0172790160374512,
+   "wet_mu": 0.2786453077459539,
+   "v_at": {
+    "100": 27.78923797607422,
+    "170": 37.33909225463867
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 189.93227688738568,
+   "furthest_pos_m": 189.93227688738568,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 250,
+   "sim_steps": 500,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80020,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    627.0973040499695,
+    692.3402343597902
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9232402774731935,
+   "wet_mu": 0.32637244707593965,
+   "v_at": {
+    "100": 27.45749282836914,
+    "170": 36.85374069213867
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.6864009094307,
+   "furthest_pos_m": 190.6864009094307,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 256,
+   "sim_steps": 512,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80021,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    495.51157040716777,
+    551.699096653886
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9083752878321766,
+   "wet_mu": 0.23230210063752402,
+   "v_at": {
+    "100": 27.430347442626953,
+    "170": 36.5886344909668
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.39513915339097,
+   "furthest_pos_m": 190.39513915339097,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 257,
+   "sim_steps": 514,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80022,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    238.0795317486016,
+    282.35518566594635
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.00590785946367,
+   "wet_mu": 0.22401930831287342,
+   "v_at": {
+    "100": 27.695138931274414,
+    "170": 37.05580139160156
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.2899311388994,
+   "furthest_pos_m": 192.2899311388994,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 252,
+   "sim_steps": 504,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80023,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    412.0159860503728,
+    466.3373367483748
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9123157086984303,
+   "wet_mu": 0.34327067539022754,
+   "v_at": {
+    "100": 27.485034942626953,
+    "170": 36.664085388183594
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 190.28045028498406,
+   "furthest_pos_m": 190.28045028498406,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 257,
+   "sim_steps": 513,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80024,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    167.8629538650597,
+    233.07646299414472
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 0.9918972161387105,
+   "wet_mu": 0.24809386752516546,
+   "v_at": {
+    "100": 27.885013580322266,
+    "170": 9.362181663513184
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 200.82342183441472,
+   "furthest_pos_m": 200.82342183441472,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 288,
+   "sim_steps": 575,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80025,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    640.2027339537178,
+    692.4612585470811
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.0461145224231376,
+   "wet_mu": 0.28143488791224097,
+   "v_at": {
+    "100": 27.817092895507812,
+    "170": 36.6873893737793
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.25341576252322,
+   "furthest_pos_m": 192.25341576252322,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 5.364418029785156e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80026,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    687.360679639928,
+    748.6964659888785
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.0352686459292915,
+   "wet_mu": 0.2225371933964329,
+   "v_at": {
+    "100": 27.746423721313477,
+    "170": 36.93922424316406
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.31367880349694,
+   "furthest_pos_m": 192.31367880349694,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80027,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    590.0552411052172,
+    647.0427734056534
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 1.0462810712167947,
+   "wet_mu": 0.22774752796154113,
+   "v_at": {
+    "100": 27.819595336914062,
+    "170": 36.87393569946289
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 192.55797195680967,
+   "furthest_pos_m": 192.55797195680967,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 251,
+   "sim_steps": 502,
+   "forward_check_max_gap": 5.960464477539062e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80028,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    436.00773783849735,
+    501.7166648912432
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9805118857076034,
+   "wet_mu": 0.3082169924825905,
+   "v_at": {
+    "100": 27.645814895629883,
+    "170": 37.09059524536133
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.90728291284535,
+   "furthest_pos_m": 191.90728291284535,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 253,
+   "sim_steps": 506,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80029,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    635.9644865072437,
+    703.0574354916812
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9692163469207932,
+   "wet_mu": 0.2298936213257427,
+   "v_at": {
+    "100": 27.68630027770996,
+    "170": 37.114227294921875
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.69776757423338,
+   "furthest_pos_m": 191.69776757423338,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 254,
+   "sim_steps": 507,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80030,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    95.72824180929192,
+    144.00463780657617
+   ],
+   "wet_hairpin": false,
+   "tarmac_mu": 0.9298270921786725,
+   "wet_mu": 0.29693687059020274,
+   "v_at": {
+    "100": 24.300661087036133
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 119.18176931618446,
+   "furthest_pos_m": 119.18176931618446,
+   "reached_hairpin": false,
+   "passed_hairpin": false,
+   "decisions": 198,
+   "sim_steps": 396,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  },
+  {
+   "seed": 80031,
+   "kind": "line",
+   "start": {
+    "at_line": true,
+    "s": 0.0,
+    "ey": 0.0,
+    "epsi": 0.0,
+    "v": 0.0
+   },
+   "wet_s_range": [
+    223.7064025862838,
+    288.73485569243735
+   ],
+   "wet_hairpin": true,
+   "tarmac_mu": 0.9548612879567518,
+   "wet_mu": 0.29912835419387773,
+   "v_at": {
+    "100": 27.685253143310547,
+    "170": 37.112464904785156
+   },
+   "end_reason": "barrier",
+   "finished": false,
+   "distance_m": 191.3241331995514,
+   "furthest_pos_m": 191.3241331995514,
+   "reached_hairpin": true,
+   "passed_hairpin": false,
+   "decisions": 254,
+   "sim_steps": 508,
+   "forward_check_max_gap": 4.76837158203125e-07,
+   "car": "original"
+  }
+ ]
+}

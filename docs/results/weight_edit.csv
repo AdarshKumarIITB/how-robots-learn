@@ -1,0 +1,5 @@
+seed_range,car,finished,attempts,mean_adjusted_seconds
+30000-30099,edited,100,100,71.12340000000393
+95000-95999,edited,997,1000,71.13
+95000-95999,rl_lidar,988,1000,44.02
+95000-95999,unedited,0,1000,

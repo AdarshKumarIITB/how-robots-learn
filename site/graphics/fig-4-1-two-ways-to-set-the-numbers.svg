@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" width="760" height="322" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Two ways to set the numbers</title>
+<desc>My car's network has about 180,000 numbers. A weight on a link sets how much one thing affects the next. Practice and copying adjust many weights a little at a time. The AI model can choose weights to write a rule.</desc>
+<rect width="760" height="322" fill="#ffffff"/>
+<path d="M186,75 L330,69 M186,75 L330,93 M186,75 L330,117 M186,75 L330,141 M186,75 L330,165 M186,101 L330,69 M186,101 L330,93 M186,101 L330,117 M186,101 L330,141 M186,101 L330,165 M186,127 L330,69 M186,127 L330,93 M186,127 L330,117 M186,127 L330,141 M186,127 L330,165 M186,153 L330,69 M186,153 L330,93 M186,153 L330,117 M186,153 L330,141 M186,153 L330,165 M330,69 L435,69 M330,69 L435,93 M330,69 L435,117 M330,69 L435,141 M330,69 L435,165 M330,93 L435,69 M330,93 L435,93 M330,93 L435,117 M330,93 L435,141 M330,93 L435,165 M330,117 L435,69 M330,117 L435,93 M330,117 L435,117 M330,117 L435,141 M330,117 L435,165 M330,141 L435,69 M330,141 L435,93 M330,141 L435,117 M330,141 L435,141 M330,141 L435,165 M330,165 L435,69 M330,165 L435,93 M330,165 L435,117 M330,165 L435,141 M330,165 L435,165 M435,69 L539,101 M435,69 L539,137 M435,93 L539,101 M435,93 L539,137 M435,117 L539,101 M435,117 L539,137 M435,141 L539,101 M435,141 L539,137 M435,165 L539,101 M435,165 L539,137" fill="none" stroke="#e5e7eb"/>
+<line x1="186" y1="101" x2="330" y2="93" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="186" cy="75" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="186" cy="101" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="186" cy="127" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="186" cy="153" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="330" cy="69" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="330" cy="93" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="330" cy="117" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="330" cy="141" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="330" cy="165" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="435" cy="69" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="435" cy="93" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="435" cy="117" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="435" cy="141" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="435" cy="165" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="539" cy="101" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<circle cx="539" cy="137" r="5" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<text x="170" y="80" font-size="15" fill="#1f2937" text-anchor="end">Speed</text>
+<text x="170" y="106" font-size="15" fill="#1f2937" text-anchor="end">Last pedal</text>
+<text x="170" y="132" font-size="15" fill="#1f2937" text-anchor="end">Lidar distances</text>
+<text x="170" y="158" font-size="15" fill="#1f2937" text-anchor="end">Wet road ahead</text>
+<text x="553" y="106" font-size="15" fill="#1f2937">Steer</text>
+<text x="553" y="142" font-size="15" fill="#1f2937">Pedal</text>
+<text x="258" y="24" font-size="16" fill="#1f2937" font-weight="600" text-anchor="middle">A weight sits on each link</text>
+<text x="258" y="45" font-size="13" fill="#6b7280" text-anchor="middle">It sets how much one affects the next</text>
+<line x1="273" y1="111" x2="284" y2="122" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/>
+<circle cx="258" cy="97" r="21" fill="white"/>
+<clipPath id="fig41-lens"><circle cx="258" cy="97" r="21"/></clipPath>
+<g clip-path="url(#fig41-lens)"><line x1="186" y1="101" x2="330" y2="93" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="258" cy="97" r="21" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="744" y="84" font-size="24" fill="#1f2937" font-weight="700" text-anchor="end">About 180,000</text>
+<text x="744" y="106" font-size="15" fill="#6b7280" text-anchor="end">numbers in all</text>
+<text x="380" y="205" font-size="15" fill="#6b7280" font-weight="600" text-anchor="middle">Two ways to set them</text>
+<path d="M292,200 H194 V222 M468,200 H566 V222" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="16" y="222" width="356" height="86" rx="10" fill="#f9fafb"/>
+<text x="34" y="255" font-size="16" fill="#1f2937" font-weight="700">Learn them</text>
+<text x="144" y="255" font-size="13" fill="#6b7280">Practice or copying</text>
+<text x="34" y="282" font-size="15" fill="#1f2937">Adjust many weights a little at a time</text>
+<rect x="388" y="222" width="356" height="86" rx="10" fill="#f0fdfa"/>
+<text x="406" y="255" font-size="16" fill="#0f766e" font-weight="700">Write them</text>
+<text x="516" y="255" font-size="13" fill="#6b7280">Like a program</text>
+<text x="406" y="282" font-size="15" fill="#1f2937">Choose weights to write a rule</text>
+</svg>

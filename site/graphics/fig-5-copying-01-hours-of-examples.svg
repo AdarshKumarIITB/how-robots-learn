@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 504" width="760" height="504" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Hours of examples to copy from</title>
+<desc>Horizontal bar chart of hours of examples used to train a copying robot, on a scale where each gridline is 10 times the one before (1 hour to 100,000 hours). My game, on one road: my own driving, 122 drives, about 36 minutes; the machine teacher my car copied, about 8.5 hours. Real robots, where every new room, object and light is a new situation: DROID (2024), robot arms in 564 scenes, 350 hours; AgiBot World (2025), 100 robots and 217 tasks, 2,976 hours; pi-zero from Physical Intelligence (2024), 7 robot set-ups, over 10,000 hours; GEN-0 from Generalist (2025), 270,000 hours, a company claim, collected by people wearing a hand device with no robot. In the first three robot sets, people operate real robots. Bars start at 6 minutes. Robot data as reported, as of Dec 2026.</desc>
+<rect width="760" height="504" fill="#ffffff"/>
+<text x="16" y="28" font-size="18" fill="#1f2937" font-weight="700">Hours of examples to copy from</text>
+<rect x="16" y="50" width="12" height="12" rx="3" fill="#1d4ed8"/>
+<text x="34" y="61" font-size="13" fill="#1f2937">my game</text>
+<rect x="109.69" y="50" width="12" height="12" rx="3" fill="#c2410c"/>
+<text x="127.69" y="61" font-size="13" fill="#1f2937">people operate a real robot</text>
+<rect x="304.26" y="50" width="12" height="12" rx="3" fill="#047857"/>
+<text x="322.26" y="61" font-size="13" fill="#1f2937">people wear a hand device, no robot</text>
+<text x="336" y="98" font-size="13" fill="#6b7280" text-anchor="middle">1 h</text>
+<text x="410" y="98" font-size="13" fill="#6b7280" text-anchor="middle">10 h</text>
+<text x="484" y="98" font-size="13" fill="#6b7280" text-anchor="middle">100 h</text>
+<text x="558" y="98" font-size="13" fill="#6b7280" text-anchor="middle">1,000 h</text>
+<text x="632" y="98" font-size="13" fill="#6b7280" text-anchor="middle">10,000 h</text>
+<text x="706" y="98" font-size="13" fill="#6b7280" text-anchor="middle">100,000 h</text>
+<line x1="336" y1="140" x2="336" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="410" y1="140" x2="410" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="484" y1="140" x2="484" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="558" y1="140" x2="558" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="632" y1="140" x2="632" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="706" y1="140" x2="706" y2="234" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="262" y1="140" x2="262" y2="234" stroke="#9ca3af" stroke-width="1"/>
+<line x1="336" y1="280" x2="336" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="410" y1="280" x2="410" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="484" y1="280" x2="484" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="558" y1="280" x2="558" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="632" y1="280" x2="632" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="706" y1="280" x2="706" y2="466" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="262" y1="280" x2="262" y2="466" stroke="#9ca3af" stroke-width="1"/>
+<text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="16" y="132" font-size="16" fill="#1f2937" font-weight="700">My game:</text>
+<text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="104.59" y="132" font-size="16" fill="#6b7280">one road</text>
+<text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="16" y="272" font-size="16" fill="#1f2937" font-weight="700">Real robots:</text>
+<text stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" x="119.54" y="272" font-size="16" fill="#6b7280">every new room, object and light is a new situation</text>
+<text x="16" y="157" font-size="15" fill="#1f2937" font-weight="600">My own driving</text>
+<text x="16" y="175" font-size="13" fill="#6b7280">122 drives</text>
+<path d="M262,150 H315.64 Q319.64,150 319.64,154 V168 Q319.64,172 315.64,172 H262 Z" fill="#1d4ed8"/>
+<text x="327.64" y="166.5" font-size="15" fill="#1f2937" font-weight="700">36 min</text>
+<text x="16" y="203" font-size="15" fill="#1f2937" font-weight="600">The machine teacher</text>
+<text x="16" y="221" font-size="13" fill="#6b7280">a car that learned by practice</text>
+<path d="M262,196 H400.92 Q404.92,196 404.92,200 V214 Q404.92,218 400.92,218 H262 Z" fill="#1d4ed8"/>
+<text x="412.92" y="212.5" font-size="15" fill="#1f2937" font-weight="700">8.5 h</text>
+<text x="16" y="297" font-size="15" fill="#1f2937" font-weight="600">DROID (2024)</text>
+<text x="16" y="315" font-size="13" fill="#6b7280">robot arms in 564 scenes</text>
+<path d="M262,290 H520.26 Q524.26,290 524.26,294 V308 Q524.26,312 520.26,312 H262 Z" fill="#c2410c"/>
+<text x="532.26" y="306.5" font-size="15" fill="#1f2937" font-weight="700">350 h</text>
+<text x="16" y="343" font-size="15" fill="#1f2937" font-weight="600">AgiBot World (2025)</text>
+<text x="16" y="361" font-size="13" fill="#6b7280">100 robots, 217 tasks</text>
+<path d="M262,336 H589.05 Q593.05,336 593.05,340 V354 Q593.05,358 589.05,358 H262 Z" fill="#c2410c"/>
+<text x="601.05" y="352.5" font-size="15" fill="#1f2937" font-weight="700">2,976 h</text>
+<text x="16" y="389" font-size="15" fill="#1f2937" font-weight="600">π0 (2024)</text>
+<text x="16" y="407" font-size="13" fill="#6b7280">Physical Intelligence, 7 robot set-ups</text>
+<path d="M262,382 H628 Q632,382 632,386 V400 Q632,404 628,404 H262 Z" fill="#c2410c"/>
+<text x="640" y="398.5" font-size="15" fill="#1f2937" font-weight="700">10,000+ h</text>
+<text x="16" y="435" font-size="15" fill="#1f2937" font-weight="600">GEN-0 (2025)</text>
+<text x="16" y="453" font-size="13" fill="#6b7280">Generalist, company claim</text>
+<path d="M262,428 H733.92 Q737.92,428 737.92,432 V446 Q737.92,450 733.92,450 H262 Z" fill="#047857"/>
+<text x="727.92" y="444.5" font-size="15" fill="#ffffff" font-weight="700" text-anchor="end">270,000 h</text>
+<text x="16" y="490" font-size="13" fill="#6b7280">Each gridline is 10 times the one before. Bars start at 6 minutes. Robot data as reported, as of Dec 2026.</text>
+</svg>

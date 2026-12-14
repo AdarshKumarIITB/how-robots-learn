@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Value map</title>
+<desc>Value map of the mouse-and-cliff grid, halfway through practice. Each square shows the points the mouse expects to collect from there, as guessed by the critic, shaded from light (0) to dark blue (100). Rows from the top: 48 50 60 71 83 94; 49 51 61 72 84 96; 50 52 62 73 85 98; 40 cliff cliff cliff cliff cheese. The numbers grow toward the cheese; the column next to it is highest and outlined. The mouse sits at the start, the lowest square, worth 40.</desc>
+<rect width="760" height="260" fill="#ffffff"/>
+<rect x="244" y="26" width="312" height="208" fill="#ffffff"/>
+<rect x="244" y="182" width="52" height="52" fill="#9ac9fd"/>
+<rect x="244" y="26" width="52" height="52" fill="#82bafc"/>
+<rect x="296" y="26" width="52" height="52" fill="#79b5fb"/>
+<rect x="348" y="26" width="52" height="52" fill="#5a9ff9"/>
+<rect x="400" y="26" width="52" height="52" fill="#3d84f6"/>
+<rect x="452" y="26" width="52" height="52" fill="#2a6aed"/>
+<rect x="504" y="26" width="52" height="52" fill="#2057e0"/>
+<rect x="244" y="78" width="52" height="52" fill="#7eb8fc"/>
+<rect x="296" y="78" width="52" height="52" fill="#76b3fb"/>
+<rect x="348" y="78" width="52" height="52" fill="#579cf9"/>
+<rect x="400" y="78" width="52" height="52" fill="#3a81f6"/>
+<rect x="452" y="78" width="52" height="52" fill="#2867ec"/>
+<rect x="504" y="78" width="52" height="52" fill="#1f54dd"/>
+<rect x="244" y="130" width="52" height="52" fill="#7ab5fc"/>
+<rect x="296" y="130" width="52" height="52" fill="#74b1fb"/>
+<rect x="348" y="130" width="52" height="52" fill="#549af9"/>
+<rect x="400" y="130" width="52" height="52" fill="#387ef5"/>
+<rect x="452" y="130" width="52" height="52" fill="#2664eb"/>
+<rect x="504" y="130" width="52" height="52" fill="#1e51db"/>
+<rect x="296" y="182" width="208" height="52" fill="#ffedd5"/><path d="M296,188 L302,182 M296,198 L312,182 M296,208 L322,182 M296,218 L332,182 M296,228 L342,182 M300,234 L352,182 M310,234 L362,182 M320,234 L372,182 M330,234 L382,182 M340,234 L392,182 M350,234 L402,182 M360,234 L412,182 M370,234 L422,182 M380,234 L432,182 M390,234 L442,182 M400,234 L452,182 M410,234 L462,182 M420,234 L472,182 M430,234 L482,182 M440,234 L492,182 M450,234 L502,182 M460,234 L504,190 M470,234 L504,200 M480,234 L504,210 M490,234 L504,220 M500,234 L504,230" stroke="#c2410c" stroke-opacity="0.32" stroke-width="1.2"/><line x1="296" y1="183.25" x2="504" y2="183.25" stroke="#c2410c" stroke-width="2.5"/>
+<path d="M296,26 V234 M348,26 V234 M400,26 V234 M452,26 V234 M504,26 V234 M244,78 H556 M244,130 H556 M244,182 H556" stroke="#d1d5db" stroke-width="1"/>
+<line x1="296" y1="183.25" x2="504" y2="183.25" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="244" y="26" width="312" height="208" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="382.92" y="211.5" width="34.16" height="18" rx="9" fill="#ffedd5"/><text x="400" y="225" font-size="13" fill="#c2410c" font-weight="600" text-anchor="middle">cliff</text>
+<g stroke-linejoin="round"><path d="M511,208 L549,208 L549,220.16 L511,220.16 Z" fill="#fcd34d" stroke="#a16207" stroke-width="1.33"/><path d="M511,208 L545.2,195.84 L549,208 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.33"/><circle cx="520.12" cy="214.46" r="2.47" fill="#f2b632"/><circle cx="533.8" cy="212.94" r="3.23" fill="#f2b632"/><circle cx="542.92" cy="216.74" r="1.9" fill="#f2b632"/><circle cx="528.48" cy="217.88" r="1.33" fill="#f2b632"/><ellipse cx="538.36" cy="203.44" rx="2.28" ry="1.14" fill="#f2b632"/></g>
+<text x="270" y="57.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">48</text>
+<text x="322" y="57.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">50</text>
+<text x="374" y="57.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">60</text>
+<text x="426" y="57.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">71</text>
+<text x="478" y="57.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">83</text>
+<text x="530" y="57.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">94</text>
+<text x="270" y="109.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">49</text>
+<text x="322" y="109.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">51</text>
+<text x="374" y="109.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">61</text>
+<text x="426" y="109.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">72</text>
+<text x="478" y="109.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">84</text>
+<text x="530" y="109.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">96</text>
+<text x="270" y="161.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">50</text>
+<text x="322" y="161.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">52</text>
+<text x="374" y="161.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">62</text>
+<text x="426" y="161.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">73</text>
+<text x="478" y="161.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">85</text>
+<text x="530" y="161.25" font-size="15" fill="#ffffff" font-weight="600" text-anchor="middle">98</text>
+<text x="270" y="202.25" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">40</text>
+<text x="228" y="183" font-size="15" fill="#1f2937" font-weight="600" text-anchor="end">Each number = the points</text>
+<text x="228" y="202" font-size="15" fill="#1f2937" font-weight="600" text-anchor="end">the mouse expects from here</text>
+<text x="228" y="221" font-size="13" fill="#6b7280" text-anchor="end">guessed by <tspan font-weight="600" fill="#1f2937">the critic</tspan></text>
+<line x1="233" y1="197" x2="253" y2="197" stroke="#6b7280" stroke-width="1"/><circle cx="253" cy="197" r="2" fill="#6b7280"/>
+<rect x="506.5" y="28.5" width="47" height="151" rx="5" fill="none" stroke="#dbeafe" stroke-width="3"/>
+<text x="570" y="101" font-size="15" fill="#1d4ed8" font-weight="600">Near the cheese</text>
+<text x="570" y="120" font-size="13" fill="#1f2937">expects a lot</text>
+<g transform="translate(270,219)" stroke-linecap="round" stroke-linejoin="round"><path d="M-8.84,5.1 C-13.6,7.48 -17,5.44 -16.32,1.36 S-13.6,-3.4 -15.64,-5.44" fill="none" stroke="#4b5563" stroke-width="1.53"/><path d="M17,3.4 C12.92,-1.7 7.48,-5.78 0.68,-5.78 C-5.78,-5.78 -9.52,-1.02 -9.52,2.72 C-9.52,6.46 -6.46,7.82 -2.72,7.82 L8.16,7.82 C12.24,7.48 15.3,5.44 17,3.4 Z" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.1"/><circle cx="3.4" cy="-5.1" r="4.08" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.1"/><circle cx="3.4" cy="-5.1" r="2.45" fill="#f9a8d4"/><circle cx="10.2" cy="1.02" r="1.2" fill="#111827"/><circle cx="17" cy="3.4" r="1.36" fill="#ec4899"/></g>
+</svg>

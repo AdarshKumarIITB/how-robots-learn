@@ -1,0 +1,7 @@
+# Verified with CPython 3.12.5 on macOS.
+numpy==2.5.1
+scipy==1.18.0
+pygame==2.6.1
+gymnasium==1.3.0
+shapely==2.1.2
+pytest==9.0.3

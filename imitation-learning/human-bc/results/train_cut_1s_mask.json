@@ -1,0 +1,8 @@
+{
+  "n_train": 42769,
+  "n_heldout": 11319,
+  "passes": 29,
+  "best_pass": 23,
+  "sample_passes": 1240301,
+  "heldout_mse_own_cut": 0.002726574417655156
+}

@@ -1,0 +1,56 @@
+{
+  "algo": "PPO",
+  "net_arch": [
+    256,
+    256
+  ],
+  "features_extractor": "lidar_cnn",
+  "set_name": "v1_lidar",
+  "reward": "C",
+  "restart_p_line": 0.3,
+  "offtrack_terminal": true,
+  "n_envs": 10,
+  "n_steps": 1024,
+  "batch_size": 1024,
+  "n_epochs": 5,
+  "learning_rate": 0.0003,
+  "lr_final_frac": 0.1,
+  "target_kl": 0.03,
+  "ent_coef": 0.0,
+  "log_std_init": -1.0,
+  "std_floor_start": 0.1,
+  "std_floor_end": 0.1,
+  "use_sde": false,
+  "norm_reward": false,
+  "norm_obs": true,
+  "k": 2,
+  "H": 9,
+  "seed": 0,
+  "distill": {
+    "set_name": "v1_lidar",
+    "run": "lidar_control",
+    "mode": "control",
+    "round": 3,
+    "beta": 1.0,
+    "seed": 0,
+    "samples_total": 768492,
+    "samples_round": 154228,
+    "blocks": [
+      "round_0.npz",
+      "round_1.npz",
+      "round_2.npz",
+      "round_3.npz"
+    ],
+    "teacher_sha256": {
+      "model.zip": "31c063a35f60811684304154b268ac763313dd743b329a1f3c3e0c3cfbc0892e",
+      "vecnormalize.pkl": "7d0896183cd60991ff3fe56dc6c2c9bf67746284df29a519eb74a79ff993331b",
+      "config.json": "bd05856140623efee53efed348c341233327b03553c2571e5922437b80e29a8e"
+    },
+    "trained": true,
+    "target_clip": 1.5,
+    "lr": 0.0001,
+    "epochs": 10,
+    "critic": "not trained (pure imitation)"
+  },
+  "saved_at": "2026-10-28 21:01:52"
+}

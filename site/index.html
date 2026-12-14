@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Robots Learn: lessons from a racing game</title>
+<style>
+  :root {
+    --text: #1f2937;
+    --accent: #1d4ed8;
+    --highlight: #c2410c;
+    --muted: #6b7280;
+    --rule: #e5e7eb;
+  }
+  html { background: #ffffff; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 16px 64px;
+  }
+  /* paper title */
+  h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+  /* section titles */
+  h2 {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 72px 0 20px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  /* light breaks inside a section */
+  h3 {
+    font-size: 23px;
+    line-height: 1.3;
+    margin: 48px 0 12px;
+  }
+  p { margin: 0 0 16px; }
+  strong { font-weight: 600; }
+  figure {
+    margin: 32px 0 36px;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* section 1: sources */
+  .sources {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .sources-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .sources ul { margin: 0; padding-left: 18px; }
+  .sources li { margin-bottom: 4px; }
+  /* sections 3 and 4: outline only */
+  .outline-only {
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .outline-note {
+    margin: 0 0 4px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .outline-only h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+  .outline-only h2 ~ h2 { margin-top: 48px; }
+  .outline-only h3 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 20px 0 4px;
+  }
+  .outline-only ul.l1 { list-style: none; margin: 0; padding-left: 0; }
+  .outline-only ul.l2 { margin: 0; padding-left: 22px; }
+  .outline-only li { margin: 4px 0; }
+
+  /* ===== reading layers: contents bar, "In short" boxes, technical stretches, notes =====
+     How to use them in the text:
+       <div class="in-short"><ul><li>...</li></ul></div>   right after a section's h2 (the "In short" label is drawn by CSS)
+       <section class="tech" data-skip-to="resume-id" data-skip-label="the next topic"> ... </section>
+       <h3 data-nav-tech="mixed">  mark a heading with a mix of main story and technical material; use "full" if it is all technical
+       <aside class="note"><p><strong>Label.</strong> text</p></aside>   a segue, side note or graph caveat
+       <h3 data-nav-label="Short name">  shorter name in the contents bar;  <h3 data-nav-skip>  leaves a heading out of it */
+  :root {
+    --nav-w: 252px;
+    --tech-bg: #f1f4f8;
+    --tech-edge: #dfe5ed;
+    --tech-ink: #4f5b6b;
+    --tech-rule: #8794a7;
+    --note-bg: #fbf6ee;
+    --note-rule: #d9b37a;
+    --note-ink: #8a4510;
+    --short-bg: #f7f9fe;
+    --short-edge: #d6e0f5;
+  }
+  html { scroll-padding-top: 24px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  /* section numbers above each section title, so "Section 2" in the text is easy to find */
+  main { counter-reset: section; }
+  main > section > h2 { counter-increment: section; }
+  main > section > h2::before {
+    content: "Section " counter(section);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* contents bar */
+  .toc {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .toc a { color: inherit; text-decoration: none; }
+  .toc-title {
+    display: block;
+    margin: 0 0 18px 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .toc-list, .toc-sub { list-style: none; margin: 0; padding: 0; }
+  .toc-list > li { margin: 0 0 8px; }
+  .toc-sub { margin-top: 2px; }
+  .toc-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 4px 8px 4px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 5px 5px 0;
+  }
+  .toc-link:hover { color: var(--text); background: #f3f4f6; }
+  .toc-l2 { color: #374151; font-weight: 600; }
+  .toc-l3 { padding-left: 30px; font-size: 14px; }
+  .toc-num {
+    flex: none;
+    min-width: 12px;
+    color: #9ca3af;
+    font-variant-numeric: tabular-nums;
+  }
+  .toc-text { flex: 1 1 auto; min-width: 0; }
+  .toc-link.is-active {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    background: #eef3fd;
+  }
+  .toc-link.is-active .toc-num { color: var(--accent); }
+  .toc-tag {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 17px;
+    letter-spacing: 0.03em;
+    color: var(--tech-ink);
+    background: var(--tech-bg);
+    border: 1px solid var(--tech-edge);
+    border-radius: 4px;
+  }
+  .toc-tag.is-outline { color: #9ca3af; background: #fff; border-style: dashed; }
+  .toc-key {
+    margin: 20px 0 0 12px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .toc-bar { display: none; }
+  .toc-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .toc-toggle:hover { background: #f9fafb; }
+  .toc-burger, .toc-burger::before, .toc-burger::after {
+    display: block;
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+  }
+  .toc-burger { position: relative; }
+  .toc-burger::before, .toc-burger::after { content: ""; position: absolute; left: 0; }
+  .toc-burger::before { top: -5px; }
+  .toc-burger::after { top: 5px; }
+  .toc-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+  }
+  /* wide screens: a fixed column on the left */
+  @media (min-width: 1100px) {
+    body { padding-left: var(--nav-w); }
+    .toc {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+      box-sizing: border-box;
+      width: var(--nav-w);
+      padding: 46px 16px 32px 14px;
+      overflow-y: auto;
+      background: #fbfbfc;
+      border-right: 1px solid var(--rule);
+    }
+  }
+  /* narrow screens: a thin bar at the top that opens the same list */
+  @media (max-width: 1099.98px) {
+    html { scroll-padding-top: 68px; }
+    .toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+    }
+    .toc-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-sizing: border-box;
+      max-width: 792px;
+      min-height: 48px;
+      margin: 0 auto;
+      padding: 7px 16px;
+    }
+    .toc-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - 64px);
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 16px max(16px, calc((100% - 760px) / 2)) 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+    }
+    .toc.is-open .toc-panel { display: block; }
+    .toc-title { display: none; }
+  }
+
+  /* "In short" box at the top of a section */
+  .in-short {
+    margin: 0 0 32px;
+    padding: 14px 20px 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    background: var(--short-bg);
+    border: 1px solid var(--short-edge);
+    border-radius: 10px;
+  }
+  .in-short::before {
+    content: "In short";
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .in-short ul { margin: 0 0 6px; padding-left: 20px; }
+  .in-short li { margin: 0 0 6px; }
+  .in-short p { margin: 0 0 8px; }
+
+  /* The rule sits in the 16px page gutter, with no change in content width. */
+  .tech {
+    margin-block: 24px 28px;
+    margin-inline-start: -12px;
+    padding-inline-start: 11px;
+    border-inline-start: 1px solid var(--tech-rule);
+  }
+  .tech-head,
+  .tech-end,
+  .tech:not(.has-tech-markers)::before,
+  .tech:not(.has-tech-markers)::after {
+    display: block;
+    font-size: 14px;
+    color: var(--tech-ink);
+  }
+  .tech-head,
+  .tech:not(.has-tech-markers)::before {
+    margin: 0 0 16px;
+    padding: 5px 0;
+    border-block: 1px solid var(--tech-edge);
+  }
+  .tech-end,
+  .tech:not(.has-tech-markers)::after {
+    margin-top: 16px;
+    padding: 4px 0;
+    border-block-start: 1px solid var(--tech-edge);
+  }
+  /* With no script, the markers still name the part and where the story resumes. */
+  .tech:not(.has-tech-markers)::before {
+    content: "Technical part · Story resumes at " attr(data-skip-label);
+  }
+  .tech:not(.has-tech-markers)::after { content: "End of technical part"; }
+  .tech-skip { color: var(--accent); overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    h2 { margin-top: 48px; padding-top: 24px; }
+  }
+
+  /* one style for segues, side notes and graph caveats */
+  aside.note {
+    margin: 28px 0;
+    padding: 12px 18px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    background: var(--note-bg);
+    border-left: 3px solid var(--note-rule);
+    border-radius: 0 8px 8px 0;
+  }
+  aside.note > :last-child { margin-bottom: 0; }
+
+  /* small concept markers inside a run of text, e.g. <span class="concept-mark">② Better or worse than expected.</span> */
+  .concept-mark { color: var(--accent); font-weight: 600; }
+  ol.concept-list { list-style: none; padding-left: 0; }
+  aside.note > strong:first-child,
+  aside.note > p:first-child > strong:first-child { color: var(--note-ink); }
+
+  @media print {
+    .toc { display: none; }
+    body { padding-left: 0; }
+    .tech-head { break-after: avoid; }
+    .tech-end { break-before: avoid; }
+    .tech-head > span { display: none; }
+    .tech:not(.has-tech-markers)::before { content: "Technical part"; }
+  }
+</style>
+</head>
+<body>
+<nav class="toc" aria-label="Contents">
+  <div class="toc-bar">
+    <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="toc-burger" aria-hidden="true"></span>Contents</button>
+    <span class="toc-current"></span>
+  </div>
+  <div class="toc-panel" id="toc-panel">
+    <a class="toc-title" href="#top">How Robots Learn</a>
+    <ol class="toc-list"></ol>
+    <p class="toc-key"><strong>Technical</strong> marks a part you can skip in full. <strong>Has a technical part</strong> marks a heading with a skip link inside.</p>
+  </div>
+</nav>
+<main>
+
+<h1>How Robots Learn: lessons from a racing game</h1>
+<p>Robots learn the same way people do. Robots need to learn in a world that keeps changing, just like humans do. This whitepaper tries to motivate and discuss few robotics learning methods.</p>
+
+<section id="section-1">
+<h2 id="four-ways-of-learning">Four ways of learning</h2>
+<div class="in-short">
+  <ul>
+    <li>There are four ways we learn - by watching the world, copying others, trial and error and being told the rules.</li>
+    <li>Robots also need to learn since roads, warehouses and homes keep changing and no one can write a rule for every case.</li>
+    <li>For each of these four there is a robot version as well which is world models, imitation learning, reinforcement learning and hand-written control.</li>
+  </ul>
+</div>
+<p class="lead">I'll start by posing a few questions: Do you remember how you learned to ride a bike? How did you learn to play a new board game? Take some time to think about it. Learning to ride a bike was different from learning to play a new board game in a way. We (humans and even few animals) learn in a few different ways.</p>
+<p>There are four ways in which we learn - by watching the world, by copying other people, by trying, failing and trying again and by being told the rules.</p>
+<figure>
+  <img src="graphics/fig-1-1-four-ways-we-learn.svg" width="760" alt="Four everyday scenes, each in two steps. Watching the world: a baby drops a spoon from a high chair and watches it fall; later, a grown-up catches a glass as it tips off a table. Copying: a child watches a parent stir a pot, then stirs it the same way. Trial and error: a child wobbles on a bike, then rides. Instruction: a friend explains blackjack, then the listener plays a first hand right. Under each: you learn how things behave, what to do, what works, the rules.">
+</figure>
+<p><strong>1. Watching the world:</strong> As babies, we watch everything. And even though we don't realize, we learn a lot by just watching. Over our first years we work out how things behave. Things fall. Solid things do not pass through each other. Babies also notice when the world breaks its rules. For example, in one study, 11-month-olds were shown a toy that seemed to float in midair. When the babies were given the toy, they dropped it as if to check that it really falls (Stahl &amp; Feigenson 2015).</p>
+<p>As adults, we know how things behave so we don't notice it anymore. For example, if a glass tips at the edge of a table, your hand moves to catch it even without thinking. No one taught us this and we learnt it by watching and touching and testing things.</p>
+<p>So watching teaches us how the world behaves and that helps us guess what will happen next.</p>
+<p><strong>2. Copying:</strong> Think of a dish your mother makes. Most probably, you learnt it by standing next to her in the kitchen, seeing how much salt went in and when the onions came off the heat and then trying it yourself. Similarly, in your first week at a new job, you watch how a colleague handles a difficult customer and the next time, you handle it in a similar way.</p>
+<p>We copy very closely. If a child is shown how to open a box with a few extra steps that do nothing, the child copies those steps as well (Horner &amp; Whiten 2005; Lyons, Young &amp; Keil 2007). Adults copy even more (McGuigan, Makinson &amp; Whiten 2011).</p>
+<p>So copying teaches us what to do, from someone who already knows how.</p>
+<p><strong>3. Trial and error:</strong> There are some things that no one can really show you. When learning to ride a bike, someone probably held your seat and told you to pedal, but no one could tell you how to balance. You wobbled, fell, adjusted and tried again. Learning to swim was also similar. Every try told you if you did a bit better or a bit worse and slowly you kept what worked. Toddlers learning to walk take about 2,400 steps and fall 17 times in an hour of play (Adolph et al. 2012).</p>
+<p>So trial and error teaches us what works, from our own trials and errors.</p>
+<p><strong>4. Instruction:</strong> Now think of blackjack. You are taught the rules and the objective is to get closer to 21 than the dealer and do not go over. Just following the rules can help you play pretty well from the first game itself.</p>
+<p>So instruction gives us the rules directly and someone else probably had to learn them and codify them.</p>
+<p>If we look at the four again, we can sort them in a 2 by 2 - whether you learn on your own or from other people and whether you learn by watching or from feedback and rules.</p>
+<h3 id="why-robots-must-learn">Why robots must learn</h3>
+<p>Picture a robot arm in a car factory. All day, it picks up the same part from the same spot and puts it in the same place. Since nothing around the arm changes, an engineer can work out every move ahead of time and write it in. This is instruction, where the engineer did the learning and the robot follows the rules.</p>
+<p>Roads, warehouses and homes are not like this and they change all the time. For example, a cyclist swerves, a box falls into an aisle or a child leaves a toy on the floor. No one can write a rule for every case, so robots have to learn.</p>
+<figure>
+  <img src="graphics/fig-1-2-why-robots-must-learn.svg" width="760" alt="Left: a robot arm in a fenced factory cell, the same on day 1, day 2 and day 3; hand-written rules work. Right: a car meets a swerving cyclist, a warehouse robot meets a fallen box, a home robot meets a toy and a cat; no one can write a rule for every case.">
+</figure>
+<h3 id="how-robots-learn">How robots learn</h3>
+<p>Robots can learn in the same four ways we do.</p>
+<p>A robot learns to predict what happens next basis what it's currently seeing. Robots are trained over huge datasets of video and the predictor of "what happens next" is called a world model.</p>
+<p>A robot that copies uses imitation learning. We record a person doing the task and the robot learns to do what the person did at each moment.</p>
+<p>A robot that learns by trial and error uses reinforcement learning. It practises, earns points and does more of whatever scored better than it expected.</p>
+<p>A robot that follows rules uses hand-written control, like the factory arm.</p>
+<figure>
+  <img src="graphics/fig-1-3-each-way-has-a-robot-twin.svg" width="760" alt="A two-by-two grid. Columns: by watching, by feedback or rules. Rows: on your own, from others. Each box pairs a way people learn with its robot twin and what both learn. Watching the world and world models learn how things behave. Trial and error and reinforcement learning learn what works. Copying and imitation learning learn what to do. Instruction and hand-written control get the rules handed over.">
+</figure>
+<p>In real life, people and robots mix all four, so this is a rough guide.</p>
+<p>Human and robot brains are most similar in trial and error. Scientists recorded brain cells in monkeys that use a chemical called dopamine. A light came on and a moment later the monkey got a drop of juice. At first the cells fired when the juice arrived. Once the monkey learned that the light meant juice, the cells fired at the light and stayed calm when the juice came. When the juice did not come, the firing dipped (Schultz, Dayan &amp; Montague 1997). This means that the cells fire when things go better than expected and dip when things go worse.</p>
+<p>Reinforcement learning uses the same signal. The robot guesses how many points it will get and then does more of whatever beat its guess. Scientists still debate how far the match goes.</p>
+<figure>
+  <img src="graphics/fig-1-4-better-than-expected.svg" width="760" alt="Schematic, not real data. Left: dopamine cells in a monkey across three cases. Before learning, a burst when the juice comes. After learning, a burst at the light and no change at the juice. Juice left out, a burst at the light and a dip when the juice was due. Right: the robot version, where points got minus points expected gives plus one, zero or minus one, and the robot does more of what went better than expected.">
+</figure>
+
+<section class="sources">
+  <p class="sources-title">Sources</p>
+  <ul>
+    <li>Adolph, K. E., et al. (2012). How do you learn to walk? Thousands of steps and dozens of falls per day. <em>Psychological Science</em> 23(11), 1387–1394.</li>
+    <li>Horner, V., &amp; Whiten, A. (2005). Causal knowledge and imitation/emulation switching in chimpanzees and children. <em>Animal Cognition</em> 8, 164–181.</li>
+    <li>Lyons, D. E., Young, A. G., &amp; Keil, F. C. (2007). The hidden structure of overimitation. <em>PNAS</em> 104(50), 19751–19756.</li>
+    <li>McGuigan, N., Makinson, J., &amp; Whiten, A. (2011). From over-imitation to super-copying: Adults imitate causally irrelevant aspects of tool use with higher fidelity than young children. <em>British Journal of Psychology</em> 102(1), 1–18.</li>
+    <li>Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <em>Science</em> 275, 1593–1599.</li>
+    <li>Stahl, A. E., &amp; Feigenson, L. (2015). Observing the unexpected enhances infants' learning and exploration. <em>Science</em> 348, 91–94.</li>
+  </ul>
+</section>
+</section>
+
+<section id="section-2">
+<h2 id="my-racing-game">My racing game: a toy self-driving car</h2>
+<div class="in-short">
+  <ul>
+    <li>My racing game is a toy self-driving car. It senses the road with lidar or a bird's-eye picture (plus telemetry).</li>
+    <li>Every lap is new. The cones, the wet patch and the grip change at random.</li>
+    <li>A fixed list of 2,046 commands drove one lap in 40.9 seconds. But it finished none of 100 new laps.</li>
+  </ul>
+</div>
+<p class="lead">To illustrate some of the ways a robot's brain learns, I built a racing game. As of Dec 10, it doesn't cover world models but attempts to demonstrate the other three.</p>
+<p>The game is a toy version of a self-driving car. It is of course much simpler than a real road. The sensors are clean and never make mistakes, and there are no other cars or people on the road.</p>
+<h3 id="how-my-car-senses">How my car senses the road</h3>
+<p>A self-driving car senses the road in a few ways. Tesla's cars join the views from their cameras into one picture of the road from above, called a bird's-eye view. Waymo relies heavily on lidar (a laser scanner that measures how far away things are), alongside cameras and radar. Both also read telemetry (the car's own speed and how fast it is turning).</p>
+<p>I built my game car to sense the road in the same three ways.</p>
+<p>In the below graphic, the picture on the left is what I see when I play, but the car never gets that picture. Instead it gets either 128 lidar distances or a bird's-eye picture of the road around it.</p>
+<figure>
+  <img src="graphics/fig-2-1-how-my-car-senses.svg" width="760" alt="One moment in the game, shown three ways. What I see: the game picture, which my car never sees. What my car gets: lidar, like Waymo&#x27;s laser scanner, or a bird&#x27;s-eye picture, like Tesla&#x27;s camera view. What we both get: telemetry, the car&#x27;s own speed, steering and pedals: 60 km/h, steering 4.9 degrees right.">
+</figure>
+<aside class="note"><p><strong>Side note.</strong> The game can also give extra data that real cars don't get, like the exact grip of the road ahead. Some learning methods give this to a teacher while training. Will be discussed later.</p></aside>
+<h3 id="why-the-game-is-hard">Why the game is hard</h3>
+<p>What makes it hard is that every lap is new. The shape of the road stays the same, but the cones, the wet patch and the grip change at random every time. Below, the top map names the parts of the track. The three maps under it show what can change across laps:</p>
+<figure>
+  <img src="graphics/fig-2-2-every-lap-is-new.svg" width="760" alt="Top: a map of the road, the same on every lap, with its parts named. Cars start on the main straight (long and fast), turn round the hairpin (a tight U-turn) at the far right, come back through the chicane (a quick S-bend), go round the sweeping curve (a big, gentle bend) on the left, and return to the start. Below: three laps of the same road. Lap 1 has 13 cones and the wet patch on the hairpin. Lap 2 has 9 cones and the wet patch on the chicane. Lap 3 has 11 cones and the wet patch on the sweeping curve. The grip differs each lap too. Every lap has 9 to 13 cones and a wet patch 40 to 70 m long, with less than half the dry grip.">
+</figure>
+<p>The wet patch is what makes the game difficult for both humans and robots. Based on a simple physics estimate, the fastest safe speed through a tight bend like the hairpin drops from about 43 km/h to about 23 km/h - roughly half.</p>
+<p>A robot finds this hard because the wet patch moves every lap, so it can't memorise where to brake. And in my game, only the bird's-eye picture shows the wet patch. Lidar measures only distance, so it can't see it. A car with only lidar would find out once it starts to slide, so my lidar car also gets a thin strip of that picture straight ahead.</p>
+<p>You can try the game yourself here: <a href="play/">play the racing game in your browser</a>.</p>
+<h3 id="how-a-lap-is-scored">How a lap is scored</h3>
+<p>The goal is a fast and clean lap - hitting a cone or going off the track adds seconds, so a slower clean lap can beat a faster lap with a cone hit.</p>
+<figure>
+  <img src="graphics/fig-2-3-the-score.svg" width="760" alt="Score equals lap time, plus the number of cones hit times 3 seconds, plus the number of seconds off track times 1 second. Example: a 42.0 s lap with 1 cone hit and 2 s off track scores 47.0 s. The run ends early if the car hits the barrier or stays off track for 3 seconds in a row.">
+</figure>
+<h3 id="why-fixed-rules-break">Why fixed rules break</h3>
+<p>Think about the road you take to work every day, which you know turn by turn. Say one morning it has rained, there are cones in your lane where the road is being fixed and the corner you always take feels slippery. You would not need a new rule for each of these. You see what is in front of you, slow down and adjust. A list of commands written ahead of time can't do that.</p>
+<p>To show this, I wrote code that modelled the physics of the road, tires, the car and the entire environment that optimized a set of 2,046 steering and pedal commands for a given lap. With the given commands, for that given track, the car drives a clean lap in 40.9 seconds. That's an absurdly fast lap (you can try playing if you haven't and test your time!).<br><br>But if you think about it, this car isn't even seeing. It's just following commands. It completes the lap with 100% accuracy. No real brain (human or robot), that can see and react, can do any task with 100% accuracy. We make mistakes!</p>
+<p>However, this has downsides. Even on that same lap, 1% less grip is enough to crash the car. When I tried the set of commands on 100 new laps, it had 0% accuracy on all.</p>
+<figure>
+  <img src="graphics/fig-2-4-fixed-plan-fails.svg" width="760" alt="One map of the lap the commands were written for, with three runs of the same commands. With the grip they were planned for, the car drives a clean lap. With 1% less grip, it crashes into the barrier about two-thirds of the way round. With 1% more grip, it misses the hairpin and crashes into the barrier.">
+</figure>
+</section>
+
+<section id="section-3">
+<h2 id="practice-and-copying" data-nav-label="RL and imitation learning" data-nav-tech="mixed">Robots today learn mostly by reinforcement learning and imitation learning</h2>
+<p>In Section 2, planned commands drove a given lap in 40.9 seconds and finished none of 100 new laps. Rules work when you can foresee the world. Even today, this is the best way to program a robot for a given fixed task. But the trade-off is that you need a dedicated program code or robot for every task, which makes it difficult to scale.</p>
+<p>Most modern robot learning uses two methods. Learning by practice (trial and error) is called reinforcement learning (RL) and learning by copying is called imitation learning. They are not the only ones. World models are another. Some robots also plan their moves as they go instead of learning them, using a physics model that engineers build by hand or an AI chatbot's general knowledge, and teams often mix methods.</p>
+<p>We will deep-dive into both reinforcement learning and imitation learning, first build concepts and then see the results on our racing game.</p>
+
+<h3 id="reinforcement-learning" data-nav-label="Reinforcement learning" data-nav-tech="mixed">Reinforcement Learning: try, get points, adjust</h3>
+<p>Reinforcement learning is trial and error with points, very similar to learning to ride a bike.</p>
+<p>Say we have a mouse on a small grid. The cheese is in the far corner and there is a cliff between them. Each move takes the mouse one square up, down, left or right and costs 1 point. Reaching the cheese is worth 100 points, whereas moving onto a cliff square costs 100 points and also ends the run.</p>
+<figure>
+  <img src="graphics/fig-3-rl-01-mouse-and-cliff.svg" width="760" alt="A grid of 4 rows and 6 columns: the mouse's world, the environment. The mouse, the agent, starts on the bottom-left square, its state. The cheese is bottom-right and the four squares between them are the cliff. A move, an action, takes the mouse one square up, down, left or right. Points are the reward: minus 1 each move, plus 100 for the cheese, and minus 100 for moving onto a cliff square, which is a fall and ends the run. A run also ends after 50 moves.">
+</figure>
+<p>Over many runs, the mouse learns which moves collect the most points. In the end the mouse takes the short route to the cheese, right above the cliff.</p>
+<section class="tech" id="tech-mouse" data-skip-to="mouse-reward" data-skip-label="what happens with the wrong reward">
+<p>The mouse is the learner, called the <strong>agent</strong>, and the grid, cheese and cliff are its world, called the <strong>environment</strong>. At every step the mouse knows which square it is on (its <strong>state</strong>), picks a move (an <strong>action</strong>) and gets points (a <strong>reward</strong>). One run, from the start until it reaches the cheese or falls into the cliff, is called an <strong>episode</strong>.</p>
+<p>The mouse wants the most points over the whole run. The total is called the <strong>return</strong>. The best is the short route, right above the cliff: 7 moves and 93 points. Any other route takes more moves and thus scores less. An episode pays off only if the mouse ends at the cheese. So the mouse has to work out which early moves lead to good endings.</p>
+<figure>
+  <img src="graphics/fig-3-rl-02-two-routes.svg" width="760" alt="One grid with two routes from the mouse to the cheese. The short route runs along the row right above the cliff: 7 moves at minus 1 each, then plus 100 for the cheese, 93 points in all. The long route runs one row higher: 9 moves, 91 points. One run is an episode and all the points in one run are the return.">
+</figure>
+<p>How the mouse chooses is called its <strong>policy</strong>. The policy dictates the action of the agent at a given state. Policies can be deterministic or stochastic depending on which RL method we use. We can think of it as an arrow in every square, where a thicker arrow means a more likely move. At first every arrow is the same and about 94% of runs end in the cliff. With practice, the mouse makes the useful arrows thicker.</p>
+<p>Think of it like dishes at your usual restaurant. You might have tried a few and liked a fraction of them. A new one could be better or worse. But if you never "explore", you won't be able to "exploit" the crazy good new dishes. The mouse has a similar choice. If it only took the first route it found, it would never find a shorter one. So while it practises, it keeps making some random moves (<strong>exploring</strong>) and over time it sticks more to what works (<strong>exploiting</strong>).</p>
+<p>The randomness comes from the mouse's own exploring. It shrinks with practice: every move at first, 1 move in 5 halfway through and 1 in 100 at the end. Once the agent has learned, and is now implementing, it takes the best learned route (not random moves).</p>
+<figure>
+  <img src="graphics/fig-3-rl-03-policy-and-exploring.svg" width="760" alt="Two copies of the grid with the mouse's policy drawn as arrows in every square. Early, while exploring, every square has four arrows of 25 percent each and 94 percent of runs fall. After practice, while exploiting, one arrow per square leads up from the start, right along the short route above the cliff and down to the cheese, with almost no random moves, and 99 percent of runs reach the cheese.">
+</figure>
+
+<p>This part is a bit technical (feel free to skip it), so here is what we will cover. We will try to cover one way to implement RL called PPO (Proximal Policy Optimization). However, the ideas are more broad. Here is a list of ideas we will try to understand:</p>
+<ol class="concept-list">
+  <li>① A guess of how good each square is</li>
+  <li>② Better or worse than expected</li>
+  <li>③ Nudging the moves</li>
+  <li>④ Taking small steps</li>
+</ol>
+<p><span class="concept-mark">① A guess of how good each square is:</span> Waiting for the end of a run to judge every move is slow. So the mouse also needs to learn to guess how many points it can still expect from each square. This guess is called the <strong>value</strong>. There is a dedicated part of the learner (a dedicated neural network) that learns to guess the value - <strong>critic</strong>.</p>
+<p>In the below graphic, the mouse is halfway through practice, so 1 move in 5 is still random.</p>
+<figure>
+  <img src="graphics/fig-3-rl-04-value-map.svg" width="760" alt="A heat map of the grid halfway through practice. Each square shows the points the mouse expects to collect from there, as guessed by the critic. Rows from the top: 48, 50, 60, 71, 83, 94; 49, 51, 61, 72, 84, 96; 50, 52, 62, 73, 85, 98; and the start square, 40. The squares nearest the cheese are highest.">
+</figure>
+<p><span class="concept-mark">② Better or worse than expected:</span> Now the mouse can judge a move straight away. Say it is on the short route, right above the cliff, and expects 62 points from there. It moves right, pays 1 point for the move and lands on a square worth 73. That is −1 + 73 − 62 = 10 points better than it expected and this gap is called the <strong>advantage</strong>. A fall from the same square would be −100 − 62 = −162, which is far worse. It works like the dopamine cells in monkeys: a burst when things go better than expected and a dip when they go worse.</p>
+<figure>
+  <img src="graphics/fig-3-rl-05-better-than-expected.svg" width="760" alt="The value map from halfway through practice, with the mouse on the short route right above the cliff, where it expects 62. Moving right costs 1 point and lands where it expects 73: minus 1 plus 73 minus 62 equals plus 10, better than expected. Moving down is a fall: minus 100 minus 62 equals minus 162, worse than expected. Beside them, a schematic dopamine trace: a burst for better than expected, a dip for worse.">
+</figure>
+<p><span class="concept-mark">③ Nudging the moves:</span> The same +10 then teaches two parts of the mouse in the same step. The arrows choose (the actor) and the numbers judge (the critic).</p>
+<ol>
+  <li>The arrows: the move did better than expected, so it becomes a bit more likely. To illustrate, at this square, "right" goes from 85% to 88% and each of the other three possible moves goes from 5% to 4%. This rule is called the <strong>policy gradient</strong>: moves that did better than expected become more likely and moves that did worse become less likely.</li>
+  <li>The numbers: the critic expected 62 and got 72 (−1 + 73). It moves its guess a tenth of the way toward what happened, from 62 to 63. It does not go all the way since one run can be lucky or unlucky.</li>
+</ol>
+<p>This pair is called <strong>actor-critic</strong> and both get better together. Over many runs, the arrows along the short route get thicker and the numbers get closer to the truth.</p>
+<figure>
+  <img src="graphics/fig-3-rl-06-learning-step.svg" width="760" alt="The mouse makes one move right along the short route, right above the cliff: minus 1 plus 73 minus 62 equals plus 10, better than expected. That same plus 10 updates both parts at once. The arrows (the actor) make right more likely, from 85 to 88 percent, and each other move drops from 5 to 4 percent. The numbers (the critic) move the guess from 62 to 63, a tenth of the way toward the 72 that happened.">
+</figure>
+
+<p><span class="concept-mark">④ Taking small steps:</span> The mouse learns in rounds and in each round it practises a batch of runs and then updates its arrows. A big update can make the mouse turn back far too often, so <strong>PPO</strong> limits the credit it gets for making a move more likely. My racing cars learned with PPO and used the same 20% setting as in the below graphic.</p>
+<figure>
+  <img src="graphics/fig-3-rl-07-small-steps.svg" width="760" alt="The mouse practises, updates its arrows and practises again. With 1 random move in 5, about 74 in 100 runs reach the cheese and 26 fall. A lucky run with a turn back scores 91 against the 40 expected from the start. After a big update, turning back goes from 5 to 85 percent, or 17 times as likely. The mouse walks back and forth. About 71 in 100 fall, 25 reach the cheese and 4 run out of time. PPO gives no extra credit for making this move more than 20 percent more likely. In the small update shown, turning back goes from 5 to 6 percent. About 26 in 100 still fall. Turning back is 11 points worse than expected, so the mouse has a reason to turn back less often in the next update.">
+</figure>
+<aside class="note"><p><strong>Side note.</strong> A grid this small does not really need PPO. Even a small table with one set of arrows per square learns fine with much smaller and simpler algorithms. PPO is useful on big problems like my racing game, where one change to the learner moves its choices in many places at once.</p></aside>
+</section>
+<p id="mouse-reward">Whatever the method, the only way I can tell the mouse what I want is through the reward. The mouse learns whatever I pay for, even if that is not what I meant. In the below graphic, moves are free and a fall costs 200 points. If the mouse is 60% sure of reaching the cheese, it will do better by staying still till the time runs out. So if we pay for the wrong thing, staying still looks like the best option. Charging 1 point for every move fixes it.</p>
+<figure>
+  <img src="graphics/fig-3-rl-08-mouse-that-sits.svg" width="760" alt="A mouse 60 percent sure of reaching the cheese; a fall is minus 200 and a run ends after 50 moves. Left, moves are free: trying scores minus 20 on average (60 percent plus 100, 40 percent minus 200) and staying still until time runs out scores 0, so staying still looks best. Right, the only change is that each move costs 1 point: trying scores about minus 26 on average (plus 93, or about minus 204 for a fall) and staying still costs 50, so trying looks best.">
+</figure>
+
+<h3 id="practice-in-my-game" data-nav-label="RL in my game" data-nav-tech="mixed">Reinforcement learning in my game</h3>
+<p>My racing game works the same way, only much bigger. For the mouse, we could keep a table with a set of arrows for every square, telling it which way to move. The car can be at any place, driving at any speed. So we can't maintain a table of "actions" for each (location, speed) pair. A neural network makes the choice instead: what the car senses goes in, and steering and pedal come out.</p>
+<figure>
+  <img src="graphics/fig-3-rl-09-grid-to-track.svg" width="760" alt="Five pairs. Left, a part of the mouse-and-cliff toy; right, its twin in my racing game. The grid becomes the track. The table, with an arrow and a number for each square, becomes a neural network: what the car senses goes in, steering and pedal come out. The cliff becomes leaving the road. The short route, right above the cliff, becomes the fast line: brake late, near the edge. The mouse sits and the car parks, each next to a clock: a wrong reward makes staying still the best choice.">
+</figure>
+<p>Remember that this racing game is a simulated environment? A simulated environment has near-perfect information, so I made the problem easier for myself and started with a car that has privileged information. It has all the information that it can possibly have: the current friction, where the bend is ahead, where the cones are located, etc. This makes the problem a lot simpler for RL to solve. I called it the privileged information car.</p>
+<p>Driving was the only problem that RL had to solve. But the reward function I first wrote was wrong, and my car ended up staying parked. Just like with the mouse, a wrong reward makes the agent choose staying still as the best option. As per my calculation, if the car is less than about 70% sure that it will finish, it would score more by standing still. So the car finished 0 out of 100 laps.</p>
+<p>The next score got it moving, but slowly. At best it finished 43 of 100 new laps and those took over 80 seconds.</p>
+<p>So I changed the reward function and a few other things in how the car was trained. Then I trained two more cars, one with lidar and one with a bird’s-eye picture.</p>
+<section class="tech" id="tech-game-training" data-skip-to="practice-final-exam" data-skip-label="the final exam">
+<p>The mouse maze was a toy example. There are many complexities that get added when we get to the racing game. For example, braking, steering are continuous actions. The current state of the car has far more parameters than knowing which cell we are on. The environment isn't static, it has dynamic cones and wet patch and friction. So the implementation involved a lot of ML engineering to know what the right "reward function" should be. What should be the right set of tune parameters while training our PPO network? How do we ensure that we have explored enough before exploiting? How do we ensure that we are learning correctly? We won't go into the technical details of all of these questions. However, I would go through the process.</p>
+<p>To 'ML engineer' so as to speak, I changed 5 variables of the process: random starting points on the track, fewer and more useful inputs, a reward function that paid for speed, smaller learning updates and a minimum exploring as a must. And of course ten times more practice. And it worked!</p>
+<p>The two new cars did not get any privileged information. After every million driving steps (a step is one decision by the car and to complete a race it needs to make about 1,000 correct decisions), I tested each car on the same set of test laps.</p>
+<figure>
+  <img src="graphics/fig-3-results-01-learning-curves.svg" width="760" alt="Two charts on one axis: millions of driving steps of practice, 0 to 22, with the first test after 1 million. Perfect information is blue, lidar orange, bird's-eye picture grey. Top: laps finished of the same 100 test laps. The lines jump up and down, with big dips such as the lidar car's 44 at 9 million and 47 at 13 million. The cars I kept finished 96 (picture, 13 million), 100 (lidar, 17 million) and 98 (perfect information, 21 million). A last stage, where crashes cost more, ran from 16 million for lidar and from 20 million for perfect information. Bottom: seconds per finished lap, penalties included. At 2 million steps most laps were finished, but slowly. All three lines then fall, 8 to 12 seconds per lap, to 42.6 seconds (picture), 43.7 (lidar) and 43.5 (perfect information). Faint lines show the same practice after each kept car. The kept cars were picked on these same 100 laps, so they are a little lucky.">
+</figure>
+</section>
+<p id="practice-final-exam">The final exam for all 3 cars was 1,000 new laps:</p>
+<figure>
+  <img src="graphics/fig-3-results-02-final-exam.svg" width="760" alt="The final exam of my three cars: 1,000 new laps, one try each. Left, laps not finished out of 1,000: perfect information 44 (956 finished), lidar 13 (987 finished), bird's-eye picture 41 (959 finished). Right, seconds per finished lap, penalties included: perfect information 43.2, lidar 44.1, bird's-eye picture 43.0. These bars start at zero and look almost the same.">
+</figure>
+<aside class="note"><p><strong>How to read these graphs.</strong> Please note that these results are not the limit of any method. They were limited by how much compute I gave each car and the process I used, and with more ML engineering all three cars could get much better. So I would not read too much into the gaps between them.</p>
+<p>First is the number of training runs, the lidar car and the picture car had one main training run each whereas the privileged information car had three training runs and I kept the best one.</p>
+<p>Second is luck, the random start of a run alone changes the results a lot. I started the same privileged information set-up three times and after 1 million steps, it finished anywhere from 19 to 46 of the test laps. At the end, it finished 80 to 98. The lidar car's strong start comes from just one run, so I can't tell if it was luck or not.</p>
+<p>In the last stage, I changed the rewards slightly for two of the cars and the picture car had no change.</p>
+<p>On an earlier set of 1000 new laps, the lidar car and the privileged information car were level - the lidar car did not finish 22 laps and the privileged information car did not finish 25.</p></aside>
+
+<h3 id="imitation-learning" data-nav-label="Imitation learning">Imitation learning: learn from examples</h3>
+<p>Think of a driving lesson. Say we want a robot car (the student) to learn to drive by copying a good driver (the teacher). A camera records the road ahead and what the teacher does with the wheel and pedals. Every moment becomes a pair of what was seen and what the teacher did.</p>
+<figure>
+  <img src="graphics/fig-3-il-01-flashcards.svg" width="760" alt="The teacher's one good drive along a road that bends left, with three moments marked: straight, bend ahead, in the bend. Each moment becomes a flashcard. The front shows what the car saw, the road ahead. The back shows what the teacher did: full speed, brake, steer left. On the right, the student has learned the cards and answers a new moment it has not seen: a little left.">
+</figure>
+<p>This is called behaviour cloning. It is ordinary supervised learning, like flashcards with the answer on the back. Every moment already comes with the right answer, so there is no score, no exploring and no crashing, which is why it is fast. (In 1990, Pomerleau's ALVINN, one of the first self-driving vans, learned to steer this way from about five minutes of a person driving.)</p>
+<p>The problem with this is that small mistakes snowball. Say the student drifts a little to one side. Now it is somewhere the teacher never drove, so it has no flashcards from there and its next mistake is bigger.</p>
+<figure>
+  <img src="graphics/fig-3-il-02-errors-snowball.svg" width="760" alt="A road with the teacher's line down the middle, inside a pale band labelled where the teacher drove: examples here. The student's line starts on it, then peels away. 1, a small mistake. 2, where the teacher never drove: no examples here. 3, so a bigger mistake. The gap to the teacher's line grows at each step until the student goes off the road.">
+</figure>
+<aside class="note"><p><strong>Compounding errors.</strong> The student ends up in places that look different from the ones it learned from. This is called "distribution shift". In the worst case, a drive twice as long can bring four times as many mistakes (Ross &amp; Bagnell 2010).</p></aside>
+<p>There are two common fixes.</p>
+<p><strong>1. Show recoveries:</strong> the teacher's hands shake a little on purpose, so the car drifts off line and the teacher brings it back. Each flashcard still records what the teacher meant to do, so the answer stays clean. (In 2016, NVIDIA's test car did something similar. Two extra cameras looked slightly left and right, and their pictures were labelled with the steering that brings the car back.)</p>
+<p><strong>2. DAgger (short for dataset aggregation):</strong> the student drives and the teacher says at every moment what it should have done. Those moments join the pile, and the student learns again and drives again (Ross, Gordon &amp; Bagnell 2011). This is pretty much what a driving instructor does from the passenger seat.</p>
+<figure>
+  <img src="graphics/fig-3-il-03-two-fixes.svg" width="760" alt="Two panels with the same road and bend. Fix 1, show recoveries: the teacher drives and its hands shake a little on purpose, so its line weaves; each card keeps the clean answer, steer back to the middle, and the band of examples gets wider. Fix 2, correct the student, called DAgger: the student drives wide in the bend while the teacher says steer left now; these become new examples where it went; add them to the pile, retrain, drive again, and repeat.">
+</figure>
+
+<h3 id="copying-in-my-game" data-nav-label="Imitation in my game" data-nav-tech="mixed">Imitation learning in my game</h3>
+<p>I first recorded my own driving to see if my car could copy it. It came to 122 drives, but I was not able to drive well in my own game. (I encourage you to try as well! It's a tough game with real physics). I finished only 9 of 103 attempts. So a large part of what the car would copy was me making mistakes. To train it well, I would have had to record many more drives manually and then pick out the few good ones for the car to learn from.</p>
+<p>Real robots also have the same problem, even on tasks that are easy for people. Folding clothes is simple for us but we still make mistakes while folding, so teams have to filter what they record and keep only the data that actually helps, though some mistakes are worth keeping because they show how to recover.</p>
+<p>I knew my drives were not good enough, so I needed a better teacher. The car trained using reinforcement learning had learned to drive well by practice. Having a simulator makes possible practise without risking a real car possible. At any instant, the student can ask the teacher what it would do. Imitation learning from a machine teacher like this is called <strong>teacher-student distillation</strong>.</p>
+<p>The teacher car then taught a lidar student. The teacher had privileged information, like the exact grip of the road. The student only had its own sensors. In half of its drives, the teacher drove with "shaky hands". The student finished 95 of 100 new laps at about 44 seconds a lap, and it took under 1 million steps of teacher driving.</p>
+<section class="tech" id="tech-machine-teacher" data-skip-to="two-teachers" data-skip-label="the two teachers’ results">
+<figure>
+  <img src="graphics/fig-3-il-04-privileged-teacher.svg" width="760" alt="One moment on the same road, shown twice. Teacher: drives well already, learned by practice in the simulator. Dashed tags on its road are optional extras, facts a real car can't sense: dry, grip 1.0; wet, grip 0.3; left bend in 60 m. Student: real sensors only, lidar distances and its speed, 60 km/h, with no grip numbers and no map of bends ahead; it copies the teacher. Between them, the teacher's answer at every moment: brake, steer left a little. The teacher stays in the simulator; the student can go to a real car.">
+</figure>
+<p>A simulator can also let the teacher cheat. The teacher can see facts which a real car cannot sense, like the exact grip of the road or the bends coming ahead. These extra facts are called <strong>privileged information</strong>. They are optional, but in many robots they make the teacher much easier to train. In 2020, ANYmal, a four-legged robot, learned to walk over real mud, snow and rubble this way with no practice in the real world. In my game, my lidar car did well without those extra facts. It had 17 million steps of RL training and finished more exam laps (987 against 956 of 1,000). The training set-ups differed, so this does not show what caused the difference. Extra information can also make imitation learning harder: the teacher can brake for a reason the student cannot directly see.</p>
+<p>On the laps I used to pick checkpoints, the lidar car trained with RL first reached at least 95 finishes at 2 million steps. It finished 98 of 100 at about 50 seconds a lap. The student was tested on a different set of laps. A student that saw the bird's-eye picture got to 99 of 100 on that second set.</p>
+</section>
+<p id="two-teachers">Later, for completeness, I went back and tested imitation learning on my own drives. The car trained on my drives finished none of 100 new laps. Below are the two side by side:</p>
+<figure>
+  <img src="graphics/fig-3-il-05-two-teachers.svg" width="760" alt="Two teachers side by side: me on the left, the machine teacher on the right. How well the teacher drove: I finished 9 of 103 tries. My car that learned by practice (it also had perfect information) finished 99 of 100 checking laps. Examples to copy: 54,088 moments, about 36 minutes, and most of my hairpin examples came from crashed drives, against 768,492 moments, about 8.5 hours of driving. Shaky hands on purpose, to show recoveries: none in mine, in half the machine teacher's drives. The student finished 0 of 100 laps copying me and 95 of a different 100 copying the machine teacher.">
+</figure>
+<p>If a good teacher exists, imitation learning is fast and safe given every moment comes with the right answer and we can add examples of recovery.</p>
+
+<h3 id="practice-or-copying" data-nav-label="RL or imitation learning?">Reinforcement learning or imitation learning?</h3>
+<p>Imitation learning is cheap when we want to pass on a skill. To find a new one, reinforcement learning is the way but it is expensive. Neither of them gives a robot a way to learn the real world without crashes or a teacher and this gap is the reason world models are important.</p>
+<figure>
+  <img src="graphics/fig-3-compare-01-cost-scoreboard.svg" width="760" alt="With reinforcement learning (practice), my lidar car finished 99 of 100 new laps. It used 17 million driving steps and 85 million training passes. With imitation learning (copying), the student finished 95 of the same 100 laps. It used under 1 million driving steps and 26 million training passes.">
+</figure>
+<p>The RL car drove for about 8 days non-stop in game time. Imitation learning was cheap for the student, but someone had to pay for the teacher to learn.</p>
+<aside class="note"><p><strong>Reading the chart.</strong> A driving step is one decision by the car. A training pass is one example going through the network as it learns. The imitation learning numbers are for the student only and leave out the cost of training the teacher. Both cars were tested on the same laps.</p></aside>
+<p>Reinforcement learning has one big strength. It can end up better than any teacher, while plain imitation learning can at best match its teacher.</p>
+<p>Both ways lean on help a real robot may not have. I used a hand-written simulator for RL, and my student copied a teacher that had practised in the same simulator. A world model learns how the world works by watching, like the baby with the floating toy. A robot could then practise or plan inside its own model, with fewer real crashes and no teacher. I did not try world models yet and plan to do it later on a more complex setup.</p>
+
+<section class="sources">
+  <p class="sources-title">Sources</p>
+  <ul>
+    <li>Bojarski, M., et al. (2016). End to end learning for self-driving cars. arXiv:1604.07316.</li>
+    <li>Hugging Face. Deep Reinforcement Learning Course. huggingface.co/learn/deep-rl-course.</li>
+    <li>Lee, J., Hwangbo, J., Wellhausen, L., Koltun, V., &amp; Hutter, M. (2020). Learning quadrupedal locomotion over challenging terrain. <em>Science Robotics</em> 5(47).</li>
+    <li>Pomerleau, D. A. (1990). Rapidly adapting artificial neural networks for autonomous navigation. <em>Advances in Neural Information Processing Systems</em> 3.</li>
+    <li>Ross, S., &amp; Bagnell, J. A. (2010). Efficient reductions for imitation learning. <em>AISTATS</em>, 661–668.</li>
+    <li>Ross, S., Gordon, G. J., &amp; Bagnell, J. A. (2011). A reduction of imitation learning and structured prediction to no-regret online learning. <em>AISTATS</em>, 627–635.</li>
+    <li>Schulman, J., Wolski, F., Dhariwal, P., Radford, A., &amp; Klimov, O. (2017). Proximal policy optimization algorithms. arXiv:1707.06347.</li>
+    <li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press.</li>
+  </ul>
+</section>
+</section>
+
+<section id="section-weights">
+<h2 id="programming-the-weights" data-nav-tech="mixed">Programming the weights directly</h2>
+<div class="in-short">
+  <ul>
+    <li>Reinforcement learning and imitation learning set the weights of a neural network by training. You can also write the weights directly, like a program.</li>
+    <li>An AI model did this on the car that imitated my driving. With no new training, the car went from 0 of 100 laps to 997 of 1,000 new laps, but at 71 seconds a lap against 44 for the RL car.</li>
+    <li>It worked because my network is small and every input has a known meaning. Big networks are much harder to edit this way.</li>
+  </ul>
+</div>
+<p class="lead">Reinforcement learning and imitation learning both set the numbers inside a network by learning. You can also write the numbers yourself, the way you would write a program. I tried it on the car that imitated my driving. It was trained by imitation learning on my driving recordings and finished 0 of 100 laps.</p>
+<figure>
+  <img src="graphics/fig-4-1-two-ways-to-set-the-numbers.svg" width="760" alt="My car's network has about 180,000 numbers. Speed, last pedal press, lidar distances and wet road ahead go in. Steering and pedal commands come out. A magnifying glass picks out a link. Its weight sets how much one thing affects the next. Practice and copying adjust many weights a little at a time. Writing sets chosen weights to make a rule.">
+</figure>
+<p>I gave an AI model the weights of the car that imitated my driving. It wrote driving rules straight into those weights and test-drove the car to check them. There was no new training.</p>
+<section class="tech" id="tech-weight-edit" data-skip-to="weight-edit-results" data-skip-label="How it did">
+<p>A neural network is just numbers: each neuron takes its inputs, multiplies each one by its own number (a weight), adds them up with one more number (a bias) and squashes the result into a range. That is simple arithmetic, so if you know what each input means, you can write a rule into a neuron. Below is a speed limit that an AI model wrote into one neuron of my car. "Free road ahead" is how far the car's straight-ahead lidar beams reach before they hit a road edge or an obstacle.</p>
+<figure>
+  <img src="graphics/fig-4-2-a-rule-becomes-a-neuron.svg" width="760" alt="More free road ahead raises the speed limit. The rule calls for braking above the limit and acceleration below it. The same rule sits in one neuron with a positive weight on free road ahead and a negative weight on car speed. The neuron feeds the pedal.">
+</figure>
+
+<h3 id="ai-as-programmer" data-nav-label="AI writes the weights" data-nav-tech="full">An AI model writes the weights of the neural network</h3>
+<p>In November 2026, a team at MIT showed that an AI model can do this by itself (Takehi et al. 2026).</p>
+<p>First, why did the car fail? When I drove, I mostly held the pedal where it was from one moment to the next. So the car that imitated me learned the same habit. It paid more attention to its last pedal press than to how fast it was going.</p>
+<p>I first tried it MIT's way. I gave an AI model the weights and a page explaining what each input meant. I asked for all the edits in one reply, with no test drives. I tried this twice. Both times the edits pushed the pedal a little towards braking. Since the car kept repeating its last pedal press, that small push kept adding up. Once the car started braking, it never let go.</p>
+<p>The AI model could spot the habit in the weights. But reading the weights could not tell it whether a change would help. For that, it had to drive the car, see what went wrong and try a fix. So I gave it 10 test drives. In each one, the edited and the unedited car drove the same runs, so the AI model could see what its change did. Please note that the AI model had to write the weights itself. There was no training of the network.</p>
+<figure>
+  <img src="graphics/fig-4-3-ten-test-drives.svg" width="760" alt="Ten test drives of 64 runs each. Drive 1 hid the last pedal press and drive 2 tried speed control on the old wiring. Neither finished a run, and both were dropped. Drive 3 added rules for speed and steering and finished 50. Drive 4 added a wet-road switch and finished 55. Drive 5 used a gentler speed rule on wet road and braked early, finishing 60. Drive 6 tried a softer brake in a slide and finished 59. Drive 7 added a brake limit and finished 54. Both were dropped. Drive 8 added just the brake limit to drive 5 and finished 60. Drive 9 steered against spins and finished all 64. The same car finished all 64 new runs in drive 10. The unedited copy finished zero runs in every test drive.">
+</figure>
+<p>Where did the new rules go? On those drives, some neurons gave almost the same output whatever the car saw, so they were not doing much. The AI model kept their usual contribution elsewhere in the network. It then used these spare neurons for its new rules.</p>
+<p>By the end of the 10 test drives, the AI model had kept six changes. Each one fixed a problem that showed up on a test drive. For example, the car reached the hairpin too fast. So the AI model lowered the speed limit when there was less free road ahead. Below are the six problems and the change for each:</p>
+<figure>
+  <img src="graphics/fig-4-4-what-it-built.svg" width="760" alt="Six problems and the changes that addressed them. The car reached the hairpin too fast, so the model lowered the speed limit when there was less free road. The car braked but still left the road, so the model steered toward the more open side. The car got stuck holding the pedal, so the model gave the last pedal press and turn half as much weight. The car lost grip near wet patches, so the model added earlier braking and gentler speed control on wet road. Hard braking caused skids on dry road, so the model limited hard braking on dry road. At high speed the car steered into a spin, so the model steered gently against it.">
+</figure>
+
+</section>
+<h3 id="weight-edit-results" data-nav-label="Weight edit results">How it did</h3>
+<p>The edited car finished all 100 laps I held back from the AI editor. On another 1,000 new laps it finished 997, about as many as the RL car (988 of the same 1,000). We had started with an unedited car which finished 0.</p>
+<p>But it was slow: 71 seconds a lap against 44 for the RL car, penalties included. One reason is its own speed rule, which lowers the speed limit when there is less free road ahead. Making it fast was much harder. I ran 27 more rounds of editing aimed at speed, with the same AI model, still with no training or fitting. Their test drives used about 40 million driving steps, more than twice what RL needed from scratch. The best car got to about 50 seconds on its check laps. The 997 of 1,000 above is from the first, slower edit.</p>
+<aside class="note"><p><strong>How I kept it fair.</strong> The AI model's test drives had their own set of laps. It never saw the laps of the pass mark, and the final 1,000 had never been used by anyone. A separate program scored them after the model handed in its car, against a pass mark fixed before the run started. An independent audit read all 85 of its code blocks and found no training, no fitting to set the weights and no offline runs of the network.</p></aside>
+
+<h3 id="weights-as-instruction">Weights as instruction</h3>
+<aside class="note"><p><strong>Background.</strong> Writing weights by hand is as old as neural networks. The first artificial neurons, in 1943, were wired by hand to do logic (McCulloch &amp; Pitts 1943). Today people compile small programs into networks (Tracr; Lindner et al. 2023) or rewrite one fact inside a language model, like moving the Eiffel Tower to Rome (ROME; Meng et al. 2022). Others find a "dial" inside a model and turn it up while it runs, without changing the weights. Turning that dial made one version of Claude say it was the Golden Gate Bridge (Templeton et al. 2024). What is new is that an AI model can now do the reading and the writing. In the MIT post it even wrote whole networks from scratch for three small arcade games, in one reply each. They beat networks that had practised for 100 million steps.</p></aside>
+<p>In terms of Section 1, this is instruction, the fourth way. The rules come from outside and the network does no reinforcement learning or imitation learning. Only the rules are written in the network's own language, as numbers. (Two caveats: the writer is itself an AI model that learned from huge amounts of data, and keeping only the parts that won on test drives is a bit of trial and error.)</p>
+<p>It worked on my car because the network is small, every input has a known meaning and it could test-drive. Big networks are much harder: a neuron can mix many ideas (experts call this "superposition"; Elhage et al. 2022), so it is hard to find a clean signal to read or a spare neuron to write into. In 2024 Anthropic said it was still "orders of magnitude short" of finding all the ideas inside its large models. A first try on a large robot-arm network cut the time for placing bottles by 4 to 12% (Gong et al. 2026). That work used fitting, which I had banned in my run.</p>
+
+<h3 id="driving-methods-compared" data-nav-label="Comparison of methods">Comparison of learning methods</h3>
+<figure>
+  <img src="graphics/fig-4-5-all-methods-side-by-side.svg" width="760" alt="Reinforcement learning finished 99 laps at 44.5 seconds per lap after 17 million driving steps and 85 million training passes. Imitation learning from a machine teacher finished 95 at 44.3 seconds per lap. It used under 1 million driving steps and 26 million training passes with an already trained teacher. Imitation learning from my driving finished zero laps. It used about 54,000 recorded driving moments and 1.2 million training passes. Imitation of me, then weight edit, finished all 100 at 71.1 seconds per lap. The edit added 0.9 million test steps and zero training passes. Reinforcement learning and imitation learning from a machine teacher share the 100 laps in Section 3. Imitation learning from my driving was tested on a different set of 100 laps, before and after the weight edit.">
+</figure>
+<aside class="note"><p><strong>Reading the chart.</strong> The RL car and the student of the machine teacher were tested on the same laps. The car that imitated my driving was tested on a different set of laps, both before and after the weight edit.</p></aside>
+<p>As noted earlier, we should not read too much into the results, but they are directionally correct to get insights. Imitation learning requires far fewer steps in training because there is a correct answer. However, a copied model can be as good as its teacher. Weight editing can give you a first-pass answer at a very, very cheap cost compared to any other method. RL in simulated environments is the best way forward when there is no good teacher to copy and the task can be simulated closely enough. However, setting up RL is very tough (even for ML engineers).</p>
+
+<section class="sources">
+  <p class="sources-title">Sources</p>
+  <ul>
+    <li>Elhage, N., et al. (2022). Toy models of superposition. arXiv:2209.10652.</li>
+    <li>Gong, Z., Zheng, K., Huang, Y., Chen, W., Tian, J., Yang, J., Liu, M., &amp; Yang, Z. (2026). <a href="https://cuzyoung.github.io/robotics-weight-editing/en/">We asked Opus-5.5 to edit π0.5’s weights. AutoResearch made it happen.</a></li>
+    <li>Lindner, D., Kramár, J., Farquhar, S., Rahtz, M., McGrath, T., &amp; Mikulik, V. (2023). Tracr: Compiled transformers as a laboratory for interpretability. <em>NeurIPS</em>. arXiv:2301.05062.</li>
+    <li>McCulloch, W. S., &amp; Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. <em>Bulletin of Mathematical Biophysics</em> 5, 115–133.</li>
+    <li>Meng, K., Bau, D., Andonian, A., &amp; Belinkov, Y. (2022). Locating and editing factual associations in GPT. <em>NeurIPS</em>. arXiv:2202.05262.</li>
+    <li>Takehi, R., Teoh, J., Zhang, A., &amp; Khattab, O. (2026, Nov 2). <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of weight-space programming: LLMs can natively read &amp; write neural network weights.</a> MIT CSAIL blog post.</li>
+    <li>Templeton, A., Conerly, T., et al. (2024). <a href="https://transformer-circuits.pub/2024/scaling-monosemanticity/">Scaling monosemanticity: Extracting interpretable features from Claude 3 Sonnet.</a> <em>Transformer Circuits Thread</em>.</li>
+  </ul>
+</section>
+</section>
+
+<section id="section-4">
+<h2 id="lessons-beyond-the-game" data-nav-label="Beyond the game" data-nav-tech="mixed">The lessons reach far beyond the game</h2>
+<div class="in-short">
+  <ul>
+    <li>Reinforcement learning needs a simulator that is close enough to the real world, and that is very hard to build. Imitation learning needs lots of examples from many rooms and objects, including how to recover from mistakes.</li>
+    <li>Many teams mix the two. Even then, a robot still has to plan its steps and guess what will happen next, and its skills may not carry over to a new body.</li>
+    <li>In a real-world pilot, the most important metrics are to count finished jobs on new cases and how often a person has to help.</li>
+  </ul>
+</div>
+<p class="lead">Real robots don't get a simulated world or a perfect teacher to copy or risk-free experiments.</p>
+
+<h3 id="practice-limits" data-nav-label="Where RL gets hard">Where reinforcement learning gets hard</h3>
+<p><strong>1. Tries have a cost:</strong> A real robot takes time to practice, wears out and may need a person to reset it. A simulator lets teams run many copies at once, safely.</p>
+<p><strong>2. The practice world has to be close enough:</strong> A real robot has to work in a simulated world which is always an approximation. Teams work in making approximations better but it's really tough to model real world exactly. For example, a simulator for a household robot may need to model how exactly different kinds of cloth fold (satin vs wool), how fast the robot's joints respond and what its camera sees in bright light. A learner can exploit mistakes in the simulator and then fail in the real world. This is called the "sim-to-real gap".</p>
+<figure>
+  <img src="graphics/fig-5-practice-01-simulator-gap.svg" width="760" alt="Two rows compare where a learner practises with where it has to work. My game: one box spans both columns, the game equals the same game; one world, so what the car learned held. A real robot: a simulator, a stand-in for the world built by people, is not equal to the real world, where the simulator&#x27;s mistakes show up. The list of things that are hard to simulate covers contact and grip (a slippery glass), robot body and motors (joints that lag), sensors and lighting (glare on a pan), bending and flow (cloth and liquids), variety of situations (a box with a new shape), and how people respond (stepping aside). Below: the robot learns the simulator&#x27;s mistakes too. OpenAI&#x27;s robot hand (2018), trained only in the simulator, turned a block a median of 50 times in a row per trial in the simulator and 13 times on the real hand. A trial ended at a drop, a timeout or 50 turns.">
+</figure>
+<aside class="note"><p><strong>Making the simulator more realistic.</strong> Teams narrow the gap by measuring real robots and varying the simulator's physics, lighting and objects. The hand above was already trained with variation. Even then, a gap remained.</p></aside>
+<p><strong>3. The search gets harder:</strong> A robot hand has to work out how to move several fingers together as an object slips.</p>
+<figure>
+  <img src="graphics/fig-5-practice-02-two-controls-vs-many.svg" width="760" alt="Every extra control multiplies the choices. Illustration: if each control had just 3 settings (less, same, more), the choices at each moment are 3 times 3 times 3, once for every control. My car has 2 controls, steering and one pedal: 3 times 3 is 9 choices. A robot arm (Franka, 7 joints): 2,187. A robot hand (Shadow, 20 motors): 3,486,784,401, about 3.5 billion. A small humanoid (Unitree G1, basic model, 23 joints): 94,143,178,827, about 94 billion. A full-size humanoid (Boston Dynamics Atlas, 56 joints): 523,347,633,027,360,537,213,511,521, a 27-digit number. Each number is written out in full on a pale box, so bigger numbers take more room. Real controls move smoothly, and a learner never tries every mix one by one. Robot counts are the makers&#x27; own figures, as of Dec 2026.">
+</figure>
+<p>A long task also makes success harder to find by chance. If the only reward comes after the whole job, how does a robot discover which earlier move helped? More compute cannot solve the problem alone.</p>
+
+<h3 id="copying-data" data-nav-label="Data for imitation learning">Why imitation learning needs data factories</h3>
+<p>On real robots, the hard part is collecting enough examples of the right things.</p>
+<ol>
+  <li><strong>Recover:</strong> A small mistake puts the robot somewhere the teacher never went. So it needs examples of how to get back from there.</li>
+  <li><strong>Variety:</strong> Every new room, object and light is a new situation for the robot. In a 2024 study of robot arms, collecting data in more rooms and with more objects helped more than repeating demonstrations in the same setting.</li>
+  <li><strong>Quality:</strong> People control robots at human speed and make mistakes. If the data has many examples of the same mistake, the robot can learn the mistake too.</li>
+</ol>
+<figure>
+  <img src="graphics/fig-5-copying-01-hours-of-examples.svg" width="760" alt="Horizontal bar chart of hours of examples used to train a copying robot, on a scale where each gridline is 10 times the one before (1 hour to 100,000 hours). My game, on one road: my own driving, 122 drives, about 36 minutes; the machine teacher my car copied, about 8.5 hours. Real robots, where every new room, object and light is a new situation: DROID (2024), robot arms in 564 scenes, 350 hours; AgiBot World (2025), 100 robots and 217 tasks, 2,976 hours; pi-zero from Physical Intelligence (2024), 7 robot set-ups, over 10,000 hours; GEN-0 from Generalist (2025), 270,000 hours, a company claim, collected by people wearing a hand device with no robot. In the first three robot sets, people operate real robots. Bars start at 6 minutes. Robot data as reported, as of Dec 2026.">
+</figure>
+<aside class="note"><p><strong>Reading the chart.</strong> Hours measure the length of the recordings. The sets cover different tasks and bodies.</p></aside>
+<p>This is why teams build "data factories": rooms full of robots that people control remotely. Some teams use cheaper devices that people wear instead. Videos of people and simulated examples help too. But a video does not record the forces a robot feels or the motor commands it should send.</p>
+
+<h3 id="mixing-practice-and-copying" data-nav-label="Mixing the methods">Mixing reinforcement learning and imitation learning</h3>
+<figure>
+  <img src="graphics/fig-5-mixing-01-three-ways-to-mix.svg" width="760" alt="Three ways real teams mix practice and copying, side by side. Practice is a blue chip, copying an orange chip. 1. Practise, then copy: a teacher practises in a simulator, then a student with real sensors copies it. It needs a simulator, where the teacher practises. On real robots: the four-legged robot ANYmal crossed mud, snow and rubble (2020) and hiked in the Alps (2022). 2. Copy, then practise: copy examples from people, then practise to get better than the copy. It needs a decent start, a copy that sometimes works. On real robots: Physical Intelligence&#x27;s robots fold laundry and make espresso (2025); practice more than doubled their successes an hour on some of the hardest tasks, by the company&#x27;s own report. 3. Correct on the job: back and forth, the robot practises for points, and a person&#x27;s fixes become training data for RL. It needs a person on hand, watching, ready to step in. On real robots: robot arms in one lab began with 20 to 30 human examples a task, then practised; most tasks got close to perfect in 1 to 2.5 hours (2024).">
+</figure>
+<p>The lab arms on the right used a person's corrections as training data for RL. But a person still had to watch and step in, and some tasks had to be reset by hand.</p>
+
+<h3 id="which-method-fits" data-nav-label="Choosing a method">Which method fits which task?</h3>
+<figure>
+  <img src="graphics/fig-5-fit-01-which-method-fits-where.svg" width="760" alt="A two-by-two grid, marked as a rule of thumb as of December 2026. Two questions sort robot tasks. Across the top: can the robot practise cheaply and safely, with a clear score, in a simulator or for real? Up the side: can a person easily show how it is done? Yes to both: mix both ways. My racing game sits here: the car practises and is tested in the same game, and I showed it, badly, finishing 9 of 103 tries. A robot making espresso was copied from people and then practised for real (2025). Self-driving cars use human driving data plus simulation. Practice no, show yes: copying leads, as with folding laundry, where cloth is hard to simulate or score, and a surgery step, which is unsafe to practise on patients and was copied from people in a lab (2025). Practice yes, show no: practice leads, as with walking and balance, which simulates well while balance is hard to show, and drone racing, where only a few people fly that fast and a drone beat human champions (2023). No to both: still open, as with long, varied housework, too varied to show or practise enough. A note at the bottom: one robot can use both, legs by practice and hands by copying.">
+</figure>
+
+<h3 id="what-the-driving-skill-leaves-out" data-nav-label="What else robots need" data-nav-tech="mixed">What else does a robot need?</h3>
+<p>Say we ask a robot to tidy a kitchen. It has to decide what to do, in what order and how to do each step. Reinforcement learning and imitation learning can train those decisions too.</p>
+<p>One possible design adds a planner on top, which breaks the job into steps. A world model sits beside it and guesses what will happen if the robot tries a move.</p>
+<section class="tech" id="tech-kitchen" data-skip-to="other-bodies" data-skip-label="Other bodies">
+<figure>
+  <img src="graphics/fig-5-missing-01-layers-of-a-robot-brain.svg" width="760" alt="One possible design: a stack of three layers with a fourth beside it. A person asks: please tidy the kitchen. Top layer, the planner (slow): it breaks the request into steps, with common sense from language models, the AI behind chatbots; example steps: pick up the cup, open dishwasher, put it in. It sends one step at a time to the middle layer, the skill or reflex (fast), which turns what it senses into motor commands and is learned by practice and copying. This middle layer is marked: my car learned only this layer; a small car icon notes steering and one pedal, 25 times a second. The bottom layer is the body: motors and sensors such as wheels, hands and cameras; commands go down to it and what it senses comes back up. Beside the planner and the skill, in a dashed box, is the world model, drawn as a robot imagining where a ball will fall. It imagines the answer to: what happens if I do this? So the robot can try a move in its head before making it; it links to the planner to check a plan and to the skill to try a move. Long-range prediction remains open as of December 2026: errors can grow with each imagined step. A note at the foot gives one example of the two speeds: Figure&#x27;s Helix reads the scene 7 to 9 times a second with its slower model and sends motor commands 200 times a second, by its maker&#x27;s own account (February 2025).">
+</figure>
+<p><strong>Planning.</strong> To tidy the kitchen, a language model (the AI behind chatbots) can suggest opening the dishwasher. But the robot still has to check whether it can reach the handle and open it. Some systems put pictures, language and motor commands into one model, called a "vision-language-action model". Others use separate models for planning and for control.</p>
+<p><strong>Prediction.</strong> A world model learns to predict what might happen next. It can predict pictures or a simpler description of the world. To illustrate, in 2022, DayDreamer used a learned world model to help a real four-legged robot learn to walk in about an hour. The robot still had to try moves on real hardware, but it used the world model to get more practice out of each try.</p>
+</section>
+<p id="other-bodies"><strong>Other bodies.</strong> Robots come in very different bodies, and the same command can do something different on each.</p>
+<figure>
+  <img src="graphics/fig-5-missing-02-other-bodies.svg" width="760" alt="The same task, pick up the cup, fans out to four robot bodies: a robot arm with 2 fingers and a camera on the wrist; a robot hand with 5 many-jointed fingers and a camera on a stand; a humanoid that balances on 2 legs, with cameras in the head; and a four-legged robot with one arm, which keeps 4 legs steady, with a camera on its front. A skill is learned for one body: joints, hands and cameras differ, so the same task needs a different command on each. Even in my game, the same car with the same 2 controls had two sensors, 128 distances or a bird&#x27;s-eye picture, and I trained these cars separately. Data from other robots helps only partly: in a 2023 study, on a robot with lots of its own data, a small model trained on its own data only succeeded 92% of the time, and the same model trained on data pooled from many robots 73%. Pooling did help most robots with little data of their own. As of Dec 2026, progress is real but patchy: some skills carry over, but a new body can still need its own training data.">
+</figure>
+<aside class="note"><p><strong>What the study tested.</strong> Please note that this comparison used a small model. A larger model in the same study made better use of the pooled data. Also, the study only tested robots whose data was in the training set.</p></aside>
+
+<h3 id="why-leaders-should-care">Why leaders should care</h3>
+<ol>
+  <li><strong>Pick what to invest in:</strong> A simulator you can trust gives you cheap reinforcement learning and lets you test rare failures. Good demonstrations give you a starting skill. Either way, budget for the people who collect data, reset the robot and fix its mistakes.</li>
+  <li><strong>Check what carries over:</strong> Your own rooms, objects and unusual cases may be valuable training data. Ask who owns the recordings, how much data a new site needs and whether the skills carry over to the vendor's next robot.</li>
+  <li><strong>Price a finished job:</strong> In a pilot, count how many jobs the robot finishes on new cases. Also record how often a person had to step in, any damage and the time per job, and include remote help and resets in the cost. Small error rates add up over a long job. To illustrate, if a robot gets each step right 99% of the time (and each step succeeds independently of the others), it will finish a 100-step job only about 37% of the time. So test the complete job before pricing the labour it can replace.</li>
+</ol>
+
+<section class="sources">
+  <p class="sources-title">Sources</p>
+  <ul>
+    <li>OpenAI et al. (2018). <a href="https://arxiv.org/abs/1808.00177">Learning dexterous in-hand manipulation</a>, Tables 3–4.</li>
+    <li>Robot specifications: <a href="https://franka.de/hubfs/Datasheet_FrankaResearch3_R02212_2.4.pdf">Franka Research 3</a>; <a href="https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf">Shadow Dexterous Hand E</a> (2025); <a href="https://www.unitree.com/g1/">Unitree G1</a>; <a href="https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/">Boston Dynamics Atlas</a> (2026). Makers’ figures.</li>
+    <li>Khazatsky, A., et al. (2024). <a href="https://droid-dataset.github.io/">DROID</a>. <em>RSS</em>. AgiBot-World Team (2025). <a href="https://arxiv.org/abs/2503.06669">AgiBot World Colosseo</a>. Black, K., et al. (2024). <a href="https://arxiv.org/abs/2410.24164">π0</a>.</li>
+    <li>Generalist (2025–2026). <a href="https://generalistai.com/blog/gen-0">GEN-0</a> and <a href="https://generalistai.com/blog/gen-1">GEN-1</a>. Dataset size and collection method are company reports.</li>
+    <li>Lin, F., et al. (2024). <a href="https://arxiv.org/abs/2410.18647">Data scaling laws in imitation learning for robotic manipulation</a>.</li>
+    <li>Lee, J., et al. (2020). <a href="https://arxiv.org/abs/2010.11251">Learning quadrupedal locomotion over challenging terrain</a>. Miki, T., et al. (2022). <a href="https://arxiv.org/abs/2201.08117">Learning robust perceptive locomotion for quadrupedal robots in the wild</a>. <em>Science Robotics</em>.</li>
+    <li>Physical Intelligence (2025). <a href="https://arxiv.org/abs/2511.14759">π*0.6: A VLA that learns from experience</a>. Company report. Luo, J., et al. (2024). <a href="https://arxiv.org/abs/2410.21845">Precise and dexterous robotic manipulation via human-in-the-loop reinforcement learning</a>.</li>
+    <li>Kaufmann, E., et al. (2023). <a href="https://doi.org/10.1038/s41586-023-06419-4">Champion-level drone racing using deep reinforcement learning</a>. <em>Nature</em>. Kim, J. W., et al. (2025). <a href="https://arxiv.org/abs/2505.10251">SRT-H: A hierarchical framework for autonomous surgery via language conditioned imitation learning</a>.</li>
+    <li>Ahn, M., et al. (2022). <a href="https://say-can.github.io/">Do as I can, not as I say</a>. Figure (2025–2026). <a href="https://www.figure.ai/news/helix">Helix</a> and <a href="https://www.figure.ai/news/helix-02">Helix 02</a>. Company reports.</li>
+    <li>Wu, P., et al. (2022). <a href="https://arxiv.org/abs/2206.14176">DayDreamer: World models for physical robot learning</a>. Assran, M., et al. (2025). <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a>.</li>
+    <li>Open X-Embodiment Collaboration (2023). <a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic learning datasets and RT-X models</a>, Table I.</li>
+    <li>Waymo (2025). <a href="https://waymo.com/blog/2025/12/demonstrably-safe-ai-for-autonomous-driving/">Demonstrably safe AI for autonomous driving</a>. Company report.</li>
+  </ul>
+</section>
+</section>
+
+</main>
+<script>
+/* Builds the contents bar and the start and end markers for each technical part.
+   The reading aids are generated at load so the source holds just the paper and its attributes. */
+(function () {
+  'use strict';
+  function start() {
+    var main = document.querySelector('main');
+    var nav = document.querySelector('nav.toc');
+    if (!main || !nav) { return; }
+    var list = nav.querySelector('.toc-list');
+    var panel = nav.querySelector('.toc-panel');
+    var toggle = nav.querySelector('.toc-toggle');
+    var current = nav.querySelector('.toc-current');
+
+    // 1. Technical parts: markers and a native link to the point where the story resumes.
+    Array.prototype.forEach.call(main.querySelectorAll('section.tech'), function (part) {
+      var target = document.getElementById(part.dataset.skipTo);
+      if (!target || part.classList.contains('has-tech-markers')) { return; }
+      var head = document.createElement('div');
+      head.className = 'tech-head';
+      var label = document.createElement('strong');
+      label.textContent = 'Technical part';
+      var action = document.createElement('span');
+      var skip = document.createElement('a');
+      skip.className = 'tech-skip';
+      skip.href = '#' + target.id;
+      skip.textContent = 'Skip to ' + part.dataset.skipLabel;
+      action.append(' · ', skip);
+      head.appendChild(label);
+      head.appendChild(action);
+
+      var end = document.createElement('div');
+      end.className = 'tech-end';
+      end.textContent = 'End of technical part';
+      part.prepend(head);
+      part.appendChild(end);
+      part.classList.add('has-tech-markers');
+    });
+
+    // 2. contents bar, built from the headings so new sections show up by themselves
+    var entries = [];
+    var last = null;
+    var sectionNo = 0;
+    Array.prototype.forEach.call(main.querySelectorAll('h2, h3'), function (el) {
+      if (el.closest('li, .sources') || el.hasAttribute('data-nav-skip')) { return; }
+      var e = { el: el, level: el.tagName === 'H2' ? 2 : 3, tech: el.dataset.navTech, outline: !!el.closest('.outline-only') };
+      if (e.level === 2) { sectionNo += 1; e.num = sectionNo; e.parent = e; } else { e.parent = last ? last.parent : null; }
+      e.label = (el.getAttribute('data-nav-label') || el.textContent).replace(/\s+/g, ' ').trim();
+      entries.push(e);
+      last = e;
+    });
+
+    function closeMenu() {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    var sub = null;
+    entries.forEach(function (e) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'toc-link toc-l' + e.level;
+      var target = e.el.id || (e.level === 2 && e.el.parentElement && e.el.parentElement.tagName === 'SECTION' ? e.el.parentElement.id : '');
+      a.href = '#' + target;
+      if (e.num) {
+        var num = document.createElement('span');
+        num.className = 'toc-num';
+        num.textContent = e.num;
+        a.appendChild(num);
+      }
+      var text = document.createElement('span');
+      text.className = 'toc-text';
+      text.textContent = e.label;
+      a.appendChild(text);
+      if (e.tech || (e.outline && e.level === 2)) {
+        var tag = document.createElement('span');
+        tag.className = 'toc-tag' + (e.tech ? '' : ' is-outline');
+        tag.textContent = e.tech === 'full' ? 'Technical' : e.tech === 'mixed' ? 'Has a technical part' : 'outline';
+        text.append(' ', tag);
+      }
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        closeMenu();
+        e.el.scrollIntoView({ block: 'start' });
+        if (target && history.replaceState) { history.replaceState(null, '', '#' + target); }
+      });
+      li.appendChild(a);
+      e.link = a;
+      if (e.level === 2 || !sub) {
+        list.appendChild(li);
+        sub = null;
+        if (e.level === 2) { e.item = li; }
+      } else {
+        sub.appendChild(li);
+      }
+      if (e.level === 2) {
+        sub = document.createElement('ol');
+        sub.className = 'toc-sub';
+        li.appendChild(sub);
+      }
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('.toc-sub'), function (ol) { if (!ol.children.length) { ol.remove(); } });
+
+    toggle.addEventListener('click', function () {
+      var open = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); } });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) { closeMenu(); } });
+
+    // 3. mark the part being read: the last heading above a line 35% down the screen
+    var active = null;
+    function keepInView(link) {
+      var box = getComputedStyle(panel).overflowY === 'auto' ? panel : nav;
+      if (box.clientHeight === 0) { return; }
+      var r = link.getBoundingClientRect();
+      var v = box.getBoundingClientRect();
+      if (r.top < v.top + 32) { box.scrollTop -= v.top + 32 - r.top; } else if (r.bottom > v.bottom - 32) { box.scrollTop += r.bottom - v.bottom + 32; }
+    }
+    function pick() {
+      var line = window.innerHeight * 0.35;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var found = null;
+      for (var i = 0; i < entries.length; i += 1) {
+        var y = entries[i].el.getBoundingClientRect().top;
+        if (y <= line || (atEnd && y < window.innerHeight * 0.75)) { found = entries[i]; } else { break; }
+      }
+      if (found === active) { return; }
+      if (active) {
+        active.link.classList.remove('is-active');
+        active.link.removeAttribute('aria-current');
+      }
+      active = found;
+      if (!found) { current.textContent = ''; return; }
+      found.link.classList.add('is-active');
+      found.link.setAttribute('aria-current', 'location');
+      var top = found.parent;
+      current.textContent = (top && top.num ? top.num + ' · ' : '') + found.label;
+      keepInView(found.link);
+    }
+    var queued = false;
+    function schedule() {
+      if (queued) { return; }
+      queued = true;
+      requestAnimationFrame(function () { queued = false; pick(); });
+    }
+    // headings crossing the line wake it up; the scroll listener covers long jumps that cross no line
+    if ('IntersectionObserver' in window) {
+      var watch = new IntersectionObserver(schedule, { rootMargin: '0px 0px -65% 0px' });
+      entries.forEach(function (e) { watch.observe(e.el); });
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
+})();
+</script>
+</body>
+</html>

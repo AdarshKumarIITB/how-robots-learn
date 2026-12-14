@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 588" width="760" height="588" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Which way of learning fits which robot task</title>
+<desc>A two-by-two grid, marked as a rule of thumb as of December 2026. Two questions sort robot tasks. Across the top: can the robot practise cheaply and safely, with a clear score, in a simulator or for real? Up the side: can a person easily show how it is done? Yes to both: mix both ways. My racing game sits here: the car practises and is tested in the same game, and I showed it, badly, finishing 9 of 103 tries. A robot making espresso was copied from people and then practised for real (2025). Self-driving cars use human driving data plus simulation. Practice no, show yes: copying leads, as with folding laundry, where cloth is hard to simulate or score, and a surgery step, which is unsafe to practise on patients and was copied from people in a lab (2025). Practice yes, show no: practice leads, as with walking and balance, which simulates well while balance is hard to show, and drone racing, where only a few people fly that fast and a drone beat human champions (2023). No to both: still open, as with long, varied housework, too varied to show or practise enough. A note at the bottom: one robot can use both, legs by practice and hands by copying.</desc>
+<rect width="760" height="588" fill="#ffffff"/>
+<text x="409" y="26" font-size="16" fill="#1d4ed8" font-weight="600" text-anchor="middle">Can the robot practise cheaply and safely, with a clear score?</text>
+<text x="409" y="46" font-size="13" fill="#6b7280" text-anchor="middle">in a simulator, or for real</text>
+<text x="236.5" y="74" font-size="16" fill="#1d4ed8" font-weight="600" text-anchor="middle">Yes</text>
+<text x="581.5" y="74" font-size="16" fill="#1d4ed8" font-weight="600" text-anchor="middle">No</text>
+<text x="25" y="313" font-size="15" font-weight="600" fill="#c2410c" text-anchor="middle" transform="rotate(-90 25 313)">Can a person easily show how it is done?</text>
+<text x="33" y="218" font-size="16" fill="#c2410c" font-weight="600">Yes</text>
+<text x="33" y="451" font-size="16" fill="#c2410c" font-weight="600">No</text>
+<rect x="70" y="86" width="333" height="252" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="86" y="117" font-size="18" font-weight="700"><tspan fill="#1f2937">Mix both</tspan></text>
+<rect x="80" y="132" width="313" height="70" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<g transform="translate(88,147)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7,40 C7,18 18,7 40,7" stroke="#bfdbfe" stroke-width="15"/><path d="M7,40 C7,18 18,7 40,7" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 4"/><g transform="translate(15.3,15.3) rotate(45) scale(1.3)"><rect x="-6.5" y="-7" width="3" height="5" rx="1" fill="#1f2937" stroke="none"/><rect x="3.5" y="-7" width="3" height="5" rx="1" fill="#1f2937" stroke="none"/><rect x="-6.5" y="3.5" width="3" height="5" rx="1" fill="#1f2937" stroke="none"/><rect x="3.5" y="3.5" width="3" height="5" rx="1" fill="#1f2937" stroke="none"/><path d="M0,-11 L3,-6 V8.5 Q3,10 1.5,10 H-1.5 Q-3,10 -3,8.5 V-6 Z" fill="#1d4ed8" stroke="none"/><rect x="-5.5" y="-10.5" width="11" height="2" rx="1" fill="#1d4ed8" stroke="none"/></g></g>
+<text x="138" y="155" font-size="15" fill="#1d4ed8" font-weight="600">My racing game</text>
+<text x="138" y="174" font-size="13" fill="#6b7280">practise and test in the same game;</text>
+<text x="138" y="191" font-size="13" fill="#6b7280">I showed it, badly: 9 of 103 tries finished</text>
+<rect x="80" y="210" width="313" height="54" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(88,217)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16,3 q-2,3 0,5 t0,5 M23,3 q-2,3 0,5 t0,5" stroke="#9ca3af"/><path d="M29,19 Q35,19 35,23 Q35,27 29,27"/><path d="M9,16 H30 V24 Q30,33 19.5,33 Q9,33 9,24 Z" fill="#f3f4f6"/><path d="M4,36 H35"/></g>
+<text x="138" y="233" font-size="15" fill="#1f2937" font-weight="600">Making espresso</text>
+<text x="138" y="252" font-size="13" fill="#6b7280">copied, then practised for real (2025)</text>
+<rect x="80" y="272" width="313" height="54" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(88,279)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="5" width="7" height="4" rx="1.5" fill="#1f2937" stroke="none"/><path d="M21.5,9 V11"/><path d="M3,28 V22 Q3,19 7,18.5 L12,17.5 L16,12 Q17,11 19,11 H27 Q29,11 30,13 L33,18 Q37,19 37,22 V28 Z" fill="#f3f4f6"/><circle cx="11" cy="29" r="4.5" fill="#ffffff"/><circle cx="29" cy="29" r="4.5" fill="#ffffff"/></g>
+<text x="138" y="295" font-size="15" fill="#1f2937" font-weight="600">Self-driving cars</text>
+<text x="138" y="314" font-size="13" fill="#6b7280">human driving data, plus simulation</text>
+<rect x="415" y="86" width="333" height="252" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="431" y="117" font-size="18" font-weight="700"><tspan fill="#c2410c">Copying leads</tspan></text>
+<rect x="425" y="132" width="313" height="54" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(433,139)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14,6 L4,11.5 L7.5,19.5 L11.5,17.5 V35 H28.5 V17.5 L32.5,19.5 L36,11.5 L26,6 Q20,11.5 14,6 Z" fill="#f3f4f6"/><path d="M20,15 V33" stroke="#9ca3af" stroke-dasharray="2.5 3"/></g>
+<text x="483" y="155" font-size="15" fill="#1f2937" font-weight="600">Folding laundry</text>
+<text x="483" y="174" font-size="13" fill="#6b7280">cloth is hard to simulate or score</text>
+<rect x="425" y="194" width="313" height="70" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(433,209)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-40 20 20)"><rect x="3" y="17" width="19" height="6" rx="2.5" fill="#f3f4f6"/><path d="M22,18 H29 Q37,18 38,22.5 Q31,24.5 22,23 Z" fill="#ffffff"/></g></g>
+<text x="483" y="217" font-size="15" fill="#1f2937" font-weight="600">A surgery step</text>
+<text x="483" y="236" font-size="13" fill="#6b7280">unsafe to practise on patients;</text>
+<text x="483" y="253" font-size="13" fill="#6b7280">copied from people, in a lab (2025)</text>
+<rect x="70" y="350" width="333" height="190" rx="12" fill="#f9fafb" stroke="#d1d5db" stroke-width="1"/>
+<text x="86" y="381" font-size="18" font-weight="700"><tspan fill="#1d4ed8">Practice leads</tspan></text>
+<rect x="80" y="396" width="313" height="54" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(88,403)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14,23 L10,30 L14,37 M32,23 L28,30 L32,37" stroke="#9ca3af"/><rect x="5" y="13" width="28" height="11" rx="4" fill="#f3f4f6"/><rect x="30" y="8" width="8.5" height="8" rx="2.5" fill="#f3f4f6"/><path d="M10,24 L6,30.5 L10,37 M28,24 L24,30.5 L28,37"/><path d="M3,38.5 H38" stroke="#d1d5db"/></g>
+<text x="138" y="419" font-size="15" fill="#1f2937" font-weight="600">Walking and balance</text>
+<text x="138" y="438" font-size="13" fill="#6b7280">simulates well; balance is hard to show</text>
+<rect x="80" y="458" width="313" height="70" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(88,473)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8,9 L32,31 M32,9 L8,31"/><circle cx="8" cy="9" r="6.5" fill="#ffffff"/><circle cx="32" cy="9" r="6.5" fill="#ffffff"/><circle cx="8" cy="31" r="6.5" fill="#ffffff"/><circle cx="32" cy="31" r="6.5" fill="#ffffff"/><rect x="14" y="14" width="12" height="12" rx="3.5" fill="#f3f4f6"/></g>
+<text x="138" y="481" font-size="15" fill="#1f2937" font-weight="600">Drone racing</text>
+<text x="138" y="500" font-size="13" fill="#6b7280">only a few people fly this fast;</text>
+<text x="138" y="517" font-size="13" fill="#6b7280">it beat human champions (2023)</text>
+<rect x="415" y="350" width="333" height="190" rx="12" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="431" y="381" font-size="18" font-weight="700"><tspan fill="#6b7280">Still open</tspan></text>
+<rect x="425" y="396" width="313" height="54" rx="10" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+<g transform="translate(433,403)" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9,18 V36 H31 V18" fill="#f3f4f6"/><path d="M4,20 L20,6 L36,20"/><rect x="16.5" y="26" width="7" height="10" rx="1" fill="#ffffff"/></g>
+<text x="483" y="419" font-size="15" fill="#1f2937" font-weight="600">Long, varied housework</text>
+<text x="483" y="438" font-size="13" fill="#6b7280">too varied to show or practise enough</text>
+<g transform="translate(70,553)" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5,19 L6.5,28 M12.5,19 L14.5,28" stroke="#1d4ed8"/><path d="M6,10 L2,18.5 M15,10 L19,18.5" stroke="#c2410c"/><rect x="6" y="8.5" width="9" height="11" rx="2.5" fill="#ffffff" stroke="#1f2937" stroke-width="2"/><circle cx="10.5" cy="4" r="3.3" fill="#ffffff" stroke="#1f2937" stroke-width="2"/></g>
+<text x="98" y="574" font-size="13" font-weight="400"><tspan fill="#6b7280">One robot can use both: </tspan><tspan fill="#1d4ed8">legs by practice</tspan><tspan fill="#6b7280">, </tspan><tspan fill="#c2410c">hands by copying</tspan></text>
+<rect x="537.35" y="559" width="210.65" height="22" rx="11" fill="none" stroke="#9ca3af" stroke-width="1.25"/>
+<text x="642.68" y="574" font-size="13" fill="#6b7280" text-anchor="middle">Rule of thumb, as of Dec 2026</text>
+</svg>

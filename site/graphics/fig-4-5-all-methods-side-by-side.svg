@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 354" width="760" height="354" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>All the ways my car learned</title>
+<desc>Four lidar results. Each row reports finishers out of 100 test laps and the cost in steps and passes. Reinforcement learning: 99 laps, 44.5 s, 17M driving steps, 85M training passes. Imitation learning from a machine teacher: 95 laps, 44.3 s, under 1M driving steps and 26M training passes with an already trained teacher. Imitation learning from my driving: 0 laps, 54,088 recorded driving moments and 1.2M passes. Imitation of me, then weight edit: 100 laps at 71.1 s, the copy plus 0.9M steps of test drives and no new training passes. Reinforcement learning and imitation learning from a machine teacher share the 100 laps in Section 3. Imitation learning from my driving was tested on a different set of 100 laps, before and after the weight edit.</desc>
+<rect width="760" height="354" fill="#ffffff"/>
+<rect x="8" y="230" width="744" height="54" rx="8" fill="#f0fdfa"/>
+<line x1="16" y1="112" x2="744" y2="112" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="16" y1="170" x2="744" y2="170" stroke="#e5e7eb" stroke-width="1"/>
+<text x="204" y="24" font-size="16" fill="#1f2937" font-weight="700">Laps finished</text>
+<text x="204" y="42" font-size="13" fill="#6b7280">of 100 new laps</text>
+<line x1="203.5" y1="60" x2="203.5" y2="280" stroke="#d1d5db" stroke-width="1"/>
+<text x="342" y="24" font-size="16" fill="#1f2937" font-weight="700">Seconds a lap</text>
+<text x="342" y="42" font-size="13" fill="#6b7280">lower is faster</text>
+<line x1="341.5" y1="60" x2="341.5" y2="280" stroke="#d1d5db" stroke-width="1"/>
+<text x="480" y="24" font-size="16" fill="#1f2937" font-weight="700">Driving steps</text>
+<line x1="479.5" y1="60" x2="479.5" y2="280" stroke="#d1d5db" stroke-width="1"/>
+<text x="618" y="24" font-size="16" fill="#1f2937" font-weight="700">Training passes</text>
+<line x1="617.5" y1="60" x2="617.5" y2="280" stroke="#d1d5db" stroke-width="1"/>
+<g transform="translate(31,74)"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#6b7280"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="56" y="80" font-size="16" fill="#1f2937" font-weight="700">Reinforcement</text>
+<text x="56" y="100" font-size="16" fill="#1f2937" font-weight="700">learning</text>
+<rect x="204" y="71" width="47.52" height="24" fill="#6b7280"/>
+<text x="259.52" y="89" font-size="17" fill="#1f2937" font-weight="700">99</text>
+<rect x="342" y="71" width="30.05" height="24" fill="#6b7280"/>
+<text x="380.05" y="89" font-size="17" fill="#1f2937" font-weight="700">44.5 s</text>
+<rect x="480" y="71" width="67.2" height="24" fill="#6b7280"/>
+<text x="555.2" y="89" font-size="17" fill="#1f2937" font-weight="700">17M</text>
+<rect x="618" y="71" width="65.6" height="24" fill="#6b7280"/>
+<text x="691.6" y="89" font-size="17" fill="#1f2937" font-weight="700">85M</text>
+<g transform="translate(31,132)"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#c2410c"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="56" y="138" font-size="16" fill="#1f2937" font-weight="700">Imitation learning</text>
+<text x="56" y="158" font-size="15" fill="#6b7280">a machine teacher</text>
+<rect x="204" y="129" width="45.6" height="24" fill="#c2410c"/>
+<text x="257.6" y="147" font-size="17" fill="#1f2937" font-weight="700">95</text>
+<rect x="342" y="129" width="29.89" height="24" fill="#c2410c"/>
+<text x="379.89" y="147" font-size="17" fill="#1f2937" font-weight="700">44.3 s</text>
+<rect x="480" y="129" width="3.04" height="24" fill="#c2410c"/>
+<text x="491.04" y="147" font-size="17" fill="#1f2937" font-weight="700">under 1M</text>
+<rect x="618" y="129" width="20.29" height="24" fill="#c2410c"/>
+<text x="646.29" y="147" font-size="17" fill="#1f2937" font-weight="700">26M</text>
+<g transform="translate(31,190)"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#c2410c"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="56" y="196" font-size="16" fill="#1f2937" font-weight="700">Imitation learning</text>
+<text x="56" y="216" font-size="15" fill="#6b7280">from my driving</text>
+<text x="212" y="205" font-size="17" fill="#1f2937" font-weight="700">0</text>
+<text x="350" y="204" font-size="14" fill="#6b7280">none finished</text>
+<rect x="480" y="187" width="2.4" height="24" fill="#c2410c"/>
+<text x="490.4" y="205" font-size="17" fill="#1f2937" font-weight="700">0.05M</text>
+<rect x="618" y="187" width="2.4" height="24" fill="#c2410c"/>
+<text x="628.4" y="205" font-size="17" fill="#1f2937" font-weight="700">1.2M</text>
+<g transform="translate(31,248)"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#0f766e"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="56" y="254" font-size="16" fill="#1f2937" font-weight="700">Imitation of me</text>
+<text x="56" y="274" font-size="15" fill="#0f766e" font-weight="700">then weight edit</text>
+<rect x="204" y="245" width="48" height="24" fill="#0f766e"/>
+<text x="260" y="263" font-size="17" fill="#1f2937" font-weight="700">100</text>
+<rect x="342" y="245" width="48" height="24" fill="#0f766e"/>
+<text x="398" y="263" font-size="17" fill="#1f2937" font-weight="700">71.1 s</text>
+<rect x="480" y="245" width="2.4" height="24" fill="#c2410c"/>
+<rect x="482.4" y="245" width="3.58" height="24" fill="#0f766e"/>
+<text x="493.98" y="263" font-size="17" fill="#1f2937" font-weight="700"><tspan fill="#c2410c">copy</tspan> <tspan fill="#0f766e">+ 0.9M</tspan></text>
+<rect x="618" y="245" width="2.4" height="24" fill="#c2410c"/>
+<text x="628.4" y="263" font-size="17" fill="#1f2937" font-weight="700"><tspan fill="#c2410c">copy</tspan> <tspan fill="#0f766e">+ 0</tspan></text>
+<text x="16" y="313" font-size="13" fill="#6b7280">Reinforcement learning and imitation learning from a machine teacher share the 100 laps in Section 3.</text>
+<text x="16" y="331" font-size="13" fill="#6b7280">Imitation learning from my driving was tested on a different set of 100 laps, before and after the weight edit.</text>
+<text x="16" y="349" font-size="13" fill="#6b7280">The machine teacher row shows the cost of imitation learning with an already trained teacher.</text>
+</svg>

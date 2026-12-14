@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 417" width="760" height="417" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Six changes to the copy of my driving</title>
+<desc>The car reached the hairpin too fast, so the model lowered the speed limit when there was less free road. The car braked but still left the road, so the model steered toward the more open side. The car got stuck repeating its last pedal press or turn, so the model halved the weight of those inputs. The car lost grip near wet patches, so the model added earlier braking and gentler speed control on wet road. Hard braking caused skids on dry road, so the model capped braking on dry road. At high speed the car steered into a spin, so the model steered gently against it.</desc>
+<rect width="760" height="417" fill="#ffffff"/>
+<text x="30" y="27" font-size="16" fill="#1f2937" font-weight="700">What went wrong</text>
+<text x="416" y="27" font-size="16" fill="#0f766e" font-weight="700">What the AI model changed</text>
+<rect x="16" y="43" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="43" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,70 H391 M385,65 L391,70 385,75" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="75" font-size="16" fill="#1f2937" font-weight="600">It reached the hairpin too fast.</text>
+<text x="416" y="66" font-size="16" fill="#0f766e" font-weight="600">Lower the speed limit when</text>
+<text x="416" y="85" font-size="16" fill="#0f766e" font-weight="600">there is less free road ahead.</text>
+<rect x="16" y="104" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="104" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,131 H391 M385,126 L391,131 385,136" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="136" font-size="16" fill="#1f2937" font-weight="600">It braked but still left the road.</text>
+<text x="416" y="127" font-size="16" fill="#0f766e" font-weight="600">Steer toward the side</text>
+<text x="416" y="146" font-size="16" fill="#0f766e" font-weight="600">with more open road.</text>
+<rect x="16" y="165" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="165" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,192 H391 M385,187 L391,192 385,197" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="197" font-size="16" fill="#1f2937" font-weight="600">It got stuck holding the pedal.</text>
+<text x="416" y="188" font-size="16" fill="#0f766e" font-weight="600">Give the last pedal press</text>
+<text x="416" y="207" font-size="16" fill="#0f766e" font-weight="600">and turn half as much weight.</text>
+<rect x="16" y="226" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="226" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,253 H391 M385,248 L391,253 385,258" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="258" font-size="16" fill="#1f2937" font-weight="600">It lost grip around wet patches.</text>
+<text x="416" y="249" font-size="16" fill="#0f766e" font-weight="600">Brake before the wet patch.</text>
+<text x="416" y="268" font-size="16" fill="#0f766e" font-weight="600">Drive more gently on wet road.</text>
+<rect x="16" y="287" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="287" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,314 H391 M385,309 L391,314 385,319" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="319" font-size="16" fill="#1f2937" font-weight="600">Hard braking caused a skid on dry road.</text>
+<text x="416" y="310" font-size="16" fill="#0f766e" font-weight="600">Limit how hard the car can</text>
+<text x="416" y="329" font-size="16" fill="#0f766e" font-weight="600">brake on dry road.</text>
+<rect x="16" y="348" width="336" height="55" rx="8" fill="#f9fafb"/>
+<rect x="402" y="348" width="342" height="55" rx="8" fill="#f0fdfa"/>
+<path d="M362,375 H391 M385,370 L391,375 385,380" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="380" font-size="16" fill="#1f2937" font-weight="600">At high speed, it steered into the spin.</text>
+<text x="416" y="371" font-size="16" fill="#0f766e" font-weight="600">At high speed, steer gently</text>
+<text x="416" y="390" font-size="16" fill="#0f766e" font-weight="600">against the spin.</text>
+</svg>

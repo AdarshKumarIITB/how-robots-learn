@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="232" viewBox="0 0 760 232" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A road seen from above, straight and then bending. The teacher drives down the middle, inside a pale blue band: the only places the student has examples from. The student starts on the teacher's line. One: it makes a small mistake. Two: that takes it out of the band, where the teacher never drove and there are no examples. Three: there it makes a bigger mistake. The gap between the two lines grows at every step, until the student leaves the road and crashes.">
+<rect width="760" height="232" fill="#ffffff"/>
+<defs>
+  <g id="car-teacher"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#1d4ed8"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+  <g id="car-student"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#c2410c"/><rect x="2" y="-6" width="6" height="12" rx="2" fill="#ffffff" opacity="0.85"/></g>
+</defs>
+<path d="M-30,92 L615,92 A170,170 0 0 0 765.1,1.8 L859,-174.8" fill="none" stroke="#9ca3af" stroke-width="63"/>
+<path d="M-30,92 L615,92 A170,170 0 0 0 765.1,1.8 L859,-174.8" fill="none" stroke="#e5e7eb" stroke-width="60"/>
+<path d="M-30,92 L615,92 A170,170 0 0 0 765.1,1.8 L859,-174.8" fill="none" stroke="#1d4ed8" stroke-width="26" opacity="0.35"/>
+<path d="M-30,92 L615,92 A170,170 0 0 0 765.1,1.8 L859,-174.8" fill="none" stroke="#dbeafe" stroke-width="24"/>
+<line x1="210" y1="92" x2="210" y2="93.8" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<line x1="270" y1="92" x2="270" y2="96.6" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<line x1="330" y1="92" x2="330" y2="100.7" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<line x1="390" y1="92" x2="390" y2="106.9" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<line x1="450" y1="92" x2="450" y2="116" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<line x1="510" y1="92" x2="510" y2="129.7" stroke="#c2410c" stroke-width="2" opacity="0.7"/>
+<path d="M-30,92 L150,92 L154,92.1 L158,92.2 L162,92.3 L166,92.4 L170,92.5 L174,92.7 L178,92.8 L182,92.9 L186,93 L190,93.1 L194,93.3 L198,93.4 L202,93.6 L206,93.7 L210,93.8 L214,94 L218,94.2 L222,94.3 L226,94.5 L230,94.6 L234,94.8 L238,95 L242,95.2 L246,95.4 L250,95.6 L254,95.8 L258,96 L262,96.2 L266,96.4 L270,96.6 L274,96.8 L278,97.1 L282,97.3 L286,97.5 L290,97.8 L294,98.1 L298,98.3 L302,98.6 L306,98.9 L310,99.2 L314,99.5 L318,99.8 L322,100.1 L326,100.4 L330,100.7 L334,101.1 L338,101.4 L342,101.8 L346,102.1 L350,102.5 L354,102.9 L358,103.3 L362,103.7 L366,104.1 L370,104.5 L374,105 L378,105.4 L382,105.9 L386,106.4 L390,106.9 L394,107.4 L398,107.9 L402,108.4 L406,108.9 L410,109.5 L414,110.1 L418,110.7 L422,111.3 L426,111.9 L430,112.5 L434,113.2 L438,113.9 L442,114.6 L446,115.3 L450,116 L454,116.8 L458,117.5 L462,118.3 L466,119.1 L470,120 L474,120.8 L478,121.7 L482,122.6 L486,123.5 L490,124.5 L494,125.5 L498,126.5 L502,127.5 L506,128.6 L510,129.7 L514,130.8 L518,131.9 L522,133.1 L526,134.3 L530,135.6 L534,136.8 L538,138.2 L542,139.5 L546,140.9 L550,142.3 L554,143.8 L558,145.3 L562,146.8 L565,148" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-30,92 L615,92 A170,170 0 0 0 765.1,1.8 L859,-174.8" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="150" cy="92" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="391.2" cy="107" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="460.4" cy="118" r="4.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M556,139 L574,157 M556,157 L574,139" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+<use href="#car-student" transform="translate(52,92)"/>
+<use href="#car-teacher" transform="translate(710.1,62.9) rotate(-34)"/>
+<text x="52" y="48.5" font-size="16" fill="#c2410c" font-weight="700" text-anchor="middle">Student</text>
+<line x1="260" y1="79" x2="260" y2="34.5" stroke="#6b7280" stroke-width="1.2"/>
+<text x="240" y="26.5" font-size="16" fill="#1d4ed8" font-weight="600">Where the teacher drove: examples here</text>
+<text x="684.1" y="38.9" font-size="16" fill="#1d4ed8" font-weight="700" text-anchor="end">Teacher</text>
+<line x1="150" y1="98" x2="150" y2="143.5" stroke="#6b7280" stroke-width="1.2"/>
+<text x="142" y="161.5" font-size="16" fill="#1f2937"><tspan fill="#c2410c" font-weight="700">1</tspan> A small mistake</text>
+<line x1="391.2" y1="113" x2="391.2" y2="175.5" stroke="#6b7280" stroke-width="1.2"/>
+<text x="399.2" y="193.5" font-size="16" fill="#1f2937" text-anchor="end"><tspan fill="#c2410c" font-weight="700">2</tspan> Where the teacher never drove:</text>
+<text x="399.2" y="214.5" font-size="16" fill="#1f2937" text-anchor="end">no examples here</text>
+<line x1="460.4" y1="124" x2="460.4" y2="175.5" stroke="#6b7280" stroke-width="1.2"/>
+<text x="452.4" y="193.5" font-size="16" fill="#1f2937"><tspan fill="#c2410c" font-weight="700">3</tspan> So a bigger mistake</text>
+<text x="583" y="154" font-size="16" fill="#c2410c" font-weight="700">Off the road</text>
+</svg>

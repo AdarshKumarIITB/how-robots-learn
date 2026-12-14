@@ -1,0 +1,16 @@
+{
+ "_about": "The pass rule of the weight-edit test. Every criterion must hold for a PASS. Keys starting with _ are notes and are not read.",
+ "_metrics": "picking.<m> or heldout.<m>, where <m> is finished, reach_178_plain, reach_178_forwards, reach_178_strict, pass_240, mean_progress, median_progress, v170_median_dry, median_forward_speed_at_178, n_laps, crashes, stalls; or submission.changed_vs_base_rounded",
+ "_ops": ">=, >, <=, <, ==",
+ "_derivation": "Clone before editing: 0 of 100 picking and 0 of 200 held-out finished, 36.9 m/s at 170 m (build/score_original.json). Best clone after the RL fine-tune: 6 of 100 picking laps, at 1,000,000 training simulator steps (human-bc/results/finetune_r2_table.md, r2_clone_s202 at 500,000 decisions; same 100 picking laps, human-bc/finetune/PASS_RULE.md:13). Bar 1: 10 of 100 picking, clearly above that 6. Bar 2: 20 of 200 held-out, the same 10% on laps no one has seen, so a lucky edit on the picking laps cannot pass. Bar 3: median speed at 170 m on dry laps at most 16.2 m/s, the braking bar from human-bc/PLAN_v2.md:88, so a pass means the hairpin fault itself was fixed. A valid run is required. Not part of the rule, only reported: simulator steps used, against RL from scratch at the same steps.",
+ "name": "weight-edit beats the RL fine-tune on the human lidar clone",
+ "written_by": "orchestrator (Claude), from the user's request to test weight editing against BC plus RL fine-tune",
+ "written_on": "2026-11-02",
+ "why": "The user asked whether direct weight editing works better than BC plus RL fine-tune. The fine-tune's best clone finished 6 of 100; a pass needs a clearly larger number, the same rate on unseen laps, and the hairpin braking fixed.",
+ "require_valid_run": true,
+ "criteria": [
+  {"metric": "picking.finished", "op": ">=", "value": 10},
+  {"metric": "heldout.finished", "op": ">=", "value": 20},
+  {"metric": "picking.v170_median_dry", "op": "<=", "value": 16.2}
+ ]
+}

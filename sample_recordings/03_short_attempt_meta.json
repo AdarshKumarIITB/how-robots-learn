@@ -1,0 +1,1572 @@
+{
+  "schema_version": 4,
+  "runtime": {
+    "python": "3.12.5",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "gymnasium": "1.3.0",
+    "pygame": "2.6.1",
+    "shapely": "2.1.2"
+  },
+  "replay_complete": true,
+  "replay_scope": "deterministic simulator state, commands, world snapshot and observation hashes",
+  "session_name": "03_short_attempt",
+  "step_count": 575,
+  "sim_duration_sec": 11.5,
+  "dt": 0.02,
+  "frequency_hz": 50.0,
+  "keys_order": [
+    "W",
+    "S",
+    "A",
+    "D",
+    "SPACE"
+  ],
+  "action_labels": [
+    "delta_cmd",
+    "u_long"
+  ],
+  "command_labels": [
+    "steering",
+    "throttle",
+    "brake",
+    "handbrake",
+    "gear_code"
+  ],
+  "gear_codes": {
+    "D": 0,
+    "R": 1,
+    "N": 2
+  },
+  "state_labels": [
+    "x",
+    "y",
+    "psi",
+    "v_x",
+    "v_y",
+    "omega",
+    "delta"
+  ],
+  "frenet_labels": [
+    "s",
+    "e_y",
+    "e_psi",
+    "psi_track",
+    "kappa"
+  ],
+  "telemetry_labels": [
+    "v_x",
+    "v_y",
+    "omega",
+    "a_x",
+    "a_y",
+    "delta",
+    "delta_dot",
+    "applied_u_long",
+    "beta",
+    "e_y",
+    "sin_epsi",
+    "cos_epsi",
+    "kappa_5m",
+    "kappa_15m",
+    "kappa_30m",
+    "kappa_60m",
+    "mu_est"
+  ],
+  "acceleration_labels": [
+    "a_x",
+    "a_y"
+  ],
+  "slip_angle_labels": [
+    "alpha_f",
+    "alpha_r",
+    "beta"
+  ],
+  "array_shapes": {
+    "step_indices": [
+      575
+    ],
+    "sim_times": [
+      575
+    ],
+    "keys_pressed": [
+      575,
+      5
+    ],
+    "actions": [
+      575,
+      2
+    ],
+    "states": [
+      575,
+      7
+    ],
+    "frenet": [
+      575,
+      5
+    ],
+    "telemetry": [
+      575,
+      17
+    ],
+    "accelerations": [
+      575,
+      2
+    ],
+    "slip_angles": [
+      575,
+      3
+    ],
+    "steering_angle": [
+      575
+    ],
+    "steering_angle_deg": [
+      575
+    ],
+    "steer_cmd": [
+      575
+    ],
+    "chassis_x": [
+      575
+    ],
+    "chassis_y": [
+      575
+    ],
+    "chassis_psi": [
+      575
+    ],
+    "chassis_psi_deg": [
+      575
+    ],
+    "speed_kmh": [
+      575
+    ],
+    "throttle": [
+      575
+    ],
+    "brake": [
+      575
+    ],
+    "commands": [
+      575,
+      5
+    ],
+    "pre_states": [
+      575,
+      7
+    ],
+    "post_states": [
+      575,
+      7
+    ],
+    "terminated": [
+      575
+    ],
+    "truncated": [
+      575
+    ],
+    "termination_reasons": [
+      575
+    ],
+    "integration_surfaces": [
+      575,
+      3
+    ],
+    "current_surfaces": [
+      575,
+      3
+    ],
+    "collision_events": [
+      575
+    ],
+    "observation_before_hashes": [
+      575
+    ],
+    "observation_after_hashes": [
+      575
+    ]
+  },
+  "array_dtypes": {
+    "step_indices": "int32",
+    "sim_times": "float32",
+    "keys_pressed": "bool",
+    "actions": "float32",
+    "states": "float32",
+    "frenet": "float32",
+    "telemetry": "float32",
+    "accelerations": "float32",
+    "slip_angles": "float32",
+    "steering_angle": "float32",
+    "steering_angle_deg": "float32",
+    "steer_cmd": "float32",
+    "chassis_x": "float32",
+    "chassis_y": "float32",
+    "chassis_psi": "float32",
+    "chassis_psi_deg": "float32",
+    "speed_kmh": "float32",
+    "throttle": "float32",
+    "brake": "float32",
+    "commands": "float64",
+    "pre_states": "float64",
+    "post_states": "float64",
+    "terminated": "bool",
+    "truncated": "bool",
+    "termination_reasons": "<U7",
+    "integration_surfaces": "float64",
+    "current_surfaces": "float64",
+    "collision_events": "<U332",
+    "observation_before_hashes": "<U64",
+    "observation_after_hashes": "<U64"
+  },
+  "metadata": {
+    "track": "unified_cones",
+    "seed": 42,
+    "episode": 10,
+    "mode": "manual",
+    "initial_snapshot": {
+      "dt": 0.02,
+      "dt_sub": 0.002,
+      "max_steps": 10000,
+      "max_off_track_steps": 150,
+      "seed": 42,
+      "scenario": "dynamic",
+      "vehicle_parameters": {
+        "wheelbase": 2.6,
+        "lf": 1.25,
+        "lr": 1.35,
+        "mass": 1150.0,
+        "Iz": 1450.0,
+        "width": 1.85,
+        "length": 4.2,
+        "max_steer": 0.4189,
+        "max_steer_rate": 3.2,
+        "max_accel": 8.5,
+        "max_decel": 11.5,
+        "B_front": 10.0,
+        "C_front": 1.3,
+        "D_front": 1.0,
+        "E_front": -1.0,
+        "B_rear": 10.0,
+        "C_rear": 1.3,
+        "D_rear": 1.0,
+        "E_rear": -1.0,
+        "c_drag": 0.45,
+        "c_rolling": 0.015,
+        "g": 9.81,
+        "h_cg": 0.35,
+        "v_blend_min": 0.2,
+        "v_blend_max": 2.0,
+        "drive_bias_front": 0.0,
+        "brake_bias_front": 0.6,
+        "steer_tau": 0.02
+      },
+      "track": {
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            30.0,
+            0.0
+          ],
+          [
+            60.0,
+            0.0
+          ],
+          [
+            100.0,
+            0.0
+          ],
+          [
+            140.0,
+            0.0
+          ],
+          [
+            175.0,
+            0.0
+          ],
+          [
+            181.8883017825716,
+            1.37016841479684
+          ],
+          [
+            187.72792206135784,
+            5.272077938642145
+          ],
+          [
+            191.62983158520316,
+            11.111698217428383
+          ],
+          [
+            193.0,
+            18.0
+          ],
+          [
+            191.62983158520316,
+            24.888301782571617
+          ],
+          [
+            187.72792206135784,
+            30.727922061357855
+          ],
+          [
+            181.8883017825716,
+            34.62983158520316
+          ],
+          [
+            175.0,
+            36.0
+          ],
+          [
+            155.0,
+            36.0
+          ],
+          [
+            135.0,
+            36.0
+          ],
+          [
+            120.0,
+            37.0
+          ],
+          [
+            105.0,
+            43.0
+          ],
+          [
+            90.0,
+            43.0
+          ],
+          [
+            75.0,
+            37.0
+          ],
+          [
+            60.0,
+            36.0
+          ],
+          [
+            40.0,
+            42.0
+          ],
+          [
+            15.0,
+            58.0
+          ],
+          [
+            -15.0,
+            78.0
+          ],
+          [
+            -50.0,
+            90.0
+          ],
+          [
+            -85.0,
+            88.0
+          ],
+          [
+            -120.0,
+            70.0
+          ],
+          [
+            -145.0,
+            40.0
+          ],
+          [
+            -150.0,
+            5.0
+          ],
+          [
+            -140.0,
+            -30.0
+          ],
+          [
+            -115.0,
+            -55.0
+          ],
+          [
+            -80.0,
+            -60.0
+          ],
+          [
+            -55.0,
+            -45.0
+          ],
+          [
+            -42.0,
+            -25.0
+          ],
+          [
+            -40.0,
+            -15.0
+          ],
+          [
+            -36.0,
+            -5.0
+          ],
+          [
+            -26.0,
+            0.0
+          ],
+          [
+            -15.0,
+            0.0
+          ]
+        ],
+        "width": 8.0,
+        "kerb_width": 0.8,
+        "nominal_barrier_dist": 18.0,
+        "total_length": 844.1638980012087
+      },
+      "vehicle_state": [
+        0.0,
+        0.0,
+        0.017450346850398812,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gear": "D",
+      "allow_reverse": true,
+      "model_config": {
+        "dt_sub": 0.002,
+        "normalized_steering": true,
+        "enable_weight_transfer": true,
+        "enable_tcs": true
+      },
+      "reward_weights": {
+        "w_p": 1.0,
+        "w_c": 100.0,
+        "w_o": 10.0,
+        "w_beta": 1.0,
+        "w_j": 0.1
+      },
+      "sensor_configs": {
+        "telemetry": {
+          "history_len": 5,
+          "feature_dim": 18,
+          "preview_horizons": [
+            5.0,
+            15.0,
+            30.0,
+            60.0
+          ]
+        },
+        "lidar": {
+          "num_rays": 128,
+          "fov_deg": 270.0,
+          "max_range": 80.0,
+          "beam_radius": 0.05
+        },
+        "bev": {
+          "height": 96,
+          "width": 96,
+          "resolution": 1.0,
+          "forward_range": 80.0,
+          "rear_range": 16.0,
+          "left_range": 48.0,
+          "right_range": 48.0,
+          "num_channels": 8,
+          "cg_row": 80,
+          "cg_col": 48
+        }
+      },
+      "episode": {
+        "step_count": 0,
+        "s_prev": 0.0,
+        "ey_prev": 0.0,
+        "cumulative_progress": 0.0,
+        "prev_action": [
+          0.0,
+          0.0
+        ],
+        "off_track_steps": 0,
+        "cone_hits": 0,
+        "lap_completed": false,
+        "total_reward": 0.0
+      },
+      "surface_config": {
+        "wet_s_range": [
+          203.14748096743384,
+          254.14072506345008
+        ],
+        "sand_s_range": [
+          140.0,
+          235.0
+        ],
+        "tarmac_mu": 1.0443066220021946,
+        "wet_mu": 0.25758361594191664,
+        "kerb_mu": 0.85,
+        "grass_mu": 0.4,
+        "sand_mu": 0.38,
+        "kerb_drag": 0.02,
+        "offtrack_drag": 0.3,
+        "kerb_width": 0.8
+      },
+      "obstacles": [
+        {
+          "pos": [
+            179.81295632382685,
+            2.049207631813997
+          ],
+          "psi": 0.25547835891701354,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_0",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            194.31788028598325,
+            18.984488041404834
+          ],
+          "psi": 1.6220329201379649,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_1",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            184.94761293846875,
+            30.405060488450665
+          ],
+          "psi": 2.4584771296917216,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_2",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            126.12554245208742,
+            37.1893632517407
+          ],
+          "psi": 3.0765840129743314,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_3",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            100.94967936922465,
+            41.61729949008357
+          ],
+          "psi": 3.00823570937259,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_4",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            85.55782544649634,
+            43.58901028133026
+          ],
+          "psi": -2.7561504978700304,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_5",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            71.03761482127082,
+            34.932308067893096
+          ],
+          "psi": -2.9918905193508727,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_6",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -46.24426801772896,
+            90.56432576334507
+          ],
+          "psi": 2.958482374978032,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_7",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -66.93333368978139,
+            89.07094608789106
+          ],
+          "psi": -3.0921900615889157,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_8",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -86.84460809245999,
+            89.17060411301843
+          ],
+          "psi": -2.862720240525757,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_9",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -114.27248331894447,
+            72.3292221603777
+          ],
+          "psi": -2.5308806600211637,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_10",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -150.98572325398555,
+            -4.620938450504356
+          ],
+          "psi": -1.4020546613890656,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_11",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        },
+        {
+          "pos": [
+            -105.55917745302817,
+            -56.85695557162794
+          ],
+          "psi": -0.3079559332547537,
+          "vel": [
+            0.0,
+            0.0
+          ],
+          "shape_type": "circle",
+          "radius": 0.25,
+          "length": 1.0,
+          "width": 1.0,
+          "category": "cone",
+          "is_dynamic": false,
+          "obstacle_id": "cone_dyn_12",
+          "track_follow": false,
+          "s_track": 0.0,
+          "ey_track": 0.0,
+          "is_dislodged": false,
+          "knock_vel": [
+            0.0,
+            0.0
+          ],
+          "knock_angle": 0.0
+        }
+      ]
+    },
+    "initial_context": {
+      "snapshot": {
+        "dt": 0.02,
+        "dt_sub": 0.002,
+        "max_steps": 10000,
+        "max_off_track_steps": 150,
+        "seed": 42,
+        "scenario": "dynamic",
+        "vehicle_parameters": {
+          "wheelbase": 2.6,
+          "lf": 1.25,
+          "lr": 1.35,
+          "mass": 1150.0,
+          "Iz": 1450.0,
+          "width": 1.85,
+          "length": 4.2,
+          "max_steer": 0.4189,
+          "max_steer_rate": 3.2,
+          "max_accel": 8.5,
+          "max_decel": 11.5,
+          "B_front": 10.0,
+          "C_front": 1.3,
+          "D_front": 1.0,
+          "E_front": -1.0,
+          "B_rear": 10.0,
+          "C_rear": 1.3,
+          "D_rear": 1.0,
+          "E_rear": -1.0,
+          "c_drag": 0.45,
+          "c_rolling": 0.015,
+          "g": 9.81,
+          "h_cg": 0.35,
+          "v_blend_min": 0.2,
+          "v_blend_max": 2.0,
+          "drive_bias_front": 0.0,
+          "brake_bias_front": 0.6,
+          "steer_tau": 0.02
+        },
+        "track": {
+          "waypoints": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              30.0,
+              0.0
+            ],
+            [
+              60.0,
+              0.0
+            ],
+            [
+              100.0,
+              0.0
+            ],
+            [
+              140.0,
+              0.0
+            ],
+            [
+              175.0,
+              0.0
+            ],
+            [
+              181.8883017825716,
+              1.37016841479684
+            ],
+            [
+              187.72792206135784,
+              5.272077938642145
+            ],
+            [
+              191.62983158520316,
+              11.111698217428383
+            ],
+            [
+              193.0,
+              18.0
+            ],
+            [
+              191.62983158520316,
+              24.888301782571617
+            ],
+            [
+              187.72792206135784,
+              30.727922061357855
+            ],
+            [
+              181.8883017825716,
+              34.62983158520316
+            ],
+            [
+              175.0,
+              36.0
+            ],
+            [
+              155.0,
+              36.0
+            ],
+            [
+              135.0,
+              36.0
+            ],
+            [
+              120.0,
+              37.0
+            ],
+            [
+              105.0,
+              43.0
+            ],
+            [
+              90.0,
+              43.0
+            ],
+            [
+              75.0,
+              37.0
+            ],
+            [
+              60.0,
+              36.0
+            ],
+            [
+              40.0,
+              42.0
+            ],
+            [
+              15.0,
+              58.0
+            ],
+            [
+              -15.0,
+              78.0
+            ],
+            [
+              -50.0,
+              90.0
+            ],
+            [
+              -85.0,
+              88.0
+            ],
+            [
+              -120.0,
+              70.0
+            ],
+            [
+              -145.0,
+              40.0
+            ],
+            [
+              -150.0,
+              5.0
+            ],
+            [
+              -140.0,
+              -30.0
+            ],
+            [
+              -115.0,
+              -55.0
+            ],
+            [
+              -80.0,
+              -60.0
+            ],
+            [
+              -55.0,
+              -45.0
+            ],
+            [
+              -42.0,
+              -25.0
+            ],
+            [
+              -40.0,
+              -15.0
+            ],
+            [
+              -36.0,
+              -5.0
+            ],
+            [
+              -26.0,
+              0.0
+            ],
+            [
+              -15.0,
+              0.0
+            ]
+          ],
+          "width": 8.0,
+          "kerb_width": 0.8,
+          "nominal_barrier_dist": 18.0,
+          "total_length": 844.1638980012087
+        },
+        "vehicle_state": [
+          0.0,
+          0.0,
+          0.017450346850398812,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gear": "D",
+        "allow_reverse": true,
+        "model_config": {
+          "dt_sub": 0.002,
+          "normalized_steering": true,
+          "enable_weight_transfer": true,
+          "enable_tcs": true
+        },
+        "reward_weights": {
+          "w_p": 1.0,
+          "w_c": 100.0,
+          "w_o": 10.0,
+          "w_beta": 1.0,
+          "w_j": 0.1
+        },
+        "sensor_configs": {
+          "telemetry": {
+            "history_len": 5,
+            "feature_dim": 18,
+            "preview_horizons": [
+              5.0,
+              15.0,
+              30.0,
+              60.0
+            ]
+          },
+          "lidar": {
+            "num_rays": 128,
+            "fov_deg": 270.0,
+            "max_range": 80.0,
+            "beam_radius": 0.05
+          },
+          "bev": {
+            "height": 96,
+            "width": 96,
+            "resolution": 1.0,
+            "forward_range": 80.0,
+            "rear_range": 16.0,
+            "left_range": 48.0,
+            "right_range": 48.0,
+            "num_channels": 8,
+            "cg_row": 80,
+            "cg_col": 48
+          }
+        },
+        "episode": {
+          "step_count": 0,
+          "s_prev": 0.0,
+          "ey_prev": 0.0,
+          "cumulative_progress": 0.0,
+          "prev_action": [
+            0.0,
+            0.0
+          ],
+          "off_track_steps": 0,
+          "cone_hits": 0,
+          "lap_completed": false,
+          "total_reward": 0.0
+        },
+        "surface_config": {
+          "wet_s_range": [
+            203.14748096743384,
+            254.14072506345008
+          ],
+          "sand_s_range": [
+            140.0,
+            235.0
+          ],
+          "tarmac_mu": 1.0443066220021946,
+          "wet_mu": 0.25758361594191664,
+          "kerb_mu": 0.85,
+          "grass_mu": 0.4,
+          "sand_mu": 0.38,
+          "kerb_drag": 0.02,
+          "offtrack_drag": 0.3,
+          "kerb_width": 0.8
+        },
+        "obstacles": [
+          {
+            "pos": [
+              179.81295632382685,
+              2.049207631813997
+            ],
+            "psi": 0.25547835891701354,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_0",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              194.31788028598325,
+              18.984488041404834
+            ],
+            "psi": 1.6220329201379649,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_1",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              184.94761293846875,
+              30.405060488450665
+            ],
+            "psi": 2.4584771296917216,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_2",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              126.12554245208742,
+              37.1893632517407
+            ],
+            "psi": 3.0765840129743314,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_3",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              100.94967936922465,
+              41.61729949008357
+            ],
+            "psi": 3.00823570937259,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_4",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              85.55782544649634,
+              43.58901028133026
+            ],
+            "psi": -2.7561504978700304,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_5",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              71.03761482127082,
+              34.932308067893096
+            ],
+            "psi": -2.9918905193508727,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_6",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -46.24426801772896,
+              90.56432576334507
+            ],
+            "psi": 2.958482374978032,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_7",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -66.93333368978139,
+              89.07094608789106
+            ],
+            "psi": -3.0921900615889157,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_8",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -86.84460809245999,
+              89.17060411301843
+            ],
+            "psi": -2.862720240525757,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_9",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -114.27248331894447,
+              72.3292221603777
+            ],
+            "psi": -2.5308806600211637,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_10",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -150.98572325398555,
+              -4.620938450504356
+            ],
+            "psi": -1.4020546613890656,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_11",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          },
+          {
+            "pos": [
+              -105.55917745302817,
+              -56.85695557162794
+            ],
+            "psi": -0.3079559332547537,
+            "vel": [
+              0.0,
+              0.0
+            ],
+            "shape_type": "circle",
+            "radius": 0.25,
+            "length": 1.0,
+            "width": 1.0,
+            "category": "cone",
+            "is_dynamic": false,
+            "obstacle_id": "cone_dyn_12",
+            "track_follow": false,
+            "s_track": 0.0,
+            "ey_track": 0.0,
+            "is_dislodged": false,
+            "knock_vel": [
+              0.0,
+              0.0
+            ],
+            "knock_angle": 0.0
+          }
+        ]
+      },
+      "timing": {
+        "_config": {
+          "points_per_cone": 30.0,
+          "points_per_off_track_second": 10.0,
+          "time_per_point": 0.1
+        },
+        "_has_started": false,
+        "_raw_time": 0.0,
+        "_cone_hits": 0,
+        "_off_track_steps": 0,
+        "_lap_completed": false,
+        "_final_raw_time": null,
+        "_final_adjusted_time": null,
+        "_state": {
+          "raw_time": 0.0,
+          "cone_points": 0.0,
+          "off_track_points": 0.0,
+          "total_points": 0.0,
+          "penalty_time": 0.0,
+          "adjusted_time": 0.0,
+          "lap_completed": false,
+          "has_started": false,
+          "final_raw_time": null,
+          "final_adjusted_time": null
+        }
+      },
+      "rng": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 300189114975119852699067397500547728020,
+          "inc": 219653097152964349741728634471642609951
+        },
+        "has_uint32": 0,
+        "uinteger": 3029111288
+      },
+      "dynamic_track": true,
+      "physics_telemetry": {
+        "alpha_f": 0.0,
+        "alpha_r": 0.0,
+        "alpha_f_deg": 0.0,
+        "alpha_r_deg": 0.0,
+        "F_yf": 0.0,
+        "F_yr": 0.0,
+        "F_xf": 0.0,
+        "F_xr": 0.0,
+        "F_zf": 0.0,
+        "F_zr": 0.0,
+        "a_x": 0.0,
+        "a_y": 0.0,
+        "friction_utilization_f": 0.0,
+        "friction_utilization_r": 0.0,
+        "blend_lambda": 1.0,
+        "drag_total": 0.0,
+        "load_transfer_converged": true,
+        "load_transfer_guarded": false,
+        "load_transfer_iterations": 0
+      },
+      "physics_substeps": 10,
+      "reset_world_id": "1ac2fa2d1f984be745637b9d959b665358a3a754bc232fcabe18440fdc684b48"
+    }
+  },
+  "archive_sha256": "ee09ab19d4552c3dcb503dc8ad39912f97884716b0e583a61cb0fd2b4143171b",
+  "migrated": {
+    "from_schema": 2,
+    "removed": [
+      "v_target",
+      "telemetry_history"
+    ],
+    "date": "2026-10-17T02:25:21.683452+00:00",
+    "note": "Migrated copy; originals retained as backup. Observation hashes recomputed from migrated obs arrays. source_fingerprint/source.zip untouched (original provenance)."
+  }
+}

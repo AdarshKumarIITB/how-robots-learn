@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>The mouse that sits</title>
+<desc>A mouse 60% sure of reaching the cheese; a fall is −200; a run ends after 50 moves. Moves are free: trying scores −20 on average (60% +100, 40% −200) and staying still until time runs out scores 0, so staying still looks best. Each move costs 1 point: trying scores −26 on average (60% +93 after 7 moves, 40% about −204 with the moves before the fall) and staying still scores 50 moves times −1 = −50, so trying looks best.</desc>
+<rect width="760" height="346" fill="#ffffff"/>
+<g transform="translate(40,22)" stroke-linecap="round" stroke-linejoin="round"><path d="M-8.32,4.8 C-12.8,7.04 -16,5.12 -15.36,1.28 S-12.8,-3.2 -14.72,-5.12" fill="none" stroke="#4b5563" stroke-width="1.44"/><path d="M16,3.2 C12.16,-1.6 7.04,-5.44 0.64,-5.44 C-5.44,-5.44 -8.96,-0.96 -8.96,2.56 C-8.96,6.08 -6.08,7.36 -2.56,7.36 L7.68,7.36 C11.52,7.04 14.4,5.12 16,3.2 Z" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.1"/><circle cx="3.2" cy="-4.8" r="3.84" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.1"/><circle cx="3.2" cy="-4.8" r="2.3" fill="#f9a8d4"/><circle cx="9.6" cy="0.96" r="1.2" fill="#111827"/><circle cx="16" cy="3.2" r="1.28" fill="#ec4899"/></g>
+<text x="66" y="27" font-size="15" fill="#1f2937">A mouse 60% sure of reaching the cheese. A fall is −200. A run ends after 50 moves.</text>
+<text x="24" y="66" font-size="18" fill="#1f2937" font-weight="700">Moves are free</text>
+<rect x="24" y="80" width="342" height="118" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="40" y="116" font-size="17" fill="#1f2937" font-weight="700">Try</text>
+<text x="73.7" y="116" font-size="13" fill="#6b7280">for the cheese</text>
+<text x="350" y="116" font-size="30" fill="#1f2937" font-weight="700" text-anchor="end">−20</text>
+<text x="283.3" y="116" font-size="13" fill="#6b7280" text-anchor="end">on average</text>
+<g stroke-linejoin="round"><path d="M40,147 L66,147 L66,155.32 L40,155.32 Z" fill="#fcd34d" stroke="#a16207" stroke-width="1.1"/><path d="M40,147 L63.4,138.68 L66,147 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.1"/><circle cx="46.24" cy="151.42" r="1.69" fill="#f2b632"/><circle cx="55.6" cy="150.38" r="2.21" fill="#f2b632"/><circle cx="61.84" cy="152.98" r="1.3" fill="#f2b632"/><circle cx="51.96" cy="153.76" r="0.91" fill="#f2b632"/><ellipse cx="58.72" cy="143.88" rx="1.56" ry="0.78" fill="#f2b632"/></g>
+<text x="74" y="152" font-size="15" fill="#1f2937" font-weight="600">60%</text>
+<text x="114" y="152" font-size="15" fill="#1d4ed8" font-weight="700">+100</text>
+<g stroke-linecap="round"><path d="M47,173 L59,185 M47,185 L59,173" stroke="#ffffff" stroke-width="7.5"/><path d="M47,173 L59,185 M47,185 L59,173" stroke="#c2410c" stroke-width="3.5"/></g>
+<text x="74" y="184" font-size="15" fill="#1f2937" font-weight="600">40%</text>
+<text x="114" y="184" font-size="15" fill="#c2410c" font-weight="700">−200</text>
+<rect x="24" y="210" width="342" height="88" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="40" y="246" font-size="17" fill="#1d4ed8" font-weight="700">Stay still</text>
+<text x="120.29" y="246" font-size="13" fill="#6b7280"></text>
+<text x="350" y="246" font-size="30" fill="#1d4ed8" font-weight="700" text-anchor="end">0</text>
+<text x="321.1" y="246" font-size="13" fill="#6b7280" text-anchor="end">every time</text>
+<g><circle cx="53" cy="277" r="9.5" fill="#ffffff"/><circle cx="53" cy="277" r="7.11" fill="#ffffff" stroke="#6b7280" stroke-width="1.78"/><path d="M53,272.6 L53,277 L56.6,277" fill="none" stroke="#6b7280" stroke-width="1.78" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="74" y="282" font-size="15" fill="#1f2937" font-weight="600">50 moves × <tspan fill="#1f2937" font-weight="700">0</tspan></text>
+<text x="181.22" y="282" font-size="13" fill="#6b7280">until time runs out</text>
+<text x="24" y="330" font-size="20" fill="#1d4ed8" font-weight="700">Staying still looks best.</text>
+<text x="256.28" y="330" font-size="16" fill="#6b7280" font-weight="600">0 beats −20</text>
+<text x="394" y="66" font-size="18" fill="#c2410c" font-weight="700">Each move costs 1 point</text>
+<rect x="616.98" y="49" width="109.91" height="22" rx="11" fill="none" stroke="#9ca3af" stroke-width="1.25"/><text x="625.98" y="64" font-size="13" fill="#6b7280">the only change</text>
+<rect x="394" y="80" width="342" height="118" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="410" y="116" font-size="17" fill="#1d4ed8" font-weight="700">Try</text>
+<text x="443.7" y="116" font-size="13" fill="#6b7280">for the cheese</text>
+<text x="720" y="116" font-size="30" fill="#1d4ed8" font-weight="700" text-anchor="end">−26</text>
+<text x="653.3" y="116" font-size="13" fill="#6b7280" text-anchor="end">on average</text>
+<g stroke-linejoin="round"><path d="M410,147 L436,147 L436,155.32 L410,155.32 Z" fill="#fcd34d" stroke="#a16207" stroke-width="1.1"/><path d="M410,147 L433.4,138.68 L436,147 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.1"/><circle cx="416.24" cy="151.42" r="1.69" fill="#f2b632"/><circle cx="425.6" cy="150.38" r="2.21" fill="#f2b632"/><circle cx="431.84" cy="152.98" r="1.3" fill="#f2b632"/><circle cx="421.96" cy="153.76" r="0.91" fill="#f2b632"/><ellipse cx="428.72" cy="143.88" rx="1.56" ry="0.78" fill="#f2b632"/></g>
+<text x="444" y="152" font-size="15" fill="#1f2937" font-weight="600">60%</text>
+<text x="484" y="152" font-size="15" fill="#1d4ed8" font-weight="700">+93</text>
+<text x="520.35" y="152" font-size="13" fill="#6b7280">100 − 7 moves</text>
+<g stroke-linecap="round"><path d="M417,173 L429,185 M417,185 L429,173" stroke="#ffffff" stroke-width="7.5"/><path d="M417,173 L429,185 M417,185 L429,173" stroke="#c2410c" stroke-width="3.5"/></g>
+<text x="444" y="184" font-size="15" fill="#1f2937" font-weight="600">40%</text>
+<text x="484" y="184" font-size="15" fill="#c2410c" font-weight="700">about −204</text>
+<text x="572.96" y="184" font-size="13" fill="#6b7280">with the moves before it</text>
+<rect x="394" y="210" width="342" height="88" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+<text x="410" y="246" font-size="17" fill="#1f2937" font-weight="700">Stay still</text>
+<text x="490.29" y="246" font-size="13" fill="#6b7280"></text>
+<text x="720" y="246" font-size="30" fill="#1f2937" font-weight="700" text-anchor="end">−50</text>
+<text x="653.3" y="246" font-size="13" fill="#6b7280" text-anchor="end">every time</text>
+<g><circle cx="423" cy="277" r="9.5" fill="#ffffff"/><circle cx="423" cy="277" r="7.11" fill="#ffffff" stroke="#6b7280" stroke-width="1.78"/><path d="M423,272.6 L423,277 L426.6,277" fill="none" stroke="#6b7280" stroke-width="1.78" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="444" y="282" font-size="15" fill="#1f2937" font-weight="600">50 moves × <tspan fill="#c2410c" font-weight="700">−1</tspan></text>
+<text x="560.67" y="282" font-size="13" fill="#6b7280">until time runs out</text>
+<text x="394" y="330" font-size="20" fill="#1d4ed8" font-weight="700">Trying looks best.</text>
+<text x="571.47" y="330" font-size="16" fill="#6b7280" font-weight="600">−26 beats −50</text>
+</svg>

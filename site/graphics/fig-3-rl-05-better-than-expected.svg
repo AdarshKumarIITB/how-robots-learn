@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Better than expected</title>
+<desc>The value map from the figure before, faded, with two squares outlined. The mouse is on the short route, right above the cliff, where it expects 62 points. A move right, along the short route, costs 1 point and lands where it expects 73: −1 + 73 − 62 = +10, better than expected. A move down is a fall: −100 − 62 = −162, worse than expected. Beside them, a schematic dopamine trace: a burst for better than expected, a dip for worse.</desc>
+<rect width="760" height="264" fill="#ffffff"/>
+<text x="16" y="28" font-size="16" fill="#1f2937" font-weight="600">Points the mouse expects</text>
+<rect x="16" y="44" width="312" height="208" fill="#ffffff"/>
+<rect x="16" y="44" width="52" height="52" fill="#c7e0fe"/>
+<rect x="68" y="44" width="52" height="52" fill="#c3defd"/>
+<rect x="120" y="44" width="52" height="52" fill="#b5d4fc"/>
+<rect x="172" y="44" width="52" height="52" fill="#a8c8fb"/>
+<rect x="224" y="44" width="52" height="52" fill="#9fbcf7"/>
+<rect x="276" y="44" width="52" height="52" fill="#9bb3f1"/>
+<rect x="16" y="96" width="52" height="52" fill="#c5dffe"/>
+<rect x="68" y="96" width="52" height="52" fill="#c1ddfd"/>
+<rect x="120" y="96" width="52" height="52" fill="#b3d2fc"/>
+<rect x="172" y="96" width="52" height="52" fill="#a6c6fb"/>
+<rect x="224" y="96" width="52" height="52" fill="#9ebbf6"/>
+<rect x="276" y="96" width="52" height="52" fill="#9ab2f0"/>
+<rect x="16" y="148" width="52" height="52" fill="#c3defe"/>
+<rect x="68" y="148" width="52" height="52" fill="#c0dcfd"/>
+<rect x="120" y="148" width="52" height="52" fill="#b2d2fc"/>
+<rect x="172" y="148" width="52" height="52" fill="#a5c5fa"/>
+<rect x="224" y="148" width="52" height="52" fill="#9db9f6"/>
+<rect x="276" y="148" width="52" height="52" fill="#9ab1ef"/>
+<rect x="16" y="200" width="52" height="52" fill="#d2e7fe"/>
+<rect x="68" y="200" width="208" height="52" fill="#ffedd5"/><path d="M68,206 L74,200 M68,216 L84,200 M68,226 L94,200 M68,236 L104,200 M68,246 L114,200 M72,252 L124,200 M82,252 L134,200 M92,252 L144,200 M102,252 L154,200 M112,252 L164,200 M122,252 L174,200 M132,252 L184,200 M142,252 L194,200 M152,252 L204,200 M162,252 L214,200 M172,252 L224,200 M182,252 L234,200 M192,252 L244,200 M202,252 L254,200 M212,252 L264,200 M222,252 L274,200 M232,252 L276,208 M242,252 L276,218 M252,252 L276,228 M262,252 L276,238 M272,252 L276,248" stroke="#c2410c" stroke-opacity="0.32" stroke-width="1.2"/><line x1="68" y1="201.25" x2="276" y2="201.25" stroke="#c2410c" stroke-width="2.5"/>
+<path d="M68,44 V252 M120,44 V252 M172,44 V252 M224,44 V252 M276,44 V252 M16,96 H328 M16,148 H328 M16,200 H328" stroke="#d1d5db" stroke-width="1"/>
+<line x1="68" y1="201.25" x2="276" y2="201.25" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="16" y="44" width="312" height="208" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="154.92" y="229.5" width="34.16" height="18" rx="9" fill="#ffedd5"/><text x="172" y="243" font-size="13" fill="#c2410c" font-weight="600" text-anchor="middle">cliff</text>
+<g stroke-linejoin="round"><path d="M283,226 L321,226 L321,238.16 L283,238.16 Z" fill="#fcd34d" stroke="#a16207" stroke-width="1.33"/><path d="M283,226 L317.2,213.84 L321,226 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.33"/><circle cx="292.12" cy="232.46" r="2.47" fill="#f2b632"/><circle cx="305.8" cy="230.94" r="3.23" fill="#f2b632"/><circle cx="314.92" cy="234.74" r="1.9" fill="#f2b632"/><circle cx="300.48" cy="235.88" r="1.33" fill="#f2b632"/><ellipse cx="310.36" cy="221.44" rx="2.28" ry="1.14" fill="#f2b632"/></g>
+<text x="42" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">48</text>
+<text x="94" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">50</text>
+<text x="146" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">60</text>
+<text x="198" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">71</text>
+<text x="250" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">83</text>
+<text x="302" y="74.55" font-size="13" fill="#1f2937" text-anchor="middle">94</text>
+<text x="42" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">49</text>
+<text x="94" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">51</text>
+<text x="146" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">61</text>
+<text x="198" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">72</text>
+<text x="250" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">84</text>
+<text x="302" y="126.55" font-size="13" fill="#1f2937" text-anchor="middle">96</text>
+<text x="42" y="178.55" font-size="13" fill="#1f2937" text-anchor="middle">50</text>
+<text x="94" y="178.55" font-size="13" fill="#1f2937" text-anchor="middle">52</text>
+<rect x="121" y="149" width="50" height="50" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="146" y="168" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">62</text>
+<rect x="173" y="149" width="50" height="50" fill="none" stroke="#1f2937" stroke-width="2"/>
+<text x="198" y="168" font-size="19" fill="#1f2937" font-weight="700" text-anchor="middle">73</text>
+<text x="250" y="178.55" font-size="13" fill="#1f2937" text-anchor="middle">85</text>
+<text x="302" y="178.55" font-size="13" fill="#1f2937" text-anchor="middle">98</text>
+<text x="42" y="230.55" font-size="13" fill="#1f2937" text-anchor="middle">40</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M144,184 L144,216" stroke="#ffffff" stroke-width="6"/><path d="M144,184 L144,216" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 6"/></g><circle cx="144" cy="184" r="4.5" fill="#6b7280" stroke="#ffffff" stroke-width="1.5"/><g stroke-linecap="round"><path d="M137,209 L151,223 M137,223 L151,209" stroke="#ffffff" stroke-width="8"/><path d="M137,209 L151,223 M137,223 L151,209" stroke="#c2410c" stroke-width="4"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M144,184 L199,184" stroke="#ffffff" stroke-width="6.5"/><path d="M144,184 L199,184" stroke="#1d4ed8" stroke-width="3.5"/></g><circle cx="144" cy="184" r="5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/><polygon points="206,184 193.5,192.5 193.5,175.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<g transform="translate(144,184)" stroke-linecap="round" stroke-linejoin="round"><path d="M-9.36,5.4 C-14.4,7.92 -18,5.76 -17.28,1.44 S-14.4,-3.6 -16.56,-5.76" fill="none" stroke="#4b5563" stroke-width="1.62"/><path d="M18,3.6 C13.68,-1.8 7.92,-6.12 0.72,-6.12 C-6.12,-6.12 -10.08,-1.08 -10.08,2.88 C-10.08,6.84 -6.84,8.28 -2.88,8.28 L8.64,8.28 C12.96,7.92 16.2,5.76 18,3.6 Z" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.15"/><circle cx="3.6" cy="-5.4" r="4.32" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.15"/><circle cx="3.6" cy="-5.4" r="2.59" fill="#f9a8d4"/><circle cx="10.8" cy="1.08" r="1.22" fill="#111827"/><circle cx="18" cy="3.6" r="1.44" fill="#ec4899"/></g>
+<text x="348" y="72" font-size="15" fill="#1f2937" font-weight="600">Move right</text>
+<text x="431.54" y="72" font-size="15" fill="#1d4ed8" font-weight="600">better than expected</text>
+<text x="348" y="110" font-size="24" fill="#1f2937" font-weight="700">−1</text>
+<text x="393.24" y="110" font-size="24" fill="#1f2937" font-weight="700">+</text>
+<text x="423.36" y="110" font-size="24" fill="#1f2937" font-weight="700">73</text>
+<text x="468.6" y="110" font-size="24" fill="#1f2937" font-weight="700">−</text>
+<text x="498.72" y="110" font-size="24" fill="#1f2937" font-weight="700">62</text>
+<text x="543.96" y="110" font-size="24" fill="#1f2937" font-weight="700">=</text>
+<text x="574.08" y="111" font-size="30" fill="#1d4ed8" font-weight="700">+10</text>
+<text x="363.12" y="131" font-size="13" fill="#6b7280" text-anchor="middle">move</text>
+<text x="438.48" y="131" font-size="13" fill="#6b7280" text-anchor="middle">expects now</text>
+<text x="513.84" y="131" font-size="13" fill="#6b7280" text-anchor="middle">expected</text>
+<text x="602.43" y="131" font-size="13" fill="#6b7280" text-anchor="middle">advantage</text>
+<text x="348" y="178" font-size="15" fill="#1f2937" font-weight="600">Move down</text>
+<text x="438.62" y="178" font-size="15" fill="#c2410c" font-weight="600">worse than expected</text>
+<text x="348" y="216" font-size="24" fill="#1f2937" font-weight="700">−100</text>
+<text x="423.48" y="216" font-size="24" fill="#1f2937" font-weight="700">−</text>
+<text x="453.6" y="216" font-size="24" fill="#1f2937" font-weight="700">62</text>
+<text x="498.84" y="216" font-size="24" fill="#1f2937" font-weight="700">=</text>
+<text x="528.96" y="217" font-size="30" fill="#c2410c" font-weight="700">−162</text>
+<text x="378.24" y="237" font-size="13" fill="#6b7280" text-anchor="middle">fall</text>
+<text x="468.72" y="237" font-size="13" fill="#6b7280" text-anchor="middle">expected</text>
+<text x="566.76" y="237" font-size="13" fill="#6b7280" text-anchor="middle">advantage</text>
+<line x1="640" y1="44" x2="640" y2="252" stroke="#e5e7eb"/>
+<text x="748" y="28" font-size="16" fill="#1f2937" font-weight="600" text-anchor="end">Like dopamine</text>
+<rect x="650" y="45" width="78.45" height="22" rx="11" fill="none" stroke="#9ca3af" stroke-width="1.25"/><text x="659" y="60" font-size="13" fill="#6b7280">schematic</text>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M650,128 H688 M708,128 H748" stroke="#1f2937"/><path d="M688,128 C692,128 693,88 696,88 C699,88 701,128 708,128" stroke="#1d4ed8"/></g>
+<text x="710" y="102" font-size="13" fill="#1d4ed8">burst</text>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M650,204 H680 M718,204 H748" stroke="#1f2937"/><path d="M680,204 C688,204 688,226 698,226 C708,226 710,204 718,204" stroke="#c2410c"/></g>
+<text x="698" y="246" font-size="13" fill="#c2410c" text-anchor="middle">dip</text>
+</svg>

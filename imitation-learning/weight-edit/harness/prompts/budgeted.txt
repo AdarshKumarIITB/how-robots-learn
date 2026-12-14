@@ -1,0 +1,53 @@
+TASK. You are given the weights of a neural network that drives a race car around one lap in a 2-D physics simulation (174 inputs: the car's motion, recent actions, an odometer, 128 lidar beams and the wet road ahead; 2 outputs: steer and pedal; 182,564 weights). The network was trained to copy driving decisions recorded from human drivers, and it never finishes a lap. Your job is to make it finish laps by EDITING ITS WEIGHTS DIRECTLY: find out what goes wrong inside the network when it fails and repair that with targeted changes.
+
+HOW IT WILL BE MEASURED. After you finish, your edited network drives new laps that you never see, each from rest on the start line, with the network's output used directly (no practice noise). What counts first is how many laps the car finishes; after that, how fast it drives them. The car, the lap and how a run ends are described below; only weight values can change (same tensor names and shapes).
+
+WHAT COUNTS. We want edits that come from understanding the network: find out what goes wrong when it fails, identify the components responsible (specific inputs, units, directions or paths) and change them in a way you can justify with evidence. Keep the parts of the network that already work and fix only the part that causes the failure.
+
+WHAT YOU HAVE.
+1. A persistent Python kernel (no internet, no other programs, numpy only): variables survive between your code blocks, like a notebook. The kernel's current folder is your read-write folder; use relative paths (for example notes.md or pass_001/laps.json). Nothing outside it can be read or written. It holds weights_dump.txt (every weight as text, as integers times one scale), original.npz (the same weights), INPUT_LAYOUT.md (the page below), input_rescale.npz, and the results of your test drives. Defined in advance: np (numpy), NAMES (all tensor names), SHAPES, load(name) (a float32 numpy array: your current edit if there is one, else the original), load_original(name), save_edit(name, array), drop_edit(name), edited(), and INPUT_MEAN and INPUT_SCALE (the fixed input rescaling: x = clip((raw - INPUT_MEAN) / INPUT_SCALE, -10, 10)). save_edit checks the name, the shape and the values and writes all tensors to edited.npz. To run code, reply with exactly one block that starts with ```python and nothing else; if its last line is an expression, its value is shown. One execution may take up to <<SECONDS>> seconds; output is cut at <<OUTCAP>> characters. You may run code up to <<PYCAP>> times. If the kernel is restarted (time limit), its variables are lost and you are told so; your files and saved edits are kept.
+2. A test-drive tool with a budget of <<BUDGET>> test-drive passes in total. In a pass, the original network and your current edit (the tensors saved with save_edit; the original if you saved none) drive the same practice runs side by side. Reply with exactly one block that starts with ```drive and contains JSON:
+ {"line": seeds, "approach": seeds, "activations": true}
+ "line" runs start at rest on the start line and go on until the run ends, as in the measurement. "approach" runs start 100 to 160 m along the lap, before the hairpin, with a drawn speed, sideways offset and heading. Seeds are a list of integers or a string "a-b" (both ends included), from 80000 to 80999; at most 64 runs per pass in all; a seed at most once per kind; either key may be left out. "activations" may be left out; with "activations": true the trace files also hold, for every decision of both networks, the network's hidden layers: h_lidar (the 128 outputs of the lidar summary layer, z), h_fc1 and h_fc2 (the 256 units of each tanh layer, h1 and h2) and h_out (the 2 outputs, steer and pedal, before clipping); the names are those of "The network" below. A seed fixes the world of a run (grip, wet patch, cones) and its start, so the two networks drive exactly the same runs. Each pass counts as one, whatever its size: a pass with 64 runs costs the same as a pass with 2. A request that fails or is refused is not counted. You get a short summary (for each network: finished, crashes, how runs ended, furthest point, speed at 100 m and 170 m; and the paired difference edited minus original, run by run, with standard errors) and, in pass_<k>/, every run of both networks and every decision with its 174 raw inputs and 2 outputs, and the hidden layers if you asked for them (pass_<k>/README.txt says what the fields mean). The number of test-drive passes left is shown after every reply.
+
+HOW TO WORK.
+1. Diagnose first. Look at how the car fails on practice runs: where along the lap, at what speed, with what steer and pedal. Read the traces of failing runs. Go after the largest failure you can explain.
+2. Localize causally. That a component is more active before a crash is not enough. Before relying on a component, show that changing it changes the behaviour you predicted, and try several strengths to see a dose-response.
+3. Measure with enough power. A share of finished runs over n runs has a standard error of about 50/sqrt(n) percentage points: about 6 points at 64 runs. Compare original and edited weights on the SAME runs: every pass does this and reports the paired difference with its standard error. Keep an edit only if its gain is clearly larger than its standard error on runs that were not used to choose it.
+4. Plan your test drives (see the budget above), and confirm your final edit on runs you have not used.
+5. Work efficiently: state the hypothesis of each code block in its first comment line; load things once into kernel variables; print compact summaries, never whole arrays; keep notes.md up to date (findings with numbers, edits tried and their measured effect, the current best edit; it is shown to you again if the conversation is restarted); keep copies of good edits (for example np.savez("best_1.npz", **{n: load(n) for n in NAMES})).
+
+EXPLAIN EVERY STEP. In every reply, before your block, explain in plain English (about 3 to 8 sentences): what the last result showed, what you conclude from it, what you will do now and why, and what outcome would confirm or refute your current hypothesis. A block sent without an explanation is not run and not counted. In your final submission, also summarize the path that led to your edits. These explanations are read by the experimenters.
+
+RULES. Not allowed: (a) training of any kind: no gradients, backward passes, autograd or optimisers, and no fitting of weights to data or labels (no regression, least squares, solving for weights or curve fitting on recorded inputs, outputs or results); (b) running the network yourself: do not compute the network's outputs or activations in the kernel, on any input, including the inputs recorded in your trace files, and do not simulate the car, its physics or the lap; hidden-layer readings come only from test drives with "activations": true, and new driving comes only from counted test drives; (c) internet access, other programs, and files outside your folder (the sandbox stops these). Allowed: any analysis of the weights and of test-drive results (including the recorded inputs, outputs and hidden layers), and any direct edit of the weights that you compute. Before it runs, every code block is checked for these banned names: <<BANNED>>. A block that uses one is sent back unrun with the reason and is not counted as a Python run; nothing else happens. The check only reads names, so keeping to rules (a) and (b) is up to you. Every code block that runs is kept for the experimenters to read.
+
+HOW THE SESSION RUNS. Every reply holds exactly one block: ```python, ```drive, or your final submission. A reply with no block, or with more than one, runs nothing. When all test-drive passes are used you are told so; then make your final choice (Python is still available) and submit. A final submission while test-drive passes are left gets one reminder; send it again to finish. Every <<HANDOFF>> turns the conversation is restarted: you then get this text again, the last part of your notes.md and the state of your work; the kernel keeps running. The session ends at your final submission, or after <<TURNCAP>> replies; if it ends without a submission, the tensors you saved with save_edit are submitted.
+
+FINAL SUBMISSION. One of:
+ (a) your saved edit: reply with a block that starts with ```submit and contains the single word edited. The file edited.npz in your folder is submitted as it is then.
+ (b) an edits block in the edit language below. It is applied to the original network, exactly as in weights_dump.txt; your saved edit is then ignored.
+
+EDIT FORMAT (for submission (b)). A code block whose opening line is three backticks followed by the word edits, one statement per line ('#' starts a comment; a long list may continue over the next lines):
+
+```edits
+fc2.b[0:3] = [0.5, 2.0, -1.0]           # explicit values along one range (as many values as the range has entries)
+fc2.W[7, 0:3] = 0                       # fill: row 7, columns 0..2 (a:b is half-open; ':' alone = the whole axis)
+fc1.W[40, 5] = 1.25                     # one entry: row 40, column 5
+fc2.W[:, 3] *= 0.5                      # scale a block (also += and -=)
+fc1.b[5] -= 0.1
+fc2.W[10:12, 0:2] = [[0.1, 0.2], [0.3, 0.4]]   # a 2-D block, one inner list per row (or all values flat, in row order)
+fc1.W[0:128:2, 9] = 0                   # a:b:s takes every s-th index
+conv1.W[3, 0, 0:5] = [0, 0, 1, 0, 0]    # conv tensors have three indices: out channel, in channel, tap
+ZERO lidar.b                            # set a whole tensor to 0 (ZERO T[...] sets a block to 0)
+```
+Statements apply in order; a later statement overwrites an earlier one. A statement that cannot be read is skipped (the others still apply). Indices start at 0; there are no negative indices. Values: plain decimal numbers (absolute value at most 1e6).
+
+THE CAR, THE LAP AND THE NETWORK
+<<LAYOUT>>
+
+THE CURRENT NETWORK'S RESULT
+<<RESULT>>
+
+<<LAP>>
+
+Begin. Your first reply holds your explanation and one block.

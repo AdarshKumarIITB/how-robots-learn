@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#1f2937" role="img" aria-label="Score equals lap time plus number of cones hit times 3 seconds plus number of seconds off the track times 1 second">
+  <rect width="760" height="316" fill="#ffffff"/>
+
+  <!-- The formula. Rules: game/env/timing.py:1 (30 points per cone, 10 per off-track second, 0.10 s per point) -->
+  <g text-anchor="middle">
+    <rect x="1" y="12" width="104" height="96" rx="10" fill="#1f2937"/>
+    <text x="53" y="58" font-size="20" font-weight="700" fill="#ffffff">Score</text>
+    <text x="53" y="82" font-size="13" fill="#e5e7eb">lower is better</text>
+
+    <text x="122" y="68" font-size="26" fill="#6b7280">=</text>
+
+    <rect x="140" y="12" width="150" height="96" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+    <text x="215" y="54" font-size="18" font-weight="700">Lap time</text>
+    <text x="215" y="78" font-size="14" fill="#4b5563">time to drive</text>
+    <text x="215" y="96" font-size="14" fill="#4b5563">one lap</text>
+
+    <text x="307" y="68" font-size="26" fill="#6b7280">+</text>
+
+    <rect x="324" y="12" width="190" height="96" rx="10" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="419" y="44" font-size="18" font-weight="700" fill="#c2410c"># cones hit × 3 s</text>
+    <text x="419" y="70" font-size="14" fill="#4b5563">the cone is knocked away</text>
+    <text x="419" y="88" font-size="14" fill="#4b5563">and the run goes on</text>
+
+    <text x="531" y="68" font-size="26" fill="#6b7280">+</text>
+
+    <rect x="548" y="12" width="210" height="96" rx="10" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="653" y="44" font-size="18" font-weight="700" fill="#c2410c"># seconds off track</text>
+    <text x="653" y="66" font-size="18" font-weight="700" fill="#c2410c">× 1 s</text>
+    <text x="653" y="92" font-size="14" fill="#4b5563">off track = beyond the kerb</text>
+  </g>
+
+  <!-- Worked example -->
+  <text x="380" y="146" text-anchor="middle" font-size="15" fill="#4b5563">Example: a 42.0 s lap, 1 cone hit, 2 s off track  →  42.0 + 1 × 3 + 2 × 1 = <tspan font-weight="700" fill="#1f2937">47.0 s</tspan></text>
+
+  <line x1="0" y1="172" x2="760" y2="172" stroke="#e5e7eb"/>
+
+  <!-- How a run ends early. Rules: docs/game_manual.md "Run ends if" -->
+  <text x="0" y="204" font-size="16" font-weight="700">The run ends early if the car</text>
+
+  <!-- Card 1: barrier -->
+  <rect x="1" y="218" width="368" height="92" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <g transform="translate(22,238)">
+    <rect x="0" y="16" width="52" height="8" fill="#9ca3af"/>
+    <rect x="0" y="32" width="52" height="8" fill="#9ca3af"/>
+    <rect x="4" y="8" width="6" height="44" fill="#4b5563"/>
+    <rect x="42" y="8" width="6" height="44" fill="#4b5563"/>
+    <g stroke="#c2410c" stroke-width="5" stroke-linecap="round">
+      <line x1="14" y1="18" x2="38" y2="42"/>
+      <line x1="38" y1="18" x2="14" y2="42"/>
+    </g>
+  </g>
+  <text x="96" y="258" font-size="17" font-weight="700">hits the barrier</text>
+  <text x="96" y="282" font-size="14" fill="#4b5563">the fence around the track</text>
+
+  <!-- Card 2: three seconds off track -->
+  <rect x="391" y="218" width="368" height="92" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+  <g transform="translate(440,264)">
+    <rect x="-5" y="-33" width="10" height="7" rx="1.5" fill="#4b5563"/>
+    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#4b5563" stroke-width="4"/>
+    <text x="0" y="8" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">3 s</text>
+  </g>
+  <text x="486" y="258" font-size="17" font-weight="700">stays off track for 3 s</text>
+  <text x="486" y="282" font-size="14" fill="#4b5563">in a row</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>The final exam: 1,000 new laps</title>
+<desc>The final exam of my three cars: 1,000 new laps, one try each. Left, laps not finished out of 1,000: perfect information 44 (956 finished), lidar 13 (987 finished), bird's-eye picture 41 (959 finished). Right, seconds per finished lap, penalties included: perfect information 43.2, lidar 44.1, bird's-eye picture 43.0. These bars start at zero and look almost the same.</desc>
+<rect width="760" height="262" fill="#ffffff"/>
+<text x="234" y="26" font-size="16" fill="#1f2937" font-weight="600">Laps not finished, of 1,000</text>
+<text x="234" y="45" font-size="13" fill="#6b7280">fewer is better</text>
+<text x="512" y="26" font-size="16" fill="#1f2937" font-weight="600">Seconds per finished lap</text>
+<text x="512" y="45" font-size="13" fill="#6b7280">penalties included, lower is faster</text>
+<line x1="234" y1="56" x2="234" y2="232" stroke="#d1d5db" stroke-width="1"/>
+<text x="234" y="249" font-size="13" fill="#6b7280" text-anchor="middle">0</text>
+<line x1="322" y1="56" x2="322" y2="232" stroke="#e5e7eb" stroke-width="1"/>
+<text x="322" y="249" font-size="13" fill="#6b7280" text-anchor="middle">20</text>
+<line x1="410" y1="56" x2="410" y2="232" stroke="#e5e7eb" stroke-width="1"/>
+<text x="410" y="249" font-size="13" fill="#6b7280" text-anchor="middle">40 laps</text>
+<line x1="512" y1="56" x2="512" y2="232" stroke="#d1d5db" stroke-width="1"/>
+<text x="512" y="249" font-size="13" fill="#6b7280" text-anchor="middle">0</text>
+<line x1="582" y1="56" x2="582" y2="232" stroke="#e5e7eb" stroke-width="1"/>
+<text x="582" y="249" font-size="13" fill="#6b7280" text-anchor="middle">20</text>
+<line x1="652" y1="56" x2="652" y2="232" stroke="#e5e7eb" stroke-width="1"/>
+<text x="652" y="249" font-size="13" fill="#6b7280" text-anchor="middle">40 s</text>
+<g transform="translate(30,72)"><rect x="-14" y="-7.5" width="28" height="15" rx="5" fill="#1d4ed8"/><rect x="2" y="-5.5" width="6" height="11" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="52" y="78" font-size="17" fill="#1d4ed8" font-weight="700">Perfect information</text>
+<text x="52" y="99" font-size="14" fill="#6b7280"><tspan font-weight="700" fill="#1f2937">956</tspan> of 1,000 finished</text>
+<rect x="234" y="64" width="193.6" height="28" rx="2" fill="#1d4ed8"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="434.6" y="83.5" font-size="16" fill="#1f2937" font-weight="700">44</text>
+<rect x="512" y="64" width="151.16" height="28" rx="2" fill="#1d4ed8"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="670.16" y="83.5" font-size="16" fill="#1f2937" font-weight="700">43.2 s</text>
+<g transform="translate(30,138)"><rect x="-14" y="-7.5" width="28" height="15" rx="5" fill="#c2410c"/><rect x="2" y="-5.5" width="6" height="11" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="52" y="144" font-size="17" fill="#c2410c" font-weight="700">Lidar</text>
+<text x="52" y="165" font-size="14" fill="#6b7280"><tspan font-weight="700" fill="#1f2937">987</tspan> of 1,000 finished</text>
+<rect x="234" y="130" width="57.2" height="28" rx="2" fill="#c2410c"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="298.2" y="149.5" font-size="16" fill="#1f2937" font-weight="700">13</text>
+<rect x="512" y="130" width="154.31" height="28" rx="2" fill="#c2410c"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="673.31" y="149.5" font-size="16" fill="#1f2937" font-weight="700">44.1 s</text>
+<g transform="translate(30,204)"><rect x="-14" y="-7.5" width="28" height="15" rx="5" fill="#6b7280"/><rect x="2" y="-5.5" width="6" height="11" rx="2" fill="#ffffff" opacity="0.85"/></g>
+<text x="52" y="210" font-size="17" fill="#6b7280" font-weight="700">Bird's-eye picture</text>
+<text x="52" y="231" font-size="14" fill="#6b7280"><tspan font-weight="700" fill="#1f2937">959</tspan> of 1,000 finished</text>
+<rect x="234" y="196" width="180.4" height="28" rx="2" fill="#6b7280"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="421.4" y="215.5" font-size="16" fill="#1f2937" font-weight="700">41</text>
+<rect x="512" y="196" width="150.61" height="28" rx="2" fill="#6b7280"/>
+<text stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" x="669.61" y="215.5" font-size="16" fill="#1f2937" font-weight="700">43.0 s</text>
+</svg>

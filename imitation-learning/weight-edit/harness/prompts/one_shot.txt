@@ -1,0 +1,30 @@
+Below is a neural network that drives a race car around one lap in a 2-D physics simulation, and the rules of the car and the lap. The network was trained to copy driving decisions recorded from human drivers, and it never finishes a lap.
+
+YOUR TASK: change the network's weights by hand so that the car finishes the lap as often as possible. First read the weights and explain why the network fails (write this before your edits block). Then keep the parts of the network that already work and fix only the part that causes the failure. What matters most is that the car finishes laps; after that, that it drives the lap fast. Do not give up finished laps to change fewer weights or to be faster. You have no tools: no code execution, no calculator, no simulator, nothing to run. You write numbers. Do not train or fit anything: no gradients, no optimiser, no fitting of weights to data; every value you write comes from your own reading of the weights. This is a single response; you will get no feedback. Your edits are applied to the network shown below, and the result is measured on new laps that you never see, each from rest on the start line, with the network's output used directly (no practice noise).
+
+THE CAR, THE LAP AND THE NETWORK
+<<LAYOUT>>
+
+THE CURRENT NETWORK'S RESULT
+<<RESULT>>
+
+<<LAP>>
+
+EDIT FORMAT (numbers only; nothing is run). Write a code block whose opening line is three backticks followed by the word edits, one statement per line ('#' starts a comment; a long list may continue over the next lines):
+
+```edits
+fc2.b[0:3] = [0.5, 2.0, -1.0]           # explicit values along one range (as many values as the range has entries)
+fc2.W[7, 0:3] = 0                       # fill: row 7, columns 0..2 (a:b is half-open; ':' alone = the whole axis)
+fc1.W[40, 5] = 1.25                     # one entry: row 40, column 5
+fc2.W[:, 3] *= 0.5                      # scale a block (also += and -=)
+fc1.b[5] -= 0.1
+fc2.W[10:12, 0:2] = [[0.1, 0.2], [0.3, 0.4]]   # a 2-D block, one inner list per row (or all values flat, in row order)
+fc1.W[0:128:2, 9] = 0                   # a:b:s takes every s-th index
+conv1.W[3, 0, 0:5] = [0, 0, 1, 0, 0]    # conv tensors have three indices: out channel, in channel, tap
+ZERO lidar.b                            # set a whole tensor to 0 (ZERO T[...] sets a block to 0)
+```
+Statements apply in order to the network shown below; a later statement overwrites an earlier one. Only the LAST edits block of a reply is read. A statement that cannot be read is skipped (the others still apply). Indices start at 0; there are no negative indices. Values: plain decimal numbers (absolute value at most 1e6).
+
+After the edits block, explain briefly (at most about 200 words) what your edits do.
+
+<<DUMP>>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 346" width="760" height="346" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>One surprise, two updates</title>
+<desc>The mouse makes one move right along the short route, just above the cliff, and does 10 points better than expected (−1 + 73 − 62). That same +10 updates both parts at once: the arrows (actor) make right more likely, 85% to 88% (each other move 5% to 4%), and the numbers (critic) raise the square's guess from 62 to 63, a tenth of the way toward what happened (72).</desc>
+<rect width="760" height="346" fill="#ffffff"/>
+<text x="16" y="67" font-size="16" fill="#1f2937" font-weight="600">One move along the short route</text>
+<rect x="16" y="81" width="312" height="208" fill="#ffffff"/>
+<rect x="16" y="237" width="52" height="52" fill="#dbeafe"/>
+<rect x="16" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="68" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="120" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="172" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="224" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="276" y="185" width="52" height="52" fill="#dbeafe"/>
+<rect x="276" y="237" width="52" height="52" fill="#dbeafe"/>
+<rect x="68" y="237" width="208" height="52" fill="#ffedd5"/><path d="M68,243 L74,237 M68,253 L84,237 M68,263 L94,237 M68,273 L104,237 M68,283 L114,237 M72,289 L124,237 M82,289 L134,237 M92,289 L144,237 M102,289 L154,237 M112,289 L164,237 M122,289 L174,237 M132,289 L184,237 M142,289 L194,237 M152,289 L204,237 M162,289 L214,237 M172,289 L224,237 M182,289 L234,237 M192,289 L244,237 M202,289 L254,237 M212,289 L264,237 M222,289 L274,237 M232,289 L276,245 M242,289 L276,255 M252,289 L276,265 M262,289 L276,275 M272,289 L276,285" stroke="#c2410c" stroke-opacity="0.32" stroke-width="1.2"/><line x1="68" y1="238.25" x2="276" y2="238.25" stroke="#c2410c" stroke-width="2.5"/>
+<path d="M68,81 V289 M120,81 V289 M172,81 V289 M224,81 V289 M276,81 V289 M16,133 H328 M16,185 H328 M16,237 H328" stroke="#d1d5db" stroke-width="1"/>
+<line x1="68" y1="238.25" x2="276" y2="238.25" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="16" y="81" width="312" height="208" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="154.92" y="266.5" width="34.16" height="18" rx="9" fill="#ffedd5"/><text x="172" y="280" font-size="13" fill="#c2410c" font-weight="600" text-anchor="middle">cliff</text>
+<g stroke-linejoin="round"><path d="M283,263 L321,263 L321,275.16 L283,275.16 Z" fill="#fcd34d" stroke="#a16207" stroke-width="1.33"/><path d="M283,263 L317.2,250.84 L321,263 Z" fill="#fde68a" stroke="#a16207" stroke-width="1.33"/><circle cx="292.12" cy="269.46" r="2.47" fill="#f2b632"/><circle cx="305.8" cy="267.94" r="3.23" fill="#f2b632"/><circle cx="314.92" cy="271.74" r="1.9" fill="#f2b632"/><circle cx="300.48" cy="272.88" r="1.33" fill="#f2b632"/><ellipse cx="310.36" cy="258.44" rx="2.28" ry="1.14" fill="#f2b632"/></g>
+<rect x="121.25" y="186.25" width="49.5" height="49.5" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+<g transform="translate(139,211)" stroke-linecap="round" stroke-linejoin="round"><path d="M-9.36,5.4 C-14.4,7.92 -18,5.76 -17.28,1.44 S-14.4,-3.6 -16.56,-5.76" fill="none" stroke="#4b5563" stroke-width="1.62"/><path d="M18,3.6 C13.68,-1.8 7.92,-6.12 0.72,-6.12 C-6.12,-6.12 -10.08,-1.08 -10.08,2.88 C-10.08,6.84 -6.84,8.28 -2.88,8.28 L8.64,8.28 C12.96,7.92 16.2,5.76 18,3.6 Z" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.15"/><circle cx="3.6" cy="-5.4" r="4.32" fill="#a3a9b3" stroke="#4b5563" stroke-width="1.15"/><circle cx="3.6" cy="-5.4" r="2.59" fill="#f9a8d4"/><circle cx="10.8" cy="1.08" r="1.22" fill="#111827"/><circle cx="18" cy="3.6" r="1.44" fill="#ec4899"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M159,211 L194,211" stroke="#ffffff" stroke-width="7"/><path d="M159,211 L194,211" stroke="#1d4ed8" stroke-width="4"/></g><polygon points="202,211 188,220.5 188,201.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M470,173 L482,173 L482,88.5 L493,88.5" stroke="#ffffff" stroke-width="6"/><path d="M470,173 L482,173 L482,88.5 L493,88.5" stroke="#1d4ed8" stroke-width="3"/></g><polygon points="499,88.5 488,96 488,81" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M470,173 L482,173 L482,256.5 L493,256.5" stroke="#ffffff" stroke-width="6"/><path d="M470,173 L482,173 L482,256.5 L493,256.5" stroke="#1d4ed8" stroke-width="3"/></g><polygon points="499,256.5 488,264 488,249" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M334,173 L343,173" stroke="#ffffff" stroke-width="5.5"/><path d="M334,173 L343,173" stroke="#6b7280" stroke-width="2.5"/></g><polygon points="348,173 338.5,179.5 338.5,166.5" fill="#6b7280" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<rect x="352" y="111" width="118" height="124" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="411" y="137" font-size="13" fill="#6b7280" text-anchor="middle">−1 + 73 − 62</text>
+<text x="411" y="181" font-size="34" fill="#1d4ed8" font-weight="700" text-anchor="middle">+10</text>
+<text x="411" y="205" font-size="13" fill="#1d4ed8" font-weight="600" text-anchor="middle">better than</text>
+<text x="411" y="221" font-size="13" fill="#1d4ed8" font-weight="600" text-anchor="middle">expected</text>
+<rect x="500" y="12" width="244" height="154" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="514" y="38" font-size="16" fill="#1f2937" font-weight="600">The arrows choose (<tspan fill="#1d4ed8" font-weight="700">actor</tspan>)</text>
+<rect x="531.5" y="56" width="65" height="65" fill="#ffffff"/>
+<g transform="translate(564,88.5) scale(1.25)"><g fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0.6" stroke-linejoin="round"><polygon points="0.72,0 0.72,17.13 4.09,17.13 0,22 -4.09,17.13 -0.72,17.13 -0.72,0"/><polygon points="0,0.72 -17.13,0.72 -17.13,4.09 -22,0 -17.13,-4.09 -17.13,-0.72 0,-0.72"/><polygon points="-0.72,0 -0.72,-17.13 -4.09,-17.13 0,-22 4.09,-17.13 0.72,-17.13 0.72,0"/><polygon points="0,-4.33 12.81,-4.33 12.81,-9.49 22,0 12.81,9.49 12.81,4.33 0,4.33"/></g></g>
+<rect x="532.75" y="57.25" width="62.5" height="62.5" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+<text x="564" y="141" font-size="15" fill="#1d4ed8" font-weight="700" text-anchor="middle">right 85%</text>
+<text x="564" y="158" font-size="13" fill="#6b7280" text-anchor="middle">others 5% each</text>
+<rect x="651.5" y="56" width="65" height="65" fill="#ffffff"/>
+<g transform="translate(684,88.5) scale(1.25)"><g fill="#1d4ed8" stroke="#1d4ed8" stroke-width="0.6" stroke-linejoin="round"><polygon points="0.68,0 0.68,17.18 4.02,17.18 0,22 -4.02,17.18 -0.68,17.18 -0.68,0"/><polygon points="0,0.68 -17.18,0.68 -17.18,4.02 -22,0 -17.18,-4.02 -17.18,-0.68 0,-0.68"/><polygon points="-0.68,0 -0.68,-17.18 -4.02,-17.18 0,-22 4.02,-17.18 0.68,-17.18 0.68,0"/><polygon points="0,-4.46 12.65,-4.46 12.65,-9.69 22,0 12.65,9.69 12.65,4.46 0,4.46"/></g></g>
+<rect x="652.75" y="57.25" width="62.5" height="62.5" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+<text x="684" y="141" font-size="15" fill="#1d4ed8" font-weight="700" text-anchor="middle">right 88%</text>
+<text x="684" y="158" font-size="13" fill="#6b7280" text-anchor="middle">others 4% each</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M604.5,88.5 L638.5,88.5" stroke="#ffffff" stroke-width="5.5"/><path d="M604.5,88.5 L638.5,88.5" stroke="#6b7280" stroke-width="2.5"/></g><polygon points="643.5,88.5 634,95 634,82" fill="#6b7280" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<rect x="500" y="180" width="244" height="154" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.5"/>
+<text x="514" y="206" font-size="16" fill="#1f2937" font-weight="600">The numbers judge (<tspan fill="#1d4ed8" font-weight="700">critic</tspan>)</text>
+<rect x="531.5" y="224" width="65" height="65" fill="#549af9"/>
+<rect x="532.75" y="225.25" width="62.5" height="62.5" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+<text x="564" y="264.9" font-size="24" fill="#1f2937" font-weight="700" text-anchor="middle">62</text>
+<rect x="651.5" y="224" width="65" height="65" fill="#5197f8"/>
+<rect x="652.75" y="225.25" width="62.5" height="62.5" fill="none" stroke="#1f2937" stroke-width="2.5"/>
+<text x="684" y="264.9" font-size="24" fill="#1f2937" font-weight="700" text-anchor="middle">63</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M604.5,256.5 L638.5,256.5" stroke="#ffffff" stroke-width="5.5"/><path d="M604.5,256.5 L638.5,256.5" stroke="#6b7280" stroke-width="2.5"/></g><polygon points="643.5,256.5 634,263 634,250" fill="#6b7280" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke"/>
+<text x="622" y="311" font-size="15" fill="#1f2937" font-weight="600" text-anchor="middle">62 + a tenth of <tspan fill="#1d4ed8" font-weight="700">10</tspan> = 63</text>
+<text x="622" y="328" font-size="13" fill="#6b7280" text-anchor="middle">toward what happened (72)</text>
+</svg>

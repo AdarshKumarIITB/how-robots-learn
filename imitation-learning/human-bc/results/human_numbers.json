@@ -1,0 +1,26 @@
+{
+  "recordings": 122,
+  "real_attempts": {
+    "n": 103,
+    "mean_progress": 316.16248107955073,
+    "median_progress": 204.074462890625,
+    "reached_178": 101,
+    "passed_240": 27,
+    "laps": 9,
+    "quit_runs_past_178": [
+      [
+        353.3,
+        "quit_or_restart"
+      ],
+      [
+        518.6,
+        "quit_or_restart"
+      ]
+    ]
+  },
+  "approach_steps_after_1s_cut": {
+    "passers": 5014,
+    "hairpin_crashers": 9627,
+    "crash_share": 0.6575370534799535
+  }
+}

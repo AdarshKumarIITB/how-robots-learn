@@ -1,0 +1,39 @@
+{
+  "stage": "v3_stage1",
+  "arm": "v1_picture_s3",
+  "algo": "PPO",
+  "net_arch": [
+    256,
+    256
+  ],
+  "features_extractor": "bev_cnn",
+  "features_extractor_kwargs": {
+    "size": "small"
+  },
+  "update_device": "mps",
+  "set_name": "v1_picture",
+  "reward": "B1",
+  "restart_p_line": 0.3,
+  "offtrack_terminal": true,
+  "n_envs": 10,
+  "n_steps": 1024,
+  "batch_size": 1024,
+  "n_epochs": 5,
+  "learning_rate": 0.0003,
+  "lr_final_frac": 0.1,
+  "target_kl": 0.03,
+  "ent_coef": 0.0,
+  "log_std_init": -1.0,
+  "std_floor_start": 0.1,
+  "std_floor_end": 0.1,
+  "use_sde": false,
+  "norm_reward": false,
+  "k": 2,
+  "H": 9,
+  "seed": 3,
+  "total_timesteps": 20000000,
+  "checkpoint_every_steps": 1000000,
+  "budget_minutes": 600,
+  "guard_stop_on": [],
+  "kill_rules": false
+}

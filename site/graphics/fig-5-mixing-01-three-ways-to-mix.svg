@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" width="760" height="356" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img">
+<title>Three ways to mix practice and copying</title>
+<desc>Three ways real teams mix practice and copying, side by side. Practice is a blue chip, copying an orange chip. 1. Practise, then copy: a teacher practises in a simulator, then a student with real sensors copies it. It needs a simulator, where the teacher practises. On real robots: the four-legged robot ANYmal crossed mud, snow and rubble (2020) and hiked in the Alps (2022). 2. Copy, then practise: copy examples from people, then practise to get better than the copy. It needs a decent start, a copy that sometimes works. On real robots: Physical Intelligence's robots fold laundry and make espresso (2025); practice more than doubled their successes an hour on some of the hardest tasks, by the company's own report. 3. Correct on the job: back and forth, the robot practises for points, and a person's fixes become training data for RL. It needs a person on hand, watching, ready to step in. On real robots: robot arms in one lab began with 20 to 30 human examples a task, then practised; most tasks got close to perfect in 1 to 2.5 hours (2024).</desc>
+<rect width="760" height="356" fill="#ffffff"/>
+<text x="8" y="141" font-size="14" fill="#6b7280" font-weight="600">What it needs</text>
+<line x1="109.82" y1="136" x2="752" y2="136" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="8" y="239" font-size="14" fill="#6b7280" font-weight="600">On real robots</text>
+<line x1="110.7" y1="234" x2="752" y2="234" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="8" y="24" font-size="17" fill="#1f2937" font-weight="600">1. Practise, then copy</text>
+<rect x="8" y="40" width="103" height="38" rx="10" fill="#1d4ed8"/><text x="59.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Practise</text>
+<rect x="141" y="40" width="103" height="38" rx="10" fill="#c2410c"/><text x="192.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Copy</text>
+<line x1="115" y1="59" x2="129" y2="59" stroke="#6b7280" stroke-width="2"/><polygon points="137,59 129,54 129,64" fill="#6b7280"/>
+<text x="59.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">a teacher</text>
+<text x="59.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">in a simulator</text>
+<text x="192.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">a student with</text>
+<text x="192.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">real sensors</text>
+<rect x="8" y="152" width="236" height="60" rx="10" fill="#f3f4f6"/>
+<rect x="25" y="170" width="26" height="18" rx="2.5" fill="none" stroke="#6b7280" stroke-width="2"/><line x1="38" y1="188" x2="38" y2="193" stroke="#6b7280" stroke-width="2"/><line x1="31" y1="193" x2="45" y2="193" stroke="#6b7280" stroke-width="2"/>
+<text x="64" y="178" font-size="17" fill="#1f2937" font-weight="700">a simulator</text>
+<text x="64" y="197" font-size="13" fill="#6b7280">where the teacher practises</text>
+<text x="8" y="262" font-size="14" fill="#1f2937">Four-legged robot ANYmal crossed</text>
+<text x="8" y="281" font-size="14" fill="#1f2937">mud, snow and rubble (2020) and</text>
+<text x="8" y="300" font-size="14" fill="#1f2937">hiked in the Alps (2022).</text>
+<text x="262" y="24" font-size="17" fill="#1f2937" font-weight="600">2. Copy, then practise</text>
+<rect x="262" y="40" width="103" height="38" rx="10" fill="#c2410c"/><text x="313.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Copy</text>
+<rect x="395" y="40" width="103" height="38" rx="10" fill="#1d4ed8"/><text x="446.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Practise</text>
+<line x1="369" y1="59" x2="383" y2="59" stroke="#6b7280" stroke-width="2"/><polygon points="391,59 383,54 383,64" fill="#6b7280"/>
+<text x="313.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">examples</text>
+<text x="313.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">from people</text>
+<text x="446.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">to get better</text>
+<text x="446.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">than the copy</text>
+<rect x="262" y="152" width="236" height="60" rx="10" fill="#f3f4f6"/>
+<rect x="278" y="185" width="5.5" height="7" rx="1.5" fill="#6b7280"/><rect x="286" y="181" width="5.5" height="11" rx="1.5" fill="#6b7280"/><rect x="294" y="177" width="5.5" height="15" rx="1.5" fill="#d1d5db"/><rect x="302" y="173" width="5.5" height="19" rx="1.5" fill="#d1d5db"/>
+<text x="318" y="178" font-size="17" fill="#1f2937" font-weight="700">a decent start</text>
+<text x="318" y="197" font-size="13" fill="#6b7280">a copy that sometimes works</text>
+<text x="262" y="262" font-size="14" fill="#1f2937">Physical Intelligence's robots fold</text>
+<text x="262" y="281" font-size="14" fill="#1f2937">laundry and make espresso (2025).</text>
+<text x="262" y="300" font-size="14" fill="#1f2937">Practice more than doubled their</text>
+<text x="262" y="319" font-size="14" fill="#1f2937">successes an hour on some of the</text>
+<text x="262" y="338" font-size="14" fill="#1f2937">hardest tasks (company report).</text>
+<text x="516" y="24" font-size="17" fill="#1f2937" font-weight="600">3. Correct on the job</text>
+<rect x="516" y="40" width="103" height="38" rx="10" fill="#1d4ed8"/><text x="567.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Practise</text>
+<rect x="649" y="40" width="103" height="38" rx="10" fill="#c2410c"/><text x="700.5" y="64.5" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">Correct</text>
+<line x1="623" y1="53" x2="637" y2="53" stroke="#6b7280" stroke-width="2"/><polygon points="645,53 637,48 637,58" fill="#6b7280"/>
+<line x1="645" y1="65" x2="631" y2="65" stroke="#6b7280" stroke-width="2"/><polygon points="623,65 631,60 631,70" fill="#6b7280"/>
+<text x="567.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">the robot tries</text>
+<text x="567.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">for points</text>
+<text x="700.5" y="98" font-size="13" fill="#6b7280" text-anchor="middle">a person's fix</text>
+<text x="700.5" y="115" font-size="13" fill="#6b7280" text-anchor="middle">becomes data</text>
+<rect x="516" y="152" width="236" height="60" rx="10" fill="#f3f4f6"/>
+<circle cx="546" cy="175" r="6.5" fill="#6b7280"/><path d="M535 195C535 185 540 184 546 184C552 184 557 185 557 195Z" fill="#6b7280"/>
+<text x="572" y="178" font-size="17" fill="#1f2937" font-weight="700">a person on hand</text>
+<text x="572" y="197" font-size="13" fill="#6b7280">watching, ready to step in</text>
+<text x="516" y="262" font-size="14" fill="#1f2937">Robot arms in one lab began with</text>
+<text x="516" y="281" font-size="14" fill="#1f2937">20 to 30 human examples a task,</text>
+<text x="516" y="300" font-size="14" fill="#1f2937">then practised. Most tasks got close</text>
+<text x="516" y="319" font-size="14" fill="#1f2937">to perfect in 1 to 2.5 hours (2024).</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Better than expected</title>
+  <desc>Schematic redraw after Schultz, Dayan and Montague (1997). Left: dopamine cells in a monkey, where a light comes on and juice follows about a second later. Before learning, the cells burst when the juice arrives and do nothing at the light. After learning, they burst at the light and show no change when the juice arrives. When the juice is left out after learning, they still burst at the light, then dip below their normal rate when the juice was due. Right: the robot version, computed when the points arrive. Got 1, expected 0 gives plus 1, better than expected. Got 1, expected 1 gives 0, as expected. Got 0, expected 1 gives minus 1, worse than expected. Rule: do more of what went better than expected; do less of what went worse.</desc>
+
+  <rect x="0" y="0" width="760" height="520" fill="#ffffff"/>
+
+  <!-- ============ LEFT: dopamine cells ============ -->
+  <text x="16" y="36" font-size="17" font-weight="600" fill="#1f2937">Dopamine cells in a monkey</text>
+  <rect x="254" y="19" width="84" height="24" rx="12" fill="none" stroke="#9ca3af" stroke-width="1.25"/>
+  <text x="296" y="36" font-size="14" fill="#6b7280" text-anchor="middle">schematic</text>
+
+  <!-- Event markers -->
+  <!-- Light icon at x=180 -->
+  <g stroke="#1f2937" stroke-width="2" stroke-linecap="round" fill="none">
+    <circle cx="180" cy="80" r="6.5" fill="#ffffff"/>
+    <line x1="190.5" y1="80" x2="194.5" y2="80"/>
+    <line x1="169.5" y1="80" x2="165.5" y2="80"/>
+    <line x1="180" y1="90.5" x2="180" y2="94.5"/>
+    <line x1="180" y1="69.5" x2="180" y2="65.5"/>
+    <line x1="187.42" y1="87.42" x2="190.25" y2="90.25"/>
+    <line x1="172.58" y1="87.42" x2="169.75" y2="90.25"/>
+    <line x1="187.42" y1="72.58" x2="190.25" y2="69.75"/>
+    <line x1="172.58" y1="72.58" x2="169.75" y2="69.75"/>
+  </g>
+  <text x="203" y="85" font-size="15" fill="#1f2937">Light</text>
+
+  <!-- Juice drop icon at x=350 -->
+  <path d="M350,65 C347,71 342,78 342,85 A8,8 0 0 0 358,85 C358,78 353,71 350,65 Z" fill="#ffffff" stroke="#1f2937" stroke-width="2" stroke-linejoin="round"/>
+  <text x="367" y="85" font-size="15" fill="#1f2937">Juice</text>
+
+  <!-- Dashed guide lines through all rows -->
+  <g stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="4 4">
+    <line x1="180" y1="100" x2="180" y2="420"/>
+    <line x1="350" y1="100" x2="350" y2="420"/>
+  </g>
+
+  <!-- Row 1: Before learning (baseline y=178) -->
+  <text x="16" y="138" font-size="16" font-weight="600" fill="#1f2937">Before learning</text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16,178 H351 M371,178 H470" stroke="#1f2937"/>
+    <path d="M351,178 C355,178 356,132 359,132 C362,132 364,178 371,178" stroke="#c2410c"/>
+  </g>
+  <text x="371" y="148" font-size="14" fill="#c2410c">burst</text>
+
+  <!-- Row 2: After learning (baseline y=284) -->
+  <text x="16" y="244" font-size="16" font-weight="600" fill="#1f2937">After learning</text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16,284 H181 M201,284 H470" stroke="#1f2937"/>
+    <path d="M181,284 C185,284 186,238 189,238 C192,238 194,284 201,284" stroke="#c2410c"/>
+  </g>
+  <text x="201" y="254" font-size="14" fill="#c2410c">burst</text>
+  <text x="364" y="262" font-size="14" fill="#6b7280">no change</text>
+
+  <!-- Row 3: Juice left out (baseline y=390) -->
+  <text x="16" y="350" font-size="16" font-weight="600" fill="#1f2937">Juice left out</text>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16,390 H181 M201,390 H352 M390,390 H470" stroke="#1f2937"/>
+    <path d="M181,390 C185,390 186,344 189,344 C192,344 194,390 201,390" stroke="#c2410c"/>
+    <path d="M352,390 C360,390 360,408 370,408 C380,408 382,390 390,390" stroke="#c2410c"/>
+  </g>
+  <text x="201" y="360" font-size="14" fill="#c2410c">burst</text>
+  <!-- Missing juice: hollow dashed drop on the juice line -->
+  <path d="M350,350 C348,354 344,359 344,364 A6,6 0 0 0 356,364 C356,359 352,354 350,350 Z" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="3 2" stroke-linejoin="round"/>
+  <text x="364" y="368" font-size="14" fill="#6b7280">no juice</text>
+  <text x="371" y="430" font-size="14" fill="#c2410c" text-anchor="middle">dip</text>
+
+  <!-- Time arrow -->
+  <text x="16" y="461" font-size="14" fill="#6b7280">time</text>
+  <g stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="54" y1="456" x2="120" y2="456"/>
+    <path d="M114,451 L120,456 L114,461"/>
+  </g>
+
+  <!-- Divider -->
+  <line x1="488" y1="16" x2="488" y2="504" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- ============ RIGHT: robot version ============ -->
+  <text x="504" y="36" font-size="17" font-weight="600" fill="#1d4ed8">Robot version</text>
+  <text x="504" y="58" font-size="14" fill="#6b7280">when the points arrive</text>
+
+  <!-- Box 1 -->
+  <rect x="504" y="106" width="240" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="520" y="138" font-size="15" fill="#1f2937">got 1, expected 0</text>
+  <text x="540" y="178" font-size="30" font-weight="700" fill="#c2410c" text-anchor="middle">+1</text>
+  <text x="572" y="178" font-size="15" fill="#1f2937">better than expected</text>
+
+  <!-- Box 2 -->
+  <rect x="504" y="212" width="240" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="520" y="244" font-size="15" fill="#1f2937">got 1, expected 1</text>
+  <text x="540" y="284" font-size="30" font-weight="700" fill="#6b7280" text-anchor="middle">0</text>
+  <text x="572" y="284" font-size="15" fill="#1f2937">as expected</text>
+
+  <!-- Box 3 -->
+  <rect x="504" y="318" width="240" height="92" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="520" y="350" font-size="15" fill="#1f2937">got 0, expected 1</text>
+  <text x="540" y="390" font-size="30" font-weight="700" fill="#c2410c" text-anchor="middle">&#8722;1</text>
+  <text x="572" y="390" font-size="15" fill="#1f2937">worse than expected</text>
+
+  <!-- Rule box -->
+  <rect x="504" y="424" width="240" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text font-size="15" font-weight="600" fill="#1f2937">
+    <tspan x="520" y="449">Do more of what went</tspan>
+    <tspan x="520" y="469">better than expected.</tspan>
+    <tspan x="520" y="489">Do less of what went worse.</tspan>
+  </text>
+</svg>

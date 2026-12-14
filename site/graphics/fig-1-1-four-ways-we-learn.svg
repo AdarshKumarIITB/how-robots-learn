@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 542" width="760" height="542" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Four ways we learn</title>
+  <desc>Four columns, one for each way we learn, each with two everyday scenes and what that way teaches. Watching the world: a baby in a high chair drops a spoon over the side and watches it fall to the floor; later, an adult at a table sees a glass tipping off the edge and is already reaching to catch it. You learn how things behave. Copying: a child on a step stool watches a grandparent stir a pot on the stove; later, the same child, now taller and without the stool, stirs a pot alone in the same pose. You learn what to do. Trial and error: a child wobbles on a bike, with a plaster on one knee; later, the child rides smoothly. You learn what works. Instruction: across a card table a friend holding cards explains blackjack, saying get close to 21, don't go over; later, the listener plays a first hand, a king and a 7 face up, and holds a flat hand over them to stand; a blue check shows it was the right call. You learn the rules.</desc>
+
+  <rect x="0" y="0" width="760" height="542" fill="#ffffff"/>
+
+  <!-- ===================== column headers ===================== -->
+  <g font-size="17" font-weight="600" fill="#1f2937" text-anchor="middle">
+    <text x="98" y="30">Watching the world</text>
+    <text x="286" y="30">Copying</text>
+    <text x="474" y="30">Trial and error</text>
+    <text x="662" y="30">Instruction</text>
+  </g>
+
+  <!-- ===================== panel frames ===================== -->
+  <g fill="#f9fafb" stroke="#e5e7eb" stroke-width="1.5">
+    <rect x="10" y="44" width="176" height="160" rx="10"/>
+    <rect x="198" y="44" width="176" height="160" rx="10"/>
+    <rect x="386" y="44" width="176" height="160" rx="10"/>
+    <rect x="574" y="44" width="176" height="160" rx="10"/>
+    <rect x="10" y="270" width="176" height="160" rx="10"/>
+    <rect x="198" y="270" width="176" height="160" rx="10"/>
+    <rect x="386" y="270" width="176" height="160" rx="10"/>
+    <rect x="574" y="270" width="176" height="160" rx="10"/>
+  </g>
+
+  <!-- ===================== panel labels ===================== -->
+  <g font-size="14" fill="#1f2937" text-anchor="middle">
+    <text x="98" y="227">Drop it. Watch it fall.</text>
+    <text x="286" y="227">Watch someone who knows</text>
+    <text x="474" y="227">Wobble, fall, adjust</text>
+    <text x="662" y="227">Hear the rules</text>
+    <text x="98" y="453">Catch it before it falls</text>
+    <text x="286" y="453">Do the same</text>
+    <text x="474" y="453">Ride</text>
+    <text x="662" y="453">Play your first hand right</text>
+  </g>
+
+  <!-- ===================== down arrows ===================== -->
+  <g fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,239 V258 M92.5,252.5 L98,258 L103.5,252.5"/>
+    <path d="M286,239 V258 M280.5,252.5 L286,258 L291.5,252.5"/>
+    <path d="M474,239 V258 M468.5,252.5 L474,258 L479.5,252.5"/>
+    <path d="M662,239 V258 M656.5,252.5 L662,258 L667.5,252.5"/>
+  </g>
+
+  <!-- 1a  Watching the world: a baby drops a spoon and watches it fall -->
+  <g transform="translate(10,44)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M111,90 C115,104 119,121 121,142" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="0.1 6"/>
+    <path d="M52,114 L42,143 M82,114 L92,143 M45.5,132 H88.5"/>
+    <rect x="44" y="62" width="9" height="52" rx="4.5" fill="#e5e7eb"/>
+    <path d="M53,94 H80"/>
+    <rect x="46" y="108" width="42" height="7" rx="3.5" fill="#e5e7eb"/>
+    <path d="M66,96 L69,88" stroke-width="25"/>
+    <path d="M66,96 L69,88" stroke="#ffedd5" stroke-width="20"/>
+    <path d="M70,105 L85,106 L86,117" stroke-width="10"/>
+    <path d="M70,105 L85,106 L86,117" stroke="#ffedd5" stroke-width="5"/>
+    <rect x="78" y="90" width="24" height="6" rx="3" fill="#e5e7eb"/>
+    <circle cx="74" cy="71" r="12" fill="#f3f4f6"/>
+    <path d="M72,59.5 q1,-6 7,-5"/>
+    <circle cx="78.5" cy="77" r="2.3" fill="#1f2937" stroke="none"/><circle cx="83.5" cy="76.5" r="2.3" fill="#1f2937" stroke="none"/>
+    <path d="M75,84 L107,84" stroke-width="9"/>
+    <path d="M75,84 L107,84" stroke="#ffedd5" stroke-width="4"/>
+    <circle cx="110" cy="84.5" r="3.5" fill="#f3f4f6"/>
+    <g transform="translate(117.5,115) rotate(28)"><path d="M0,-15 V3"/><ellipse cx="0" cy="9" rx="5" ry="7" fill="#e5e7eb"/></g>
+    <path d="M104,106 V114 M132,108 V116" stroke="#6b7280" stroke-width="2"/>
+  </g>
+
+  <!-- 1b  Watching the world: an adult catches a tipping glass -->
+  <g transform="translate(10,270)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M96,93 V143 M154,93 V143"/>
+    <rect x="88" y="86" width="74" height="7" rx="2" fill="#e5e7eb"/>
+    <g transform="translate(90,86) rotate(-42)"><path d="M0.4,-1 L-0.6,-14 H14.6 L13.6,-1 Z" fill="#dbeafe" stroke="none"/><path d="M0,0 L-1.5,-22 H15.5 L14,0 Z"/></g>
+    <path d="M98.3,57.2 A30,30 0 0 0 87.9,56.1" stroke="#c2410c" stroke-width="2"/>
+    <path d="M99.6,52.4 A35,35 0 0 0 87.6,51.1" stroke="#c2410c" stroke-width="2"/>
+    <path d="M36,100 L28,137" stroke-width="11"/>
+    <path d="M36,100 L28,137" stroke="#d1d5db" stroke-width="6"/>
+    <path d="M42,100 L52,137" stroke-width="11"/>
+    <path d="M42,100 L52,137" stroke="#d1d5db" stroke-width="6"/>
+    <rect x="20" y="137" width="13" height="6" rx="3" fill="#1f2937"/>
+    <rect x="48" y="137" width="14" height="6" rx="3" fill="#1f2937"/>
+    <path d="M38,96 L44,70" stroke-width="23"/>
+    <path d="M38,96 L44,70" stroke="#dbeafe" stroke-width="18"/>
+    <circle cx="52" cy="49" r="11.5" fill="#f3f4f6"/>
+    <path d="M41,46 A11.5,11.5 0 0 1 62,42 Q51,40 45,48 Q42,52 41,46 Z" fill="#1f2937"/>
+    <circle cx="58" cy="52" r="2" fill="#1f2937" stroke="none"/><circle cx="62.5" cy="52" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M46,72 L80,96" stroke-width="9"/>
+    <path d="M46,72 L80,96" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="82.5" cy="98" r="4" fill="#f3f4f6"/>
+    <path d="M70.5,99.1 L60.7,92.2" stroke="#6b7280" stroke-width="2"/>
+    <path d="M62.1,100.5 L54,94.8" stroke="#6b7280" stroke-width="2"/>
+  </g>
+
+  <!-- 2a  Copying: a child on a stool watches a grandparent stir a pot -->
+  <g transform="translate(198,44)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M86,58 q-4,-5 0,-10 q4,-5 0,-10 M98,60 q-4,-5 0,-10 q4,-5 0,-10" stroke="#6b7280" stroke-width="2"/>
+    <path d="M74,54 L97,84" stroke-width="3"/>
+    <rect x="66" y="97" width="52" height="46" rx="2" fill="#e5e7eb"/>
+    <rect x="72" y="110" width="40" height="26" rx="2" fill="#f3f4f6"/>
+    <path d="M76,104 H108"/>
+    <rect x="62" y="90" width="60" height="7" rx="2" fill="#d1d5db"/>
+    <path d="M68,76 H76 M108,76 H116"/>
+    <path d="M76,71 H108 V86 Q108,90 104,90 H80 Q76,90 76,86 Z" fill="#d1d5db"/>
+    <rect x="73" y="67" width="38" height="5" rx="2.5" fill="#e5e7eb"/>
+    <path d="M32,102 L28,137" stroke-width="11"/>
+    <path d="M32,102 L28,137" stroke="#d1d5db" stroke-width="6"/>
+    <path d="M38,102 L42,137" stroke-width="11"/>
+    <path d="M38,102 L42,137" stroke="#d1d5db" stroke-width="6"/>
+    <rect x="20" y="137" width="13" height="6" rx="3" fill="#1f2937"/>
+    <rect x="38" y="137" width="14" height="6" rx="3" fill="#1f2937"/>
+    <path d="M35,98 L38,70" stroke-width="23"/>
+    <path d="M35,98 L38,70" stroke="#dbeafe" stroke-width="18"/>
+    <circle cx="32" cy="40" r="5.5" fill="#d1d5db"/>
+    <circle cx="44" cy="49" r="11.5" fill="#f3f4f6"/>
+    <path d="M33,46 A11.5,11.5 0 0 1 54,42 Q43,40 37,48 Q34,52 33,46 Z" fill="#d1d5db"/>
+    <circle cx="48.5" cy="51.5" r="2" fill="#1f2937" stroke="none"/><circle cx="53.5" cy="51.5" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M47.5,56 q2.5,2.2 5,0" stroke-width="2"/>
+    <path d="M40,72 L71,57" stroke-width="9"/>
+    <path d="M40,72 L71,57" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="74" cy="55" r="3.5" fill="#f3f4f6"/>
+    <path d="M137,118 L134,143 M155,118 L158,143"/>
+    <rect x="131" y="112" width="30" height="6" rx="3" fill="#e5e7eb"/>
+    <path d="M144,96 L142,106" stroke-width="10"/>
+    <path d="M144,96 L142,106" stroke="#d1d5db" stroke-width="5"/>
+    <path d="M150,96 L152,106" stroke-width="10"/>
+    <path d="M150,96 L152,106" stroke="#d1d5db" stroke-width="5"/>
+    <rect x="134" y="106" width="11" height="6" rx="3" fill="#1f2937"/>
+    <rect x="146" y="106" width="11" height="6" rx="3" fill="#1f2937"/>
+    <path d="M147,92 L145,80" stroke-width="21"/>
+    <path d="M147,92 L145,80" stroke="#ffedd5" stroke-width="16"/>
+    <circle cx="139" cy="63" r="11" fill="#f3f4f6"/>
+    <path d="M140,52.2 q-3,-5 -7,-2"/>
+    <circle cx="130" cy="65" r="2" fill="#1f2937" stroke="none"/><circle cx="135" cy="65" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M142,80 L127,88" stroke-width="9"/>
+    <path d="M142,80 L127,88" stroke="#ffedd5" stroke-width="4"/>
+    <circle cx="124.5" cy="89" r="3.5" fill="#f3f4f6"/>
+  </g>
+
+  <!-- 2b  Copying: the same child, older, stirs the pot alone -->
+  <g transform="translate(198,270)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M86,58 q-4,-5 0,-10 q4,-5 0,-10 M98,60 q-4,-5 0,-10 q4,-5 0,-10" stroke="#6b7280" stroke-width="2"/>
+    <path d="M76,60 L97,84" stroke-width="3"/>
+    <rect x="66" y="97" width="52" height="46" rx="2" fill="#e5e7eb"/>
+    <rect x="72" y="110" width="40" height="26" rx="2" fill="#f3f4f6"/>
+    <path d="M76,104 H108"/>
+    <rect x="62" y="90" width="60" height="7" rx="2" fill="#d1d5db"/>
+    <path d="M68,76 H76 M108,76 H116"/>
+    <path d="M76,71 H108 V86 Q108,90 104,90 H80 Q76,90 76,86 Z" fill="#d1d5db"/>
+    <rect x="73" y="67" width="38" height="5" rx="2.5" fill="#e5e7eb"/>
+    <path d="M33,108 L29,137" stroke-width="10"/>
+    <path d="M33,108 L29,137" stroke="#d1d5db" stroke-width="5"/>
+    <path d="M38,108 L42,137" stroke-width="10"/>
+    <path d="M38,108 L42,137" stroke="#d1d5db" stroke-width="5"/>
+    <rect x="21" y="137" width="12" height="6" rx="3" fill="#1f2937"/>
+    <rect x="38" y="137" width="13" height="6" rx="3" fill="#1f2937"/>
+    <path d="M36,104 L39,82" stroke-width="21"/>
+    <path d="M36,104 L39,82" stroke="#ffedd5" stroke-width="16"/>
+    <circle cx="45" cy="62" r="11" fill="#f3f4f6"/>
+    <path d="M44,51.2 q3,-5 7,-2"/>
+    <circle cx="49" cy="63.5" r="2" fill="#1f2937" stroke="none"/><circle cx="54" cy="63.5" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M48,68.5 q2.5,2.2 5,0" stroke-width="2"/>
+    <path d="M41,84 L73,62" stroke-width="9"/>
+    <path d="M41,84 L73,62" stroke="#ffedd5" stroke-width="4"/>
+    <circle cx="76" cy="60.5" r="3.5" fill="#f3f4f6"/>
+  </g>
+
+  <!-- 3a  Trial and error: wobble on the bike -->
+  <g transform="translate(386,44)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(3,6)">
+    <path d="M6,122 C12,113 19,133 26,126 S34,127 40,132 S58,136 68,133 S82,130 92,134 S106,135 116,132" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M110,72 q4,6 0,12 M135,103 q5,9 0,18 M141,107 q3.5,5 0,10" stroke="#6b7280" stroke-width="2"/>
+    <circle cx="56" cy="112" r="18"/>
+    <circle cx="112" cy="112" r="18"/>
+    <circle cx="56" cy="112" r="2" fill="#1f2937"/>
+    <circle cx="112" cy="112" r="2" fill="#1f2937"/>
+    <path d="M56,112 L80,114 L72,86 Z M73,90 L102,90 M80,114 L102,92 M104,84 L112,112 M104,84 L102,76 L94,75"/>
+    <rect x="63" y="81" width="16" height="5" rx="2.5" fill="#1f2937"/>
+    <circle cx="80" cy="114" r="4" fill="#f9fafb"/>
+    <path d="M80,114 L86,123 M82,124 H90"/>
+    <g transform="rotate(-7 72 78)">
+    <path d="M77,59 L57,54" stroke-width="9"/>
+    <path d="M77,59 L57,54" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="54" cy="53" r="3.5" fill="#f3f4f6"/>
+    </g>
+    <path d="M72,78 L90,92 L86,121" stroke-width="10"/>
+    <path d="M72,78 L90,92 L86,121" stroke="#d1d5db" stroke-width="5"/>
+    <rect x="82" y="98" width="14" height="6.5" rx="2" fill="#ffedd5" stroke-width="1.5" transform="rotate(-8 89 101)"/>
+    <rect x="81" y="120" width="12" height="5" rx="2.5" fill="#1f2937"/>
+    <g transform="rotate(-7 72 78)">
+    <path d="M68,30 q-5,7 0,14 M62,33 q-3.5,4 0,8 M103,30 q5,7 0,14 M109,33 q3.5,4 0,8" stroke="#6b7280" stroke-width="2"/>
+    <path d="M72,74 L80,58" stroke-width="21"/>
+    <path d="M72,74 L80,58" stroke="#dbeafe" stroke-width="16"/>
+    <circle cx="85" cy="41" r="11" fill="#f3f4f6"/>
+    <path d="M72.5,37.5 A12.8,12.8 0 0 1 97.5,37.5 Z" fill="#e5e7eb"/>
+    <circle cx="88" cy="43" r="2" fill="#1f2937" stroke="none"/><circle cx="93.5" cy="43" r="2" fill="#1f2937" stroke="none"/>
+    <circle cx="91" cy="48.5" r="2" stroke-width="2"/>
+    <path d="M81,60 L94,74" stroke-width="9"/>
+    <path d="M81,60 L94,74" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="95" cy="75" r="3.5" fill="#f3f4f6"/>
+    </g>
+    </g>
+  </g>
+
+  <!-- 3b  Trial and error: ride -->
+  <g transform="translate(386,270)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(3,6)">
+    <path d="M8,131 H52" stroke="#6b7280" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M34,44 H64 M24,58 H58 M32,72 H54" stroke="#6b7280" stroke-width="2"/>
+    <circle cx="56" cy="112" r="18"/>
+    <circle cx="112" cy="112" r="18"/>
+    <circle cx="56" cy="112" r="2" fill="#1f2937"/>
+    <circle cx="112" cy="112" r="2" fill="#1f2937"/>
+    <path d="M56,112 L80,114 L72,86 Z M73,90 L102,90 M80,114 L102,92 M104,84 L112,112 M104,84 L102,76 L94,75"/>
+    <rect x="63" y="81" width="16" height="5" rx="2.5" fill="#1f2937"/>
+    <circle cx="80" cy="114" r="4" fill="#f9fafb"/>
+    <path d="M80,114 L86,123 M82,124 H90"/>
+    <path d="M72,78 L90,92 L86,121" stroke-width="10"/>
+    <path d="M72,78 L90,92 L86,121" stroke="#d1d5db" stroke-width="5"/>
+    <rect x="81" y="120" width="12" height="5" rx="2.5" fill="#1f2937"/>
+    <path d="M72,74 L80,58" stroke-width="21"/>
+    <path d="M72,74 L80,58" stroke="#dbeafe" stroke-width="16"/>
+    <circle cx="85" cy="41" r="11" fill="#f3f4f6"/>
+    <path d="M72.5,37.5 A12.8,12.8 0 0 1 97.5,37.5 Z" fill="#e5e7eb"/>
+    <circle cx="88" cy="43" r="2" fill="#1f2937" stroke="none"/><circle cx="93.5" cy="43" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M88.5,48 q2.5,2.5 5,0" stroke-width="2"/>
+    <path d="M81,60 L94,74" stroke-width="9"/>
+    <path d="M81,60 L94,74" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="95" cy="75" r="3.5" fill="#f3f4f6"/>
+    </g>
+  </g>
+
+  <!-- 4a  Instruction: a friend explains blackjack -->
+  <g transform="translate(574,44)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M22,7 H120 A10,10 0 0 1 130,17 V37 A10,10 0 0 1 120,47 H122 L128,55 L110,47 H22 A10,10 0 0 1 12,37 V17 A10,10 0 0 1 22,7 Z" fill="#ffffff" stroke-width="2"/>
+    <path d="M66,111 V143 M110,111 V143"/>
+    <path d="M68,96 H108 L116,106 H60 Z" fill="#e5e7eb"/>
+    <rect x="60" y="106" width="56" height="5" fill="#d1d5db"/>
+    <path d="M80,100 L82,95 H94 L96,100 Z" fill="#ffffff" stroke-width="2"/>
+    <path d="M22,120 L20,143 M44,120 L46,143"/>
+    <rect x="14" y="74" width="7" height="48" rx="3.5" fill="#e5e7eb"/>
+    <rect x="16" y="114" width="34" height="6" rx="3" fill="#e5e7eb"/>
+    <path d="M34,110 L58,110 L60,137" stroke-width="11"/>
+    <path d="M34,110 L58,110 L60,137" stroke="#d1d5db" stroke-width="6"/>
+    <rect x="56" y="137" width="14" height="6" rx="3" fill="#1f2937"/>
+    <path d="M32,104 L35,89" stroke-width="23"/>
+    <path d="M32,104 L35,89" stroke="#ffedd5" stroke-width="18"/>
+    <circle cx="39" cy="66" r="11.5" fill="#f3f4f6"/>
+    <path d="M28,63 A11.5,11.5 0 0 1 49,59 Q38,57 32,65 Q29,69 28,63 Z" fill="#1f2937"/>
+    <circle cx="44.5" cy="68" r="2" fill="#1f2937" stroke="none"/><circle cx="49" cy="68" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M36,92 L62,99" stroke-width="9"/>
+    <path d="M36,92 L62,99" stroke="#ffedd5" stroke-width="4"/>
+    <circle cx="65" cy="100" r="3.5" fill="#f3f4f6"/>
+    <g transform="translate(176,0) scale(-1,1)">
+    <path d="M22,120 L20,143 M44,120 L46,143"/>
+    <rect x="14" y="74" width="7" height="48" rx="3.5" fill="#e5e7eb"/>
+    <rect x="16" y="114" width="34" height="6" rx="3" fill="#e5e7eb"/>
+    <path d="M34,110 L58,110 L60,137" stroke-width="11"/>
+    <path d="M34,110 L58,110 L60,137" stroke="#d1d5db" stroke-width="6"/>
+    <rect x="56" y="137" width="14" height="6" rx="3" fill="#1f2937"/>
+    <path d="M32,104 L35,89" stroke-width="23"/>
+    <path d="M32,104 L35,89" stroke="#dbeafe" stroke-width="18"/>
+    <circle cx="39" cy="66" r="11.5" fill="#f3f4f6"/>
+    <path d="M33,55.8 A11.5,11.5 0 0 0 28.5,70 Q35,60 33,55.8 Z" fill="#1f2937"/>
+    <path d="M33,55.8 q6,-4 12,-1" />
+    <circle cx="44.5" cy="68" r="2" fill="#1f2937" stroke="none"/><circle cx="49" cy="68" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M42.5,73 q2.5,2.2 5,0" stroke-width="2"/>
+    <rect x="54" y="65" width="12" height="17" rx="2" fill="#ffffff" stroke-width="2" transform="rotate(-22 60 84)"/>
+    <rect x="54" y="65" width="12" height="17" rx="2" fill="#ffffff" stroke-width="2" transform="rotate(0 60 84)"/>
+    <rect x="54" y="65" width="12" height="17" rx="2" fill="#ffffff" stroke-width="2" transform="rotate(22 60 84)"/>
+    <path d="M37,91 L58,85" stroke-width="9"/>
+    <path d="M37,91 L58,85" stroke="#dbeafe" stroke-width="4"/>
+    <circle cx="60" cy="84" r="3.5" fill="#f3f4f6"/>
+    </g>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1f2937" text-anchor="middle">
+    <text x="645" y="68">Get close to 21.</text>
+    <text x="645" y="84">Don&#8217;t go over.</text>
+  </g>
+
+  <!-- 4b  Instruction: play the first hand right (king and 7, stand) -->
+  <g transform="translate(574,270)" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12,144 H164" stroke="#d1d5db" stroke-width="2"/>
+    <path d="M72,119 V143 M154,119 V143"/>
+    <path d="M76,68 H150 L162,114 H64 Z" fill="#e5e7eb"/>
+    <rect x="64" y="114" width="98" height="5" fill="#d1d5db"/>
+    <g transform="rotate(-6 92 96)"><rect x="80" y="80" width="24" height="32" rx="3" fill="#ffffff" stroke-width="2"/><text x="92" y="98" font-size="16" font-weight="700" fill="#1f2937" stroke="none" text-anchor="middle">K</text><path d="M0,-6 C-2,-3 -6,-0.5 -6,2.5 C-6,5 -3,5.5 -1.2,3.6 L-2.4,7 H2.4 L1.2,3.6 C3,5.5 6,5 6,2.5 C6,-0.5 2,-3 0,-6 Z" transform="translate(92,104) scale(0.55)" fill="#1f2937" stroke="none"/></g>
+    <g transform="rotate(6 116 97)"><rect x="104" y="81" width="24" height="32" rx="3" fill="#ffffff" stroke-width="2"/><text x="116" y="99" font-size="16" font-weight="700" fill="#1f2937" stroke="none" text-anchor="middle">7</text><g transform="translate(116,106) scale(0.5)" fill="#1f2937" stroke="none"><circle cx="0" cy="-4" r="3.6"/><circle cx="-3.8" cy="1" r="3.6"/><circle cx="3.8" cy="1" r="3.6"/><path d="M-1.2,1 L-2.6,7 H2.6 L1.2,1 Z"/></g></g>
+    <path d="M140,46 L146,52 L158,38" stroke="#1d4ed8" stroke-width="3"/>
+    <path d="M22,120 L20,143 M44,120 L46,143"/>
+    <rect x="14" y="74" width="7" height="48" rx="3.5" fill="#e5e7eb"/>
+    <rect x="16" y="114" width="34" height="6" rx="3" fill="#e5e7eb"/>
+    <path d="M34,110 L58,110 L60,137" stroke-width="11"/>
+    <path d="M34,110 L58,110 L60,137" stroke="#d1d5db" stroke-width="6"/>
+    <rect x="56" y="137" width="14" height="6" rx="3" fill="#1f2937"/>
+    <path d="M32,104 L40,89" stroke-width="23"/>
+    <path d="M32,104 L40,89" stroke="#ffedd5" stroke-width="18"/>
+    <circle cx="46" cy="66" r="11.5" fill="#f3f4f6"/>
+    <path d="M35,63 A11.5,11.5 0 0 1 56,59 Q45,57 39,65 Q36,69 35,63 Z" fill="#1f2937"/>
+    <circle cx="51.5" cy="69" r="2" fill="#1f2937" stroke="none"/><circle cx="56" cy="69" r="2" fill="#1f2937" stroke="none"/>
+    <path d="M49.5,73.5 q2.5,2.2 5,0" stroke-width="2"/>
+    <path d="M42,90 L88,71" stroke-width="9"/>
+    <path d="M42,90 L88,71" stroke="#ffedd5" stroke-width="4"/>
+    <rect x="87" y="66.5" width="27" height="7" rx="3.5" fill="#f3f4f6"/>
+    <path d="M91,57 H110 M94.5,53.5 L91,57 L94.5,60.5 M106.5,53.5 L110,57 L106.5,60.5" stroke="#6b7280" stroke-width="2"/>
+  </g>
+
+  <!-- ===================== what you learn ===================== -->
+  <g fill="#ffffff" stroke="#dbeafe" stroke-width="2">
+    <rect x="10" y="476" width="176" height="58" rx="10"/>
+    <rect x="198" y="476" width="176" height="58" rx="10"/>
+    <rect x="386" y="476" width="176" height="58" rx="10"/>
+    <rect x="574" y="476" width="176" height="58" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="98" y="498" font-size="13" fill="#6b7280">You learn</text>
+    <text x="98" y="520" font-size="16" font-weight="700" fill="#1d4ed8">how things behave</text>
+    <text x="286" y="498" font-size="13" fill="#6b7280">You learn</text>
+    <text x="286" y="520" font-size="16" font-weight="700" fill="#1d4ed8">what to do</text>
+    <text x="474" y="498" font-size="13" fill="#6b7280">You learn</text>
+    <text x="474" y="520" font-size="16" font-weight="700" fill="#1d4ed8">what works</text>
+    <text x="662" y="498" font-size="13" fill="#6b7280">You learn</text>
+    <text x="662" y="520" font-size="16" font-weight="700" fill="#1d4ed8">the rules</text>
+  </g>
+</svg>

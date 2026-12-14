@@ -1,0 +1,13 @@
+{
+  "seeds": "30000-30099",
+  "n": 100,
+  "n_finished": 0,
+  "n_goal": 0,
+  "mean_adjusted": null,
+  "min_adjusted": null,
+  "ends": {
+    "barrier": 99,
+    "off_track": 1
+  },
+  "worst_finisher": null
+}
