@@ -5,490 +5,568 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play Apex · How Robots Learn</title>
 <style>
+  /* Night timing tower: a circuit timing board after dark around the track. */
   :root {
-    color-scheme: light;
-    --text: #1f2937;
-    --accent: #1d4ed8;
-    --highlight: #c2410c;
-    --muted: #6b7280;
-    --rule: #e5e7eb;
-    --panel: #f7f9fe;
+    color-scheme: dark;
+    --page: #0d131b;
+    --panel: #161f2b;
+    --raised: #1c2735;
+    --rule: #303c4b;
+    --edge: #3e4c5e;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #93c5fd;
+    --orange: #fb923c;
+    --go: #4ade80;
+    --stop: #ef4444;
+    --wet: #60a5fa;
     --grass: #22522c;
+    --paper: #f8fafc;
+    --paper-ink: #1f2937;
+    --paper-link: #1d4ed8;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     color: var(--text);
-    background: #fff;
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--page);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  main { max-width: 1016px; margin: auto; padding: 28px 16px 48px; }
-  h1 { margin: 12px 0 4px; font-size: 36px; line-height: 1.2; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
   p { margin: 0 0 12px; }
-  a, button { color: var(--accent); }
-  a:focus-visible, button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-  .controls { margin-bottom: 16px; }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* The light strip keeps the tie to the whitepaper visible. */
+  .paper-strip {
+    background: var(--paper);
+    color: var(--paper-ink);
+    font-size: 14px;
+  }
+  .paper-strip p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    max-width: 1212px;
+    margin: 0 auto;
+    padding: 7px 16px;
+  }
+  .paper-strip a { color: var(--paper-link); font-weight: 600; }
+  .paper-strip a:focus-visible { outline-color: var(--paper-link); }
+  .paper-strip span { color: #4b5563; }
+
+  /* The width follows the window height, so the whole track fits on a laptop screen. */
+  main {
+    max-width: clamp(672px, calc((100vh - 184px) * 16 / 9 + 34px), 1212px);
+    margin: auto;
+    padding: 14px 16px 48px;
+  }
+  h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
+
+  button {
+    padding: 6px 12px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--raised);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: #243244; }
+  button:disabled { color: var(--muted); cursor: default; }
+  .text-button { border-color: transparent; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .text-button:hover:not(:disabled) { background: none; color: var(--text); }
   kbd {
     padding: 1px 5px;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: #f9fafb;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background: var(--page);
     font: 600 0.85em system-ui, sans-serif;
   }
+
+  /* ===== Race panel: timing ribbon, track, actions ===== */
   .race {
     overflow: hidden;
     border: 1px solid var(--rule);
-    border-radius: 8px;
+    border-radius: 6px;
+    background: var(--panel);
   }
   .telemetry {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    background: var(--panel);
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
     margin: 0;
+    border-top: 3px solid var(--panel);
+    font-variant-numeric: tabular-nums;
   }
-  .telemetry > div { min-width: 0; padding: 8px 14px; border-right: 1px solid var(--rule); }
+  .telemetry > div { flex: 1 1 0; min-width: 0; padding: 7px 14px 10px; border-right: 1px solid var(--rule); }
+  .telemetry > div:first-child { flex: 0 0 auto; min-width: 190px; }
   .telemetry > div:last-child { border-right: 0; }
-  dt { color: var(--muted); font-size: 0.82rem; }
-  dd { margin: 0; font-size: 1.12rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-  dd small { font-weight: 500; }
-  .off-track { color: #b91c1c; }
-  /* The canvas and the walkthrough share one grid cell; a tall walkthrough extends the grass below the canvas. */
-  .viewport { display: grid; background: var(--grass); }
+  dt { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+  dd { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.3; white-space: nowrap; }
+  dd small { color: var(--muted); font-size: 13px; font-weight: 500; }
+  #time { font-size: 32px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+  #hud-gear { color: var(--accent); }
+  .off-track { color: var(--orange); }
+  /* Lap progress is drawn as a thin line along the bottom of the ribbon. */
+  .telemetry > div:has(#hud-progress) { flex: 0 0 0; padding: 0; border: 0; }
+  .telemetry > div:has(#hud-progress) dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #hud-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 100%;
+    height: 3px;
+    border: 0;
+    appearance: none;
+    background: var(--rule);
+    color: var(--accent);
+  }
+  #hud-progress::-webkit-progress-bar { background: var(--rule); }
+  #hud-progress::-webkit-progress-value { background: var(--accent); }
+  #hud-progress::-moz-progress-bar { background: var(--accent); }
+  /* Surface cue: a coloured top rule and a flat flag at the end of the ribbon. */
+  .telemetry[data-surface="wet"] { border-top-color: var(--wet); }
+  .telemetry[data-surface="off"] { border-top-color: var(--orange); }
+  .telemetry[data-surface="wet"]::after,
+  .telemetry[data-surface="off"]::after {
+    align-self: center;
+    margin: 0 12px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    color: var(--page);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .telemetry[data-surface="wet"]::after { content: "Wet"; background: var(--wet); }
+  .telemetry[data-surface="off"]::after { content: "Off track"; background: var(--orange); }
+
+  /* The canvas and its overlays share one grid cell; a tall briefing extends the grass below the canvas. */
+  .viewport { display: grid; background: var(--grass); border-block: 1px solid var(--rule); }
   .viewport > * { grid-area: 1 / 1; min-width: 0; }
-  canvas { display: block; align-self: start; width: 100%; aspect-ratio: 16 / 8.5; }
-  canvas:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+  canvas { display: block; align-self: start; width: 100%; aspect-ratio: 16 / 9; }
+  canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
-    padding: 9px 12px;
-    min-height: 58px;
+    min-height: 50px;
+    padding: 8px 12px;
   }
   .outcome { margin-right: auto; }
   .outcome p { margin: 0; }
-  .save-status { color: var(--muted); font-size: 14px; }
+  .save-status { color: var(--muted); }
   .save-status button { margin-left: 8px; padding: 1px 8px; font-size: 14px; }
-  button {
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    padding: 5px 10px;
-    font: inherit;
-    cursor: pointer;
-  }
-  button:hover:not(:disabled) { background: var(--panel); }
-  button:disabled { color: var(--muted); cursor: default; }
-  .text-button { border-color: transparent; background: none; text-decoration: underline; text-underline-offset: 3px; }
-  .scoring { margin-top: 14px; }
-  .benchmarks { color: var(--muted); }
 
-  /* ===== Walkthrough: a sheet of the paper laid on the grass while the game loads ===== */
-  .walkthrough { display: grid; place-items: center; padding: 20px; }
+  /* A thin checkered rule marks a finished timing sheet; it is never used as a background. */
+  #result-overlay::before,
+  #last-result::before {
+    content: "";
+    display: block;
+    height: 6px;
+    background: repeating-conic-gradient(var(--text) 0 25%, var(--page) 0 50%) 0 0 / 6px 6px;
+  }
+
+  /* Start lamps: three flat circles near the top of the track, all out means go. */
+  #start-lights {
+    place-self: start center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--page);
+  }
+  #start-lights[hidden] { display: none; }
+  .lamp { width: 26px; height: 26px; border: 2px solid var(--rule); border-radius: 50%; background: #1f2a37; }
+  .lamp.on { border-color: var(--stop); background: var(--stop); }
+  .lights-label { min-width: 2.5em; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lights-label:empty { display: none; }
+  #start-lights:not(:has(.lamp.on)) .lights-label { color: var(--go); }
+
+  /* Result over the frozen track: a compact timing card. */
+  #result-overlay {
+    place-self: center;
+    z-index: 1;
+    min-width: 280px;
+    max-width: calc(100% - 32px);
+    padding: 0 0 16px;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: rgb(13 19 27 / 0.94);
+    text-align: center;
+  }
+  #result-overlay[hidden] { display: none; }
+  #result-overlay > div { padding: 0 24px; }
+  .result-reason { margin-top: 12px; font-size: 15px; font-weight: 600; }
+  .result-time { font-size: 52px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .result-detail, .result-save { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .result-detail { margin-top: 4px; }
+  .result-countdown { margin-top: 8px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .result-detail:empty, .result-save:empty, .result-countdown:empty { display: none; }
+
+  /* Last race: a persistent timing sheet below the track. */
+  #last-result {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0 24px;
+    align-items: end;
+    margin-top: 16px;
+    padding: 0 16px 12px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--panel);
+  }
+  #last-result[hidden] { display: none; }
+  #last-result::before { grid-column: 1 / -1; margin: 0 -16px; }
+  #last-result h2 { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 17px; }
+  .sheet-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sheet-label { color: var(--muted); font-size: 14px; }
+  .sheet-value { font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .sheet-value.save-status { color: var(--text); font-size: 14px; font-weight: 500; }
+  #last-result > button { justify-self: start; margin-top: 10px; }
+  .sheet-row:has(.save-status) { grid-column: span 2; }
+
+  /* ===== Race briefing: one screen over the track while the game loads ===== */
+  .walkthrough { display: grid; place-items: center; padding: 14px; }
   .walkthrough[hidden] { display: none; }
   .wt-sheet {
     width: 100%;
-    max-width: 920px;
-    padding: 0 28px;
-    background: #fff;
-    border-radius: 8px;
+    max-width: 1060px;
+    padding: 0 22px;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    background: var(--panel);
   }
-  .wt-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-  .wt-steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: 1px solid var(--rule);
-  }
-  .wt-steps button {
-    margin-bottom: -1px;
-    padding: 14px 0 11px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    background: none;
-    color: var(--muted);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-  .wt-steps button:hover:not(:disabled) { background: none; color: var(--text); }
-  .wt-steps button[aria-current] { color: var(--accent); border-bottom-color: var(--accent); }
-  .wt-num { margin-right: 7px; color: #9ca3af; font-variant-numeric: tabular-nums; }
-  [aria-current] > .wt-num { color: inherit; }
-
-  .wt-cards { display: grid; padding: 22px 0 20px; }
-  .wt-card {
-    grid-area: 1 / 1;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 40px;
-    align-items: center;
-    visibility: hidden;
-    opacity: 0;
-  }
-  .wt-card.is-current { visibility: visible; opacity: 1; }
-  /* The old card leaves at once; only the new one fades in, so two cards never overlap. */
-  @media (prefers-reduced-motion: no-preference) {
-    .wt-card.is-current { transition: opacity 0.2s; }
-  }
-  [data-mode="full"] .wt-compact,
-  [data-mode="compact"] .wt-card:not(.wt-compact),
-  [data-mode="compact"] .wt-steps,
-  [data-mode="compact"] .wt-pager,
   [data-mode="error"] > .wt-sheet > :not(.wt-error),
   .walkthrough:not([data-mode="error"]) .wt-error { display: none; }
 
-  .wt-text { font-size: 17px; line-height: 1.55; }
-  .wt-text h2 { margin: 0 0 12px; font-size: 23px; line-height: 1.3; }
-  .wt-text p { margin: 0 0 12px; }
-  .wt-text > :last-child { margin-bottom: 0; }
-  .wt-aside { color: var(--muted); font-size: 15px; }
-  .wt-text .text-button { padding: 0; }
-  .wt-figure { margin: 0; }
-  .wt-figure svg { display: block; width: 100%; height: auto; }
-  .wt-keys { max-width: 340px; margin: 0 auto; }
+  .wt-head { padding: 16px 0 14px; border-bottom: 1px solid var(--rule); }
+  .wt-head h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.35; }
 
-  .wt-laps { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .wt-laps figure { margin: 0; }
-  .wt-laps svg { margin-bottom: 10px; }
-  .wt-laps figcaption { font-size: 14px; line-height: 1.45; }
-  .wt-laps figcaption span { display: block; }
-  .wt-laps figcaption strong { display: block; font-size: 15px; }
-  .wt-cones { color: var(--highlight); }
-  .wt-wet { color: var(--accent); }
+  .wt-tiles { display: grid; grid-template-columns: 0.85fr 1.05fr 1.25fr; }
+  .wt-tile { min-width: 0; padding: 14px 22px 16px; border-left: 1px solid var(--rule); }
+  .wt-tile:first-child { padding-left: 0; border-left: 0; }
+  .wt-tile:last-child { padding-right: 0; }
+  .wt-tile h3 { margin: 0 0 10px; font-size: 17px; line-height: 1.3; }
+  .wt-tile h3 span { margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .wt-tile p { margin: 0; }
+  .wt-tile-note { margin-top: 6px; color: var(--muted); font-size: 14px; }
 
-  .wt-sum, .wt-times { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .wt-sum caption, .wt-times caption {
-    caption-side: bottom;
-    padding-top: 10px;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.45;
-    text-align: left;
-  }
-  .wt-sum th, .wt-sum td { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
+  .wt-keys { display: block; width: 100%; max-width: 220px; height: auto; }
+  .wt-keys .cap { fill: var(--page); stroke: var(--edge); stroke-width: 1.2; }
+  .wt-keys .key { fill: var(--text); font-size: 15px; font-weight: 700; }
+  .wt-keys .alt { fill: var(--accent); font-size: 15px; font-weight: 700; }
+  .wt-keys .label { fill: var(--muted); font-size: 12.5px; }
+
+  .wt-sum { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .wt-sum th, .wt-sum td { padding: 3px 0; border-bottom: 1px solid var(--rule); }
   .wt-sum th { font-weight: 500; text-align: left; }
-  .wt-sum td { padding-left: 16px; font-weight: 600; text-align: right; white-space: nowrap; }
-  .wt-sum .wt-penalty { color: var(--highlight); }
-  .wt-sum .wt-total > * { padding-top: 10px; border-top: 2px solid var(--text); border-bottom: 0; font-size: 20px; font-weight: 700; }
+  .wt-sum td { padding-left: 12px; font-weight: 650; text-align: right; white-space: nowrap; }
+  .wt-sum .wt-penalty > * { color: var(--orange); }
+  .wt-sum .wt-total > * { padding-top: 6px; border-top: 2px solid var(--text); border-bottom: 0; font-size: 19px; font-weight: 700; }
+  .wt-flags { margin-top: 8px !important; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .wt-flag { display: inline-block; width: 14px; height: 10px; margin: 0 5px 0 0; border-radius: 1px; vertical-align: -1px; }
+  .wt-flag-off { margin-left: 2px; }
+  .wt-flag-barrier { background: var(--stop); }
+  .wt-flag-off { background: var(--orange); }
 
-  .wt-times th, .wt-times td { padding: 11px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-  .wt-times th { font-size: 16px; font-weight: 600; line-height: 1.35; text-align: left; }
-  .wt-times th small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; font-weight: 400; }
-  .wt-times td { padding-left: 16px; font-size: 26px; font-weight: 700; text-align: right; white-space: nowrap; }
-  .wt-times .wt-you > * { color: var(--accent); border-bottom: 0; }
-  .wt-times .wt-you td.is-empty { color: var(--muted); font-size: 15px; font-weight: 500; }
-  .wt-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .wt-tower { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+  .wt-tower li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wt-pos {
+    height: 24px;
+    border-radius: 2px;
+    background: var(--page);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+  }
+  .wt-pos:empty { visibility: hidden; }
+  .wt-who { font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .wt-who small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+  .wt-lap { font-size: 21px; font-weight: 700; }
+  .wt-tower .wt-you { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
+  .wt-tower .wt-you .wt-who, .wt-tower .wt-you .wt-lap { color: var(--accent); }
+  .wt-links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px !important; font-size: 14px; }
 
-  /* Lap saving: the same two columns as the cards above. */
   .wt-save {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 10px 40px;
-    padding: 12px 0 14px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 8px 28px;
+    align-items: start;
+    padding: 10px 0;
     border-top: 1px solid var(--rule);
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.45;
   }
   .wt-save[hidden], .no-keyboard .wt-save { display: none; }
   .wt-save p { margin: 0; }
-  .wt-name { display: block; margin-bottom: 4px; font-weight: 600; }
-  .wt-save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .wt-save-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+  .wt-name { font-weight: 600; }
   .wt-save-row input[type="text"] {
-    flex: 1 1 160px;
+    flex: 1 1 150px;
     min-width: 0;
-    max-width: 240px;
-    padding: 5px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
+    max-width: 220px;
+    padding: 4px 9px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: var(--page);
     color: var(--text);
     font: inherit;
-    font-size: 16px;
-    line-height: 1.4;
+    font-size: 15px;
   }
-  .wt-save input:focus-visible { outline: 3px solid #93c5fd; outline-offset: 1px; }
-  .wt-save-row input[aria-invalid="true"] { border-color: #b91c1c; }
-  .wt-name-error { margin-top: 4px; color: #b91c1c; }
+  .wt-save-row input[aria-invalid="true"] { border-color: #f87171; }
+  .wt-name-error { margin-top: 4px !important; color: #fca5a5; }
   .wt-name-error:empty { display: none; }
-  .wt-check { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; cursor: pointer; }
-  .wt-check input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
-  .wt-save-note { color: #4b5563; }
-  .wt-details { margin-top: 4px; color: #4b5563; }
+  .wt-check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .wt-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+  .wt-save-note { color: var(--muted); }
   .wt-details summary { width: max-content; color: var(--accent); cursor: pointer; }
-  .wt-details p { margin-top: 4px; }
-
-  /* ===== Leaderboard below the game ===== */
-  .leaderboard { margin-top: 40px; }
-  .leaderboard[hidden] { display: none; }
-  .leaderboard h2 { margin: 0 0 4px; font-size: 23px; line-height: 1.3; }
-  .lb-intro { color: var(--muted); }
-  .lb-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .lb-table th, .lb-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
-  .lb-table thead th { color: var(--muted); font-size: 14px; font-weight: 600; border-bottom-color: #cbd5e1; }
-  .lb-table tbody th { font-weight: 500; overflow-wrap: break-word; }
-  .lb-table .lb-num { text-align: right; white-space: nowrap; }
-  .lb-table .lb-rank { width: 3.5em; color: var(--muted); }
-  .lb-table .lb-time { font-weight: 650; }
-  .lb-robot > * { background: var(--panel); color: #4b5563; }
-  .lb-robot small { display: block; color: var(--muted); font-size: 13px; }
-  .lb-you > * { color: var(--accent); }
-  .lb-you th { font-weight: 650; }
-  .lb-tag {
-    display: inline-block;
-    margin-left: 8px;
-    padding: 0 6px;
-    border: 1px solid #d6e0f5;
-    border-radius: 4px;
-    background: #fff;
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 18px;
-    vertical-align: 1px;
-  }
-  .lb-short { display: none; }
-  .lb-state, .lb-total { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
-  .lb-state:empty, .lb-total:empty { display: none; }
+  .wt-details p { margin-top: 4px; color: var(--muted); }
 
   .wt-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 24px;
-    padding: 14px 0 16px;
+    gap: 10px 24px;
+    padding: 10px 0 12px;
     border-top: 1px solid var(--rule);
   }
   .wt-footer p { margin: 0; }
-  .wt-progress { flex: 1 1 280px; min-width: 0; }
+  .wt-progress { flex: 1 1 300px; min-width: 0; }
   .wt-stage { font-weight: 600; }
-  .wt-elapsed { margin-left: 6px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-  .wt-sectors { display: flex; gap: 3px; max-width: 280px; margin: 6px 0 7px; }
-  .wt-sectors i { height: 4px; border-radius: 2px; background: var(--rule); }
+  .wt-elapsed { margin-left: 8px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .wt-sectors { display: flex; gap: 3px; max-width: 300px; margin: 6px 0; }
+  .wt-sectors i { height: 4px; border-radius: 1px; background: var(--rule); }
   /* Widths follow the usual share of each stage in a first load. */
   .wt-sectors i:nth-child(1) { flex: 2; }
   .wt-sectors i:nth-child(2) { flex: 10; }
   .wt-sectors i:nth-child(3) { flex: 4; }
   .wt-sectors i:nth-child(4) { flex: 1; }
-  .wt-sectors .is-current { background: #93c5fd; }
+  .wt-sectors .is-current { background: #3b6ea8; }
   .wt-sectors .is-done { background: var(--accent); }
+  [data-phase="ready"] .wt-sectors .is-done { background: var(--go); }
   .wt-note { color: var(--muted); font-size: 14px; }
   [data-phase="ready"] .wt-elapsed,
   [data-phase="paused"] .wt-elapsed,
   [data-phase="paused"] .wt-sectors { display: none; }
   .wt-keyboard-note { display: none; flex: 1 1 260px; font-size: 15px; }
-  .wt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
-  .wt-actions button { padding: 7px 14px; }
-  .wt-actions .wt-start {
-    min-width: 136px;
-    border-color: var(--accent);
-    background: var(--accent);
-    color: #fff;
-    font-weight: 600;
+  .wt-start {
+    min-width: 150px;
+    padding: 9px 18px;
+    border-color: var(--go);
+    background: var(--go);
+    color: var(--page);
+    font-weight: 700;
   }
-  .wt-actions .wt-start:hover:not(:disabled) { background: #1e40af; }
-  .wt-actions .wt-start:disabled { border-color: var(--rule); background: var(--rule); color: var(--muted); }
+  .wt-start:hover:not(:disabled) { background: #86efac; }
+  .wt-start:disabled { border-color: var(--rule); background: var(--rule); color: var(--muted); }
   .no-keyboard .wt-progress,
-  .no-keyboard .wt-start,
-  .no-keyboard .wt-you { display: none; }
+  .no-keyboard .wt-start { display: none; }
   .no-keyboard .wt-keyboard-note { display: block; }
 
-  .wt-error { padding: 28px 0 26px; font-size: 17px; }
-  .wt-error h2 { margin: 0 0 10px; font-size: 23px; line-height: 1.3; }
+  .wt-error { padding: 24px 0; font-size: 16px; }
+  .wt-error h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.3; }
   .wt-error-detail { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
-  .wt-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 18px 0 0; }
-  .wt-error-actions button { padding: 7px 14px; border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 600; }
-  .wt-error-actions button:hover:not(:disabled) { background: #1e40af; }
+  .wt-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 16px 0 0; }
+  .wt-error-actions button { padding: 8px 16px; border-color: var(--accent); background: var(--accent); color: var(--page); font-weight: 700; }
+  .wt-error-actions button:hover:not(:disabled) { background: #bfdbfe; }
 
+  /* ===== Leaderboard: the timing tower ===== */
+  .leaderboard { margin-top: 32px; }
+  .leaderboard[hidden] { display: none; }
+  .leaderboard h2 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; }
+  .lb-intro { color: var(--muted); }
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--rule);
+    background: var(--panel);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-table th, .lb-table td { padding: 8px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+  .lb-table thead th { color: var(--muted); font-size: 13px; font-weight: 600; background: var(--page); }
+  .lb-table tbody th { font-weight: 500; overflow-wrap: break-word; }
+  .lb-table .lb-num { text-align: right; white-space: nowrap; }
+  .lb-table .lb-rank { width: 3.5em; color: var(--muted); font-weight: 700; }
+  .lb-table .lb-time { font-size: 17px; font-weight: 700; }
+  .lb-robot > * { background: var(--raised); color: #cbd5e1; }
+  .lb-robot small { display: block; color: var(--muted); font-size: 13px; }
+  .lb-you > * { color: var(--accent); }
+  .lb-you > :first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .lb-you th { font-weight: 650; }
+  .lb-tag {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 6px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 17px;
+    vertical-align: 1px;
+  }
+  .lb-short { display: none; }
+  .lb-state, .lb-total { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .lb-state:empty, .lb-total:empty { display: none; }
+
+  @media (max-width: 900px) {
+    .wt-tiles { grid-template-columns: 1fr 1fr; }
+    .wt-tile:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  }
   @media (max-width: 640px) {
-    main { padding-top: 16px; }
-    .telemetry > div { padding: 7px 5px; }
-    dt { font-size: 0.72rem; }
-    dd { font-size: 0.98rem; }
-    .walkthrough { padding: 12px; }
-    .wt-sheet { padding: 0 16px; }
-    .wt-steps { gap: 0 18px; }
-    .wt-steps button:not([aria-current]) .wt-step-name { display: none; }
-    .wt-cards { padding: 18px 0 20px; }
-    .wt-card { grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
-    .wt-text { font-size: 16px; }
-    .wt-text h2, .wt-error h2 { font-size: 20px; }
-    .wt-laps { gap: 14px; }
-    .wt-times td { font-size: 22px; }
+    main { padding-top: 12px; }
+    h1 { font-size: 26px; }
+    .telemetry > div { padding: 6px 8px 8px; }
+    .telemetry > div:first-child { flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--rule); }
+    dt { font-size: 11.5px; }
+    dd { font-size: 16px; }
+    #time { font-size: 26px; }
+    .walkthrough { padding: 10px; }
+    .wt-sheet { padding: 0 14px; }
+    .wt-head h2 { font-size: 17px; }
+    .wt-tiles { grid-template-columns: minmax(0, 1fr); }
+    .wt-tile, .wt-tile:first-child, .wt-tile:last-child { padding: 12px 0 14px; border-left: 0; border-top: 1px solid var(--rule); }
+    .wt-tile:first-child { border-top: 0; }
     .wt-save { grid-template-columns: minmax(0, 1fr); }
-    .lb-table th, .lb-table td { padding: 7px 4px; font-size: 15px; }
-    .lb-table thead th { font-size: 13px; }
+    #last-result { grid-template-columns: minmax(0, 1fr); }
+    .sheet-row:has(.save-status) { grid-column: auto; }
+    .lb-table th, .lb-table td { padding: 7px 5px; font-size: 15px; }
+    .lb-table thead th { font-size: 12.5px; }
     .lb-table .lb-rank { width: 1.8em; }
     .lb-table .lb-date, .lb-long { display: none; }
     .lb-short { display: inline; }
     .lb-robot th { font-size: 14px; }
+    .lb-method { display: none; }
   }
 </style>
-<noscript><style>.wt-progress, .wt-actions { display: none; }</style></noscript>
+<noscript><style>.wt-progress, .wt-start { display: none; }</style></noscript>
 </head>
 <body>
+<nav class="paper-strip" aria-label="Whitepaper">
+  <p><a href="../">← How Robots Learn: lessons from a racing game</a><span>The game from section 2 of the whitepaper</span></p>
+</nav>
 <main>
-  <a href="../">← How Robots Learn</a>
   <h1>Play Apex</h1>
-  <p>Drive one lap of the racing game from the whitepaper.</p>
-  <p class="controls"><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys to drive. Hold <kbd>S</kbd> or <kbd>↓</kbd> at a stop to reverse. <kbd>R</kbd> starts a new race.</p>
 
   <section class="race" aria-label="Apex race">
-    <dl class="telemetry">
+    <dl class="telemetry" data-surface="dry">
       <div><dt>Adjusted time</dt><dd id="time">0.00 s</dd></div>
       <div><dt>Speed</dt><dd id="speed">0 <small>km/h</small></dd></div>
+      <div><dt>Gear</dt><dd id="hud-gear">N</dd></div>
+      <div><dt>Lap progress</dt><dd><progress id="hud-progress" value="0" max="100" aria-label="Lap progress"></progress></dd></div>
       <div><dt>Cones hit</dt><dd id="cones">0</dd></div>
       <div><dt>Off-track time</dt><dd id="off-track">0.00 s</dd></div>
     </dl>
     <div class="viewport">
-      <canvas id="track" tabindex="0" width="980" height="520" aria-label="Overhead view of the Apex circuit">Apex requires Canvas 2D.</canvas>
+      <canvas id="track" tabindex="0" width="1280" height="720" aria-label="Overhead view of the Apex circuit">Apex requires Canvas 2D.</canvas>
+      <div id="result-overlay" hidden>
+        <div class="result-reason" role="status"></div>
+        <div class="result-time"></div>
+        <div class="result-detail"></div>
+        <div class="result-save"></div>
+        <div class="result-countdown"></div>
+      </div>
+      <div id="start-lights" hidden>
+        <span class="lamp" aria-hidden="true"></span>
+        <span class="lamp" aria-hidden="true"></span>
+        <span class="lamp" aria-hidden="true"></span>
+        <span class="lights-label" role="status"></span>
+      </div>
 
-      <section class="walkthrough" id="walkthrough" aria-label="How to play" data-mode="full" data-phase="loading">
-        <svg class="wt-sprite" aria-hidden="true" focusable="false">
-          <defs>
-            <!-- Centre line of the track, traced from figure 2-2 of the whitepaper. Starts at the start line. -->
-            <path id="wt-road" pathLength="100" d="M103.8 64.1 193.1 64 213.4 64.5 222.8 63.8 225.1 63.2 227.8 61.8 230 59.6 231.6 56.9 232.5 53.9 232.6 50.8 231.9 47.7 230.8 45.6 229.4 43.8 227.2 42 222.6 40.2 217.1 39.9 187.7 40 182.8 39 175.6 35.9 170.2 34.7 167.9 34.6 164.1 35.3 155.7 38.8 150.1 40.1 144.5 40.1 137.6 38.8 131.8 36.7 126.2 33.8 119.6 29.5 100.4 15.9 94.4 12.3 88.8 9.5 81.8 6.8 73.9 4.5 63 3.4 55.2 3.7 46.8 5.3 40.8 7.3 33.7 10.6 25.8 15.6 19.7 20.5 13.6 26.6 9.7 32 6.3 38.6 4.8 43.5 3.7 49.3 3.4 58.6 4.2 66.5 5.7 73.3 8.1 79.9 11.8 86.8 15.4 91.5 18.9 95.2 24.5 99.4 29.6 102.1 33.4 103.5 39.9 104.8 45.4 104.9 50 104.2 54.9 102.6 60 99.8 65 96 70.4 90.4 73.5 85.8 75.2 82.3 77.3 72.4 78.7 68.8 81.4 65.9 84.5 64.5 87 64 103 64.1Z"/>
-            <symbol id="wt-cap" viewBox="0 0 42 44">
-              <rect x="1" y="4" width="40" height="39" rx="6" fill="#d1d5db"/>
-              <rect x="1" y="1" width="40" height="39" rx="6" fill="#fff" stroke="#9ca3af"/>
-            </symbol>
-            <symbol id="wt-keyboard" viewBox="0 0 340 192">
-              <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
-                <use href="#wt-cap" x="55" y="20" width="42" height="44"/>
-                <use href="#wt-cap" x="9" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="55" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="101" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="243" y="20" width="42" height="44"/>
-                <use href="#wt-cap" x="197" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="243" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="289" y="66" width="42" height="44"/>
-                <use href="#wt-cap" x="9" y="142" width="42" height="44"/>
-                <g font-size="16" font-weight="650" fill="#1f2937">
-                  <text x="76" y="47">W</text><text x="30" y="93">A</text><text x="76" y="93">S</text><text x="122" y="93">D</text>
-                  <text x="264" y="47">↑</text><text x="218" y="93">←</text><text x="264" y="93">↓</text><text x="310" y="93">→</text>
-                  <text x="30" y="169">R</text>
-                </g>
-                <g font-size="13" fill="#4b5563">
-                  <text x="76" y="13">speed up</text><text x="264" y="13">speed up</text>
-                  <text x="30" y="128">left</text><text x="76" y="128">brake</text><text x="122" y="128">right</text>
-                  <text x="218" y="128">left</text><text x="264" y="128">brake</text><text x="310" y="128">right</text>
-                  <text x="60" y="168" text-anchor="start">new race</text>
-                </g>
-                <text x="170" y="92" font-size="14" fill="#6b7280">or</text>
-              </g>
-            </symbol>
-          </defs>
-        </svg>
-
+      <section class="walkthrough" id="walkthrough" aria-labelledby="wt-title" data-mode="brief" data-phase="loading">
         <div class="wt-sheet">
-          <ol class="wt-steps" aria-label="Steps">
-            <li><button type="button" aria-current="step"><span class="wt-num">1</span><span class="wt-step-name">What this is</span></button></li>
-            <li><button type="button"><span class="wt-num">2</span><span class="wt-step-name">How to drive</span></button></li>
-            <li><button type="button"><span class="wt-num">3</span><span class="wt-step-name">Scoring</span></button></li>
-            <li><button type="button"><span class="wt-num">4</span><span class="wt-step-name">Robots to beat</span></button></li>
-          </ol>
+          <div class="wt-head">
+            <h2 id="wt-title">The racing game from my whitepaper. Every lap has new cones, a new wet patch and new grip.</h2>
+          </div>
 
-          <div class="wt-cards">
-            <section class="wt-card is-current" aria-labelledby="wt-what">
-              <div class="wt-text">
-                <h2 id="wt-what">A racing game I built to study how robots learn</h2>
-                <p>It comes from my whitepaper, How Robots Learn, where robot cars learn to drive it. Here you drive one lap yourself, seen from above.</p>
-                <p>Every lap is new. The road stays the same, but the cones, the wet patch and the grip change at random each time. The wet patch has less than half the grip of dry road, so slow down before you reach it.</p>
-              </div>
-              <div class="wt-figure wt-laps">
-                <figure>
-                  <svg viewBox="-6 -6 248 122" aria-hidden="true">
-                    <use href="#wt-road" fill="none" stroke="#9ca3af" stroke-width="7.6" stroke-linejoin="round"/>
-                    <use href="#wt-road" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linejoin="round"/>
-                    <use href="#wt-road" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="0 20.7 6.2 100"/>
-                    <line x1="103.8" y1="59.6" x2="103.8" y2="68.6" stroke="#1f2937" stroke-width="2"/>
-                    <g fill="#c2410c">
-                      <circle cx="220" cy="62.8" r="2.7"/><circle cx="231.1" cy="59.9" r="2.7"/><circle cx="230.4" cy="47.7" r="2.7"/>
-                      <circle cx="186.1" cy="38.7" r="2.7"/><circle cx="174.8" cy="36.5" r="2.7"/><circle cx="150.1" cy="39.4" r="2.7"/>
-                      <circle cx="137" cy="39.5" r="2.7"/><circle cx="75.1" cy="3.4" r="2.7"/><circle cx="59.7" cy="4.2" r="2.7"/>
-                      <circle cx="45.8" cy="4.2" r="2.7"/><circle cx="18.6" cy="23.1" r="2.7"/><circle cx="7.3" cy="79.7" r="2.7"/>
-                      <circle cx="40.3" cy="103.4" r="2.7"/>
-                    </g>
-                  </svg>
-                  <figcaption><strong>Lap 1</strong><span class="wt-cones">13 cones</span><span class="wt-wet">Wet patch on the hairpin</span></figcaption>
-                </figure>
-                <figure>
-                  <svg viewBox="-6 -6 248 122" aria-hidden="true">
-                    <use href="#wt-road" fill="none" stroke="#9ca3af" stroke-width="7.6" stroke-linejoin="round"/>
-                    <use href="#wt-road" fill="none" stroke="#e5e7eb" stroke-width="6" stroke-linejoin="round"/>
-                    <use href="#wt-road" fill="none" stroke="#93c5fd" stroke-width="6" stroke-dasharray="0 33.3 7.6 100"/>
-                    <line x1="103.8" y1="59.6" x2="103.8" y2="68.6" stroke="#1f2937" stroke-width="2"/>
-                    <g fill="#c2410c">
-                      <circle cx="224.9" cy="64.6" r="2.7"/><circle cx="227.9" cy="43.5" r="2.7"/><circle cx="172.3" cy="33.9" r="2.7"/>
-                      <circle cx="161.9" cy="37.2" r="2.7"/><circle cx="143.2" cy="39.2" r="2.7"/><circle cx="43.3" cy="7.9" r="2.7"/>
-                      <circle cx="29.9" cy="11.5" r="2.7"/><circle cx="19.9" cy="21.5" r="2.7"/><circle cx="5.1" cy="75.5" r="2.7"/>
-                    </g>
-                  </svg>
-                  <figcaption><strong>Lap 2</strong><span class="wt-cones">9 cones</span><span class="wt-wet">Wet patch on the chicane</span></figcaption>
-                </figure>
-              </div>
+          <div class="wt-tiles">
+            <section class="wt-tile" aria-labelledby="wt-drive">
+              <h3 id="wt-drive">Drive</h3>
+              <svg class="wt-keys" viewBox="0 0 232 134" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes, and held at a stop it reverses. A or left arrow steers left. D or right arrow steers right. R starts a new race.">
+                <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+                  <rect class="cap" x="62" y="18" width="44" height="44" rx="5"/>
+                  <rect class="cap" x="14" y="66" width="44" height="44" rx="5"/>
+                  <rect class="cap" x="62" y="66" width="44" height="44" rx="5"/>
+                  <rect class="cap" x="110" y="66" width="44" height="44" rx="5"/>
+                  <rect class="cap" x="180" y="66" width="44" height="44" rx="5"/>
+                  <text class="key" x="76" y="45">W</text><text class="alt" x="94" y="45">↑</text>
+                  <text class="key" x="28" y="93">A</text><text class="alt" x="46" y="93">←</text>
+                  <text class="key" x="76" y="93">S</text><text class="alt" x="94" y="93">↓</text>
+                  <text class="key" x="124" y="93">D</text><text class="alt" x="142" y="93">→</text>
+                  <text class="key" x="202" y="93">R</text>
+                  <text class="label" x="84" y="11">speed up</text>
+                  <text class="label" x="36" y="127">left</text><text class="label" x="84" y="127">brake</text><text class="label" x="132" y="127">right</text>
+                  <text class="label" x="202" y="127">new race</text>
+                </g>
+              </svg>
+              <p class="wt-tile-note" aria-hidden="true">S at a stop = reverse</p>
             </section>
 
-            <section class="wt-card" aria-labelledby="wt-drive">
-              <div class="wt-text">
-                <h2 id="wt-drive">Drive with W, A, S, D or the arrow keys</h2>
-                <p>Hold the keys down to drive. To reverse, come to a stop and hold <kbd>S</kbd> or <kbd>↓</kbd>.</p>
-                <p>Press <kbd>R</kbd> at any time for a new race, with new cones and a new wet patch.</p>
-                <p class="wt-aside">The clock starts when you first press a driving key.</p>
-              </div>
-              <div class="wt-figure">
-                <svg class="wt-keys" viewBox="0 0 340 192" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes. A or left arrow steers left. D or right arrow steers right. R starts a new race."><use href="#wt-keyboard"/></svg>
-              </div>
+            <section class="wt-tile" aria-labelledby="wt-score">
+              <h3 id="wt-score">Score<span>lowest wins</span></h3>
+              <table class="wt-sum">
+                <caption class="visually-hidden">An example lap: 42.0 seconds, 1 cone hit and 2 seconds off track.</caption>
+                <tr><th scope="row">Lap time</th><td>42.0</td></tr>
+                <tr class="wt-penalty"><th scope="row">1 cone × 3 s</th><td>+3.0</td></tr>
+                <tr class="wt-penalty"><th scope="row">2 s off track × 1 s</th><td>+2.0</td></tr>
+                <tr class="wt-total"><th scope="row">Adjusted time</th><td>47.0 s</td></tr>
+              </table>
+              <p class="wt-flags"><span class="wt-flag wt-flag-barrier" aria-hidden="true"></span>Barrier or <span class="wt-flag wt-flag-off" aria-hidden="true"></span>3 s off track ends the lap</p>
             </section>
 
-            <section class="wt-card" aria-labelledby="wt-score">
-              <div class="wt-text">
-                <h2 id="wt-score">A fast, clean lap scores best</h2>
-                <p>Your score is the adjusted time above the track: the lap time, plus 3 seconds for each cone you hit, plus 1 second for each second off the track. Lower is better, so a slower clean lap can beat a faster lap with a cone hit.</p>
-                <p class="wt-aside">The run ends early if the car hits the barrier or stays off the track for 3 seconds in a row.</p>
-              </div>
-              <div class="wt-figure">
-                <table class="wt-sum">
-                  <caption>An example from my whitepaper: a 42.0 second lap with 1 cone hit and 2 seconds off the track.</caption>
-                  <tr><th scope="row">Lap time</th><td>42.0 s</td></tr>
-                  <tr class="wt-penalty"><th scope="row">1 cone hit × 3 s</th><td>+ 3.0 s</td></tr>
-                  <tr class="wt-penalty"><th scope="row">2 s off the track × 1 s</th><td>+ 2.0 s</td></tr>
-                  <tr class="wt-total"><th scope="row">Adjusted time</th><td>47.0 s</td></tr>
-                </table>
-              </div>
-            </section>
-
-            <section class="wt-card" aria-labelledby="wt-robots">
-              <div class="wt-text">
-                <h2 id="wt-robots">Two of my robot cars set these times</h2>
-                <p>In the whitepaper, my robot cars drove new laps like yours, scored the same way. Try a lap and see how you compare.</p>
-                <p class="wt-links"><a href="../">Read how the robots learned</a><a href="#leaderboard" id="wt-leaderboard-link" hidden>Leaderboard</a></p>
-              </div>
-              <div class="wt-figure">
-                <table class="wt-times">
-                  <caption>Seconds per lap on new laps, penalties included.</caption>
-                  <tr><th scope="row">The reinforcement learning car<small>Learned by practice: try, get points, adjust.</small></th><td>44 s</td></tr>
-                  <tr><th scope="row">The car whose weights an AI model edited<small>No new training. The model wrote rules into its network.</small></th><td>71 s</td></tr>
-                  <tr class="wt-you"><th scope="row">You<small id="wt-you-note"></small></th><td class="is-empty" id="wt-you-time">No lap yet</td></tr>
-                </table>
-              </div>
-            </section>
-
-            <section class="wt-card wt-compact is-current" aria-labelledby="wt-compact">
-              <div class="wt-text">
-                <h2 id="wt-compact">How to play</h2>
-                <p>Hold the keys down to drive. To reverse, stop and hold <kbd>S</kbd> or <kbd>↓</kbd>.</p>
-                <p>Adjusted time is the lap time plus 3 seconds per cone hit and 1 second per second off the track. Lower is better. The reinforcement learning car takes about 44 seconds a lap.</p>
-                <p><button type="button" class="text-button" id="wt-show-all">Show all four steps</button></p>
-              </div>
-              <div class="wt-figure">
-                <svg class="wt-keys" viewBox="0 0 340 192" role="img" aria-label="W or up arrow speeds up. S or down arrow brakes. A or left arrow steers left. D or right arrow steers right. R starts a new race."><use href="#wt-keyboard"/></svg>
-              </div>
+            <section class="wt-tile" aria-labelledby="wt-beat">
+              <h3 id="wt-beat">Beat my robot cars</h3>
+              <ol class="wt-tower" id="wt-tower">
+                <li data-time="43.0"><span class="wt-pos">1</span><span class="wt-who">Bird's-eye car<small>reinforcement learning, average lap</small></span><span class="wt-lap">43.0</span></li>
+                <li data-time="71.1"><span class="wt-pos">2</span><span class="wt-who">Weight-edited car<small>AI-edited weights, average lap</small></span><span class="wt-lap">71.1</span></li>
+                <li class="wt-you" id="wt-you"><span class="wt-pos"></span><span class="wt-who">You<small id="wt-you-note">no finished lap yet</small></span><span class="wt-lap" id="wt-you-time">–</span></li>
+              </ol>
+              <p class="wt-links"><a href="../">How they learned</a><a href="#leaderboard" id="wt-leaderboard-link" hidden>All four robots</a></p>
             </section>
           </div>
 
@@ -518,11 +596,7 @@
             </div>
             <p class="wt-keyboard-note">The game needs a keyboard and a wider screen. Open this page on a computer to drive, or <a href="../">read the whitepaper</a>.</p>
             <noscript><p>Turn on JavaScript to play the game.</p></noscript>
-            <div class="wt-actions">
-              <button type="button" class="wt-pager" id="wt-back" disabled>Back</button>
-              <button type="button" class="wt-pager" id="wt-next">Next</button>
-              <button type="button" class="wt-start" id="wt-start" disabled>Loading…</button>
-            </div>
+            <button type="button" class="wt-start" id="wt-start" disabled>Loading…</button>
           </div>
 
           <div class="wt-error" role="alert">
@@ -535,22 +609,24 @@
       </section>
     </div>
     <div class="actions">
-      <div class="outcome">
-        <p id="result" role="status"></p>
-        <p class="save-status" id="save-status" role="status"></p>
-      </div>
       <button id="how-to-play" class="text-button" type="button" hidden>How to play</button>
       <button id="restart" type="button" disabled>New race</button>
-      <button id="download" type="button" disabled>Download this lap</button>
     </div>
   </section>
-
-  <p class="scoring">Adjusted time adds 3 seconds per cone hit and 1 second per second off track.</p>
-  <p class="benchmarks">The weight-edited car ran 71 seconds a lap against 44 for the RL car, penalties included.</p>
+  <section id="last-result" aria-labelledby="last-result-title" hidden>
+    <h2 id="last-result-title">Last race</h2>
+    <div class="sheet-row"><span class="sheet-label">Outcome</span><span class="sheet-value" id="sheet-outcome"></span></div>
+    <div class="sheet-row"><span class="sheet-label">Adjusted time</span><span class="sheet-value" id="sheet-adjusted"></span></div>
+    <div class="sheet-row"><span class="sheet-label">Lap time</span><span class="sheet-value" id="sheet-time"></span></div>
+    <div class="sheet-row"><span class="sheet-label">Cones hit</span><span class="sheet-value" id="sheet-cones"></span></div>
+    <div class="sheet-row"><span class="sheet-label">Off-track time</span><span class="sheet-value" id="sheet-off-track"></span></div>
+    <div class="sheet-row"><span class="sheet-label">Save status</span><span class="sheet-value save-status" id="save-status" role="status"></span></div>
+    <button id="download" type="button" disabled>Download this lap</button>
+  </section>
 
   <section class="leaderboard" id="leaderboard" aria-labelledby="leaderboard-title" hidden>
     <h2 id="leaderboard-title">Leaderboard</h2>
-    <p class="lb-intro">The fastest finished laps, one per name, with two of my robot cars for comparison.</p>
+    <p class="lb-intro">The fastest finished laps, one per name, with four of my robot cars for comparison. <a href="../">Read how each robot learned</a> in the whitepaper.</p>
     <table class="lb-table">
       <thead>
         <tr>
@@ -580,6 +656,7 @@ const leaderboardBase = chooseLeaderboardBase();
 const savingAvailable = Boolean(leaderboardBase) && !autodrive;
 const status = window.apexStatus = {
   stage: "runtime", loadSeconds: 0, fps: 0, stepMsMean: 0, stepMsP95: 0, error: null,
+  lapsCompleted: 0, simSeconds: 0,
 };
 window.apexLastLap = null;
 
@@ -588,18 +665,31 @@ const ctx = canvas.getContext("2d");
 const restart = document.querySelector("#restart");
 const download = document.querySelector("#download");
 const howToPlay = document.querySelector("#how-to-play");
-const result = document.querySelector("#result");
+const resultOverlay = document.querySelector("#result-overlay");
+const resultReason = resultOverlay.querySelector(".result-reason");
+const resultTime = resultOverlay.querySelector(".result-time");
+const resultDetail = resultOverlay.querySelector(".result-detail");
+const resultSave = resultOverlay.querySelector(".result-save");
+const resultCountdown = resultOverlay.querySelector(".result-countdown");
+const timingSheet = document.querySelector("#last-result");
+const sheetOutcome = document.querySelector("#sheet-outcome");
+const sheetAdjusted = document.querySelector("#sheet-adjusted");
+const sheetTime = document.querySelector("#sheet-time");
+const sheetCones = document.querySelector("#sheet-cones");
+const sheetOffTrack = document.querySelector("#sheet-off-track");
+const startLights = document.querySelector("#start-lights");
+const lamps = startLights.querySelectorAll(".lamp");
+const lightsLabel = startLights.querySelector(".lights-label");
+const telemetry = document.querySelector(".telemetry");
+const gear = document.querySelector("#hud-gear");
+const progress = document.querySelector("#hud-progress");
 const time = document.querySelector("#time");
 const speed = document.querySelector("#speed");
 const cones = document.querySelector("#cones");
 const offTrack = document.querySelector("#off-track");
 
 const walkthrough = document.querySelector("#walkthrough");
-const stepButtons = [...walkthrough.querySelectorAll(".wt-steps button")];
-const cards = [...walkthrough.querySelectorAll(".wt-card:not(.wt-compact)")];
 const sectors = [...walkthrough.querySelectorAll(".wt-sectors i")];
-const back = document.querySelector("#wt-back");
-const next = document.querySelector("#wt-next");
 const startButton = document.querySelector("#wt-start");
 const stageLabel = document.querySelector("#wt-stage");
 const elapsedLabel = document.querySelector("#wt-elapsed");
@@ -614,7 +704,12 @@ const leaderboardState = document.querySelector("#lb-state");
 const leaderboardTotal = document.querySelector("#lb-total");
 
 const PHYSICS_MS = 20;
-const RASTER_SCALE = 10;
+const MAX_STEPS_PER_FRAME = 8;
+const RESULT_MS = 2000;
+const LAMP_MS = 320;
+const GO_MS = 350;
+const RASTER_SCALE = 12;
+const VIEW_WIDTH = 1280 / RASTER_SCALE;
 const GRASS = "#22522c";
 const bindings = new Map([
   ["w", 1], ["arrowup", 1], ["s", 2], ["arrowdown", 2],
@@ -626,17 +721,19 @@ const LOAD_STAGES = new Map([
   ["gymnasium", "Setting up the race…"],
   ["starting", "Almost ready…"],
 ]);
-const CARD_SECONDS = 12;
 const SEEN_KEY = "apex-walkthrough-seen";
 const NICKNAME_KEY = "apex-nickname";
 const SAVE_KEY = "apex-save-laps";
 const BEST_KEY = "apex-best-saved-lap";
 // The Worker's nickname rule, applied after the same whitespace clean-up.
 const NICKNAME_RULE = /^[\p{L}\p{Nd} _-]{2,20}$/u;
-// Per-lap averages from the whitepaper's comparison of methods.
+// Average finished lap of four robot cars in the whitepaper, penalties included: the two reinforcement
+// learning cars on the 1,000-lap final exam, the other two on the 100 test laps of the comparison of methods.
 const ROBOTS = [
-  { name: "The reinforcement learning car", time: 44.5 },
-  { name: "The car whose weights an AI model edited", time: 71.1 },
+  { name: "Bird's-eye car", method: "Reinforcement learning", time: 43.0 },
+  { name: "Lidar car", method: "Reinforcement learning", time: 44.1 },
+  { name: "Lidar student", method: "Imitation learning from a machine teacher", time: 44.3 },
+  { name: "Weight-edited car", method: "Weights edited by an AI model", time: 71.1 },
 ];
 const noKeyboard = matchMedia("(max-width: 640px), (hover: none) and (pointer: coarse)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -649,9 +746,18 @@ const loadClock = setInterval(() => {
 const world = document.createElement("canvas");
 const scenery = world.getContext("2d");
 
-let track, trackPaths, worldBounds, game, camera, frame, finished;
+let track, trackPaths, carPaths, worldBounds, game, camera, frame;
+let lastResult = null;
+let resultRemaining = 0;
+let lightsElapsed = 0;
+let goRemaining = 0;
+let litLamps = 0;
 let lastFrame = null;
 let elapsedPhysics = 0;
+let simulatedSteps = 0;
+let sampledMask = 0;
+const inputChanges = [];
+let inputHead = 0;
 let statsStart = null;
 let frames = 0;
 let stepTimes = [];
@@ -662,11 +768,6 @@ let bestLap = null;
 let bestLapRank = null;
 let bestSavedLap = readStoredJson(BEST_KEY);
 let finishedLaps = null;
-let saveAttempt = 0;
-const savedLaps = new WeakSet();
-let currentCard = 0;
-let autoAdvance = !reducedMotion.matches;
-let advanceTimer = null;
 
 function showStage(stage) {
   status.stage = stage;
@@ -684,7 +785,7 @@ function fail(error) {
 
 function appendPath(path, points, close) {
   path.moveTo(...points[0]);
-  for (const point of points.slice(1)) path.lineTo(...point);
+  for (let i = 1; i < points.length; i += 1) path.lineTo(...points[i]);
   if (close) path.closePath();
 }
 
@@ -698,11 +799,24 @@ function setTrack(data) {
   track = data;
   const road = polygon(data.left);
   appendPath(road, data.right, true);
-  const kerbs = polygon(data.left);
-  appendPath(kerbs, data.right, true);
   const barriers = polygon(data.barriers[0]);
   appendPath(barriers, data.barriers[1], true);
-  trackPaths = { road, kerbs, barriers, center: polygon(data.center), sand: polygon(data.sand) };
+
+  const kerbRed = new Path2D();
+  const kerbWhite = new Path2D();
+  for (let i = 0; i < data.center.length - 1; i += 2) {
+    const kerb = Math.floor(i * data.sample_interval / 1.5) % 2 === 0 ? kerbRed : kerbWhite;
+    appendPath(kerb, [data.left[i], data.left[i + 1], data.kerb_left[i + 1], data.kerb_left[i]], true);
+    appendPath(kerb, [data.right[i], data.right[i + 1], data.kerb_right[i + 1], data.kerb_right[i]], true);
+  }
+  const center = new Path2D();
+  for (let i = 0; i < data.center.length - 1; i += 3) {
+    if (i * data.sample_interval % 6 < 3) appendPath(center, [data.center[i], data.center[i + 1]], false);
+  }
+  const startStripe = new Path2D();
+  appendPath(startStripe, [data.left[0], data.right[0]], false);
+  trackPaths = { road, kerbRed, kerbWhite, barriers, center, startStripe, sand: polygon(data.sand) };
+  carPaths = makeCarPaths(data);
 
   const points = data.barriers.flat();
   const xs = points.map(([x]) => x);
@@ -714,44 +828,99 @@ function setTrack(data) {
   worldBounds = { left, top };
 }
 
-function stroke(path, color, width, dash = []) {
-  scenery.strokeStyle = color;
-  scenery.lineWidth = width;
-  scenery.setLineDash(dash);
-  scenery.stroke(path);
+function stroke(context, path, color, width) {
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.stroke(path);
 }
 
-function paintScenery(wet) {
+function fill(context, path, color) {
+  context.fillStyle = color;
+  context.fill(path);
+}
+
+function paintScenery([wetStart, wetEnd]) {
   const { left, top } = worldBounds;
   scenery.setTransform(1, 0, 0, 1, 0, 0);
   scenery.fillStyle = GRASS;
   scenery.fillRect(0, 0, world.width, world.height);
   scenery.setTransform(RASTER_SCALE, 0, 0, -RASTER_SCALE, -left * RASTER_SCALE, top * RASTER_SCALE);
-  const { sand, barriers, kerbs, road, center } = trackPaths;
-  scenery.fillStyle = "#dab96b";
-  scenery.fill(sand);
-  stroke(barriers, "#d21e1e", 0.55);
-  stroke(barriers, "#f0f0f0", 0.23);
-  stroke(kerbs, "#f5f5f5", 2 * track.kerb_width);
-  stroke(kerbs, "#dc2626", 2 * track.kerb_width, [1.5, 1.5]);
+  const { sand, barriers, kerbRed, kerbWhite, road, center, startStripe } = trackPaths;
+  fill(scenery, sand, "#dab96b");
+  stroke(scenery, barriers, "#d21e1e", 6 / 12);
+  stroke(scenery, barriers, "#f0f0f0", 3 / 12);
+  fill(scenery, kerbRed, "#dc2626");
+  fill(scenery, kerbWhite, "#f5f5f5");
   scenery.fillStyle = "#262a30";
   scenery.fill(road, "evenodd");
-  scenery.fillStyle = "#1c417d";
-  scenery.fill(polygon(wet));
-  stroke(center, "#d4d7dc", 0.15, [2.4, 2.4]);
-
-  const [x, y, heading] = track.start;
-  scenery.save();
-  scenery.translate(x, y);
-  scenery.rotate(heading);
-  const cell = track.road_width / 12;
-  for (let row = 0; row < 2; row += 1) {
-    for (let col = 0; col < 12; col += 1) {
-      scenery.fillStyle = (row + col) % 2 ? "#161b22" : "#f5f5f5";
-      scenery.fillRect((row - 1) * cell, (col - 6) * cell, cell, cell);
+  const wet = [];
+  const wetRight = [];
+  for (let i = 0; i < track.center.length; i += 1) {
+    const s = i * track.sample_interval;
+    const inWet = wetStart <= wetEnd ? s >= wetStart && s <= wetEnd : s >= wetStart || s <= wetEnd;
+    if (inWet) {
+      wet.push(track.kerb_left[i]);
+      wetRight.push(track.kerb_right[i]);
     }
   }
-  scenery.restore();
+  if (wet.length > 1) fill(scenery, polygon(wet.concat(wetRight.reverse())), "rgba(28, 65, 125, 0.745098)");
+  stroke(scenery, center, "#ebebeb", 2 / 12);
+  stroke(scenery, startStripe, "#fff", 4 / 12);
+}
+
+// Convert the desktop renderer's minimum stroke sizes at its 12 px/m reference scale.
+const DESKTOP_PIXEL = 1 / 12;
+const sides = [-1, 1];
+
+function segment(x1, y1, x2, y2) {
+  const path = new Path2D();
+  path.moveTo(x1, y1);
+  path.lineTo(x2, y2);
+  return path;
+}
+
+function box(x1, x2, y1, y2) {
+  const path = new Path2D();
+  path.rect(x1, y1, x2 - x1, y2 - y1);
+  return path;
+}
+
+function circle(radius) {
+  const path = new Path2D();
+  path.arc(0, 0, radius, 0, 2 * Math.PI);
+  return path;
+}
+
+const conePaths = new Map();
+const coneBase = box(-0.25, 0.25, -0.25, 0.25);
+const coneSkid = segment(-1.2, 0, 0, 0);
+const coneHalfLength = 0.35;
+const coneHalfBase = 0.25;
+const knockedBody = polygon([
+  [-coneHalfLength, -coneHalfBase], [coneHalfLength * 0.7, -0.125],
+  [coneHalfLength * 0.9, 0], [coneHalfLength * 0.7, 0.125], [-coneHalfLength, coneHalfBase],
+]);
+const knockedBase = segment(-coneHalfLength * 1.05, -coneHalfBase * 1.15,
+  -coneHalfLength * 1.05, coneHalfBase * 1.15);
+const knockedBands = new Path2D();
+for (const [fraction, width] of [[0.28, 0.16], [0.62, 0.14]]) {
+  const x = (2 * fraction - 1) * coneHalfLength;
+  const dx = width * coneHalfLength;
+  const y = coneHalfBase * (1 - 0.7 * fraction);
+  appendPath(knockedBands, [[x - dx, -y], [x + dx, -y * 0.88], [x + dx, y * 0.88], [x - dx, y]], true);
+}
+
+function uprightConePaths(radius) {
+  const body = Math.max(3, Math.floor(radius * 12));
+  const ring = pixels => circle((pixels - 0.5) * DESKTOP_PIXEL);
+  const inner = Math.floor(body * 0.44);
+  return {
+    body: circle(body * DESKTOP_PIXEL),
+    outerRing: ring(Math.max(2, Math.floor(body * 0.72))),
+    innerRing: inner > 1 ? ring(inner) : null,
+    collar: circle(Math.max(1, Math.floor(body * 0.28)) * DESKTOP_PIXEL),
+    apex: body >= 5 ? circle(Math.max(1, Math.floor(body * 0.12)) * DESKTOP_PIXEL) : null,
+  };
 }
 
 function drawCone([x, y, radius, down, angle]) {
@@ -759,83 +928,141 @@ function drawCone([x, y, radius, down, angle]) {
   ctx.translate(x, y);
   if (down) {
     ctx.rotate(angle);
-    ctx.fillStyle = "#f97316";
-    ctx.fillRect(-radius, -radius * 0.6, 3 * radius, 1.2 * radius);
-    ctx.fillStyle = "#fff4df";
-    ctx.fillRect(radius * 0.6, -radius * 0.6, radius * 0.5, 1.2 * radius);
+    stroke(ctx, coneSkid, "rgba(35, 38, 42, 0.627451)", 2 * DESKTOP_PIXEL);
+    stroke(ctx, knockedBase, "#1c1c1e", 3 * DESKTOP_PIXEL);
+    fill(ctx, knockedBody, "#ff5a00");
+    fill(ctx, knockedBands, "#f5f5fa");
+    stroke(ctx, knockedBody, "#b43200", DESKTOP_PIXEL);
   } else {
-    ctx.fillStyle = "#171a20";
-    ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-    ctx.fillStyle = "#ff5a00";
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.9, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.fillStyle = "#fff4df";
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.42, 0, 2 * Math.PI);
-    ctx.fill();
+    if (!conePaths.has(radius)) conePaths.set(radius, uprightConePaths(radius));
+    const { body, outerRing, innerRing, collar, apex } = conePaths.get(radius);
+    fill(ctx, coneBase, "#1c1c1e");
+    stroke(ctx, coneBase, "#37373c", DESKTOP_PIXEL);
+    fill(ctx, body, "#ff5a00");
+    stroke(ctx, outerRing, "#f5f5fa", DESKTOP_PIXEL);
+    if (innerRing) stroke(ctx, innerRing, "#f5f5fa", DESKTOP_PIXEL);
+    fill(ctx, collar, "#be3c00");
+    if (apex) fill(ctx, apex, "#822300");
   }
   ctx.restore();
+}
+
+function makeCarPaths({ car_size: [length, width], axles: [front, rear] }) {
+  const halfWidth = width / 2;
+  const hubOffset = width * 0.49;
+  const wishbones = new Path2D();
+  for (const side of sides) {
+    appendPath(wishbones, [
+      [front + 0.22, side * 0.28], [front, side * hubOffset], [front - 0.22, side * 0.30],
+    ], false);
+  }
+  const left = [
+    [front + 0.65, 0.22], [front + 0.30, 0.28], [front - 0.35, 0.30],
+    [front - 0.50, halfWidth * 0.78], [-rear + 0.35, halfWidth * 0.78],
+    [-rear - 0.25, halfWidth * 0.50], [-rear - 0.65, halfWidth * 0.35],
+  ];
+  const chassis = polygon([[front + 0.85, 0], ...left, ...left.slice().reverse().map(([x, y]) => [x, -y])]);
+  const beamStart = (front - rear + length) / 2;
+  const arrowTip = 0.95 - 0.26 * Math.cos(0.40);
+  const arrowHalfWidth = 0.26 * Math.sin(0.40);
+  const wheels = [];
+  for (const [axle, tireWidth, steerable] of [[front, 0.32, true], [-rear, 0.34, false]]) {
+    const tire = box(-0.35, 0.35, -tireWidth / 2, tireWidth / 2);
+    const rim = box(-0.35 * 0.52, 0.35 * 0.52, -tireWidth * 0.23, tireWidth * 0.23);
+    for (const side of sides) {
+      const offset = -side * (tireWidth * 0.39 - 0.02);
+      wheels.push({
+        axle, lateral: side * hubOffset, steerable, tire, rim,
+        caliper: box(-0.35 * 0.22, 0.35 * 0.22, offset - tireWidth * 0.11, offset + tireWidth * 0.11),
+      });
+    }
+  }
+  return {
+    wishbones, chassis, wheels,
+    frontWing: box(front + 0.68, front + 0.85, -halfWidth * 0.95, halfWidth * 0.95),
+    rearWing: box(-rear - 0.78, -rear - 0.55, -halfWidth * 1.02, halfWidth * 1.02),
+    stripe: box(-rear - 0.55, front + 0.80, -0.07, 0.07),
+    cockpit: box(-rear + 0.55, front - 0.05, -0.21, 0.21),
+    highlight: box(-rear + 0.50, front - 0.02, 0.05, 0.17),
+    lug: circle(DESKTOP_PIXEL),
+    arrowShaft: segment(0, 0, 0.95, 0),
+    arrowHead: polygon([[0.95, 0], [arrowTip, arrowHalfWidth], [arrowTip, -arrowHalfWidth]]),
+    headlight: polygon([[beamStart, 0], [beamStart + 15, 4], [beamStart + 15, -4]]),
+  };
 }
 
 function drawCar([x, y, heading, steering]) {
-  const [length, width] = track.car_size;
+  const car = carPaths;
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(heading);
-  ctx.fillStyle = "#171a20";
-  for (const axle of [-1.3, 1.3]) {
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.translate(axle, side * width * 0.48);
-      if (axle > 0) ctx.rotate(steering);
-      ctx.fillRect(-0.35, -0.14, 0.7, 0.28);
-      ctx.restore();
+  stroke(ctx, car.wishbones, "#414650", DESKTOP_PIXEL);
+  fill(ctx, car.frontWing, "#1c1e24");
+  stroke(ctx, car.frontWing, "#e62a2a", DESKTOP_PIXEL);
+  fill(ctx, car.rearWing, "#14161c");
+  stroke(ctx, car.rearWing, "#f0f0f5", DESKTOP_PIXEL);
+  fill(ctx, car.chassis, "#e12424");
+  stroke(ctx, car.chassis, "#fff", DESKTOP_PIXEL);
+  fill(ctx, car.stripe, "#fafaff");
+  fill(ctx, car.cockpit, "#121822");
+  fill(ctx, car.highlight, "#2d415a");
+  for (const wheel of car.wheels) {
+    ctx.save();
+    ctx.translate(wheel.axle, wheel.lateral);
+    if (wheel.steerable) ctx.rotate(steering);
+    fill(ctx, wheel.tire, "#141414");
+    stroke(ctx, wheel.tire, "#2d3037", DESKTOP_PIXEL);
+    fill(ctx, wheel.rim, "#d7dce6");
+    stroke(ctx, wheel.rim, "#a0a5af", DESKTOP_PIXEL);
+    fill(ctx, wheel.caliper, "#ff2828");
+    fill(ctx, car.lug, "#282a30");
+    if (wheel.steerable) {
+      stroke(ctx, car.arrowShaft, "#ffe100", 2 * DESKTOP_PIXEL);
+      fill(ctx, car.arrowHead, "#ffeb00");
     }
+    ctx.restore();
   }
-  ctx.beginPath();
-  ctx.roundRect(-length / 2, -width / 2, length, width, 0.3);
-  ctx.fillStyle = "#2563eb";
-  ctx.fill();
-  ctx.strokeStyle = "#bfdbfe";
-  ctx.lineWidth = 0.08;
-  ctx.stroke();
-  ctx.fillStyle = "#152a46";
-  ctx.fillRect(-0.55, -width * 0.36, 1.35, width * 0.72);
-  ctx.fillStyle = "#f1f5f9";
-  ctx.fillRect(length / 2 - 0.18, -width * 0.38, 0.12, width * 0.76);
+  fill(ctx, car.headlight, "rgba(255, 255, 200, 0.117647)");
   ctx.restore();
 }
 
-function draw(delta) {
+function followCamera(steps) {
+  const [x, y] = frame.car;
+  const snap = Math.hypot(x - camera[0], y - camera[1]) > 20;
+  const follow = snap ? 1 : 1 - 0.85 ** steps;
+  camera[0] += (x - camera[0]) * follow;
+  camera[1] += (y - camera[1]) * follow;
+}
+
+function draw(force = false) {
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
   const width = Math.round(canvas.clientWidth * ratio);
-  const height = Math.round(canvas.clientHeight * ratio);
+  const height = Math.round(width * 9 / 16);
   if (!width || !height) return;
-  if (canvas.width !== width || canvas.height !== height) {
+  const resized = canvas.width !== width || canvas.height !== height;
+  if (!force && !resized) return;
+  if (resized) {
     canvas.width = width;
     canvas.height = height;
   }
 
-  const [x, y] = frame.car;
-  const follow = 1 - Math.pow(0.85, delta / PHYSICS_MS);
-  camera[0] += (x - camera[0]) * follow;
-  camera[1] += (y - camera[1]) * follow;
-  const scale = width / 106;
+  const scale = width / VIEW_WIDTH;
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = GRASS;
   ctx.fillRect(0, 0, width, height);
-  const viewLeft = camera[0] - width / (2 * scale);
-  const viewTop = camera[1] + height / (2 * scale);
+  const halfWidth = VIEW_WIDTH / 2;
+  const halfHeight = height / (2 * scale);
+  const viewLeft = camera[0] - halfWidth;
+  const viewTop = camera[1] + halfHeight;
   ctx.drawImage(world,
     (worldBounds.left - viewLeft) * scale, (viewTop - worldBounds.top) * scale,
     world.width * scale / RASTER_SCALE, world.height * scale / RASTER_SCALE,
   );
   ctx.setTransform(scale, 0, 0, -scale, -viewLeft * scale, viewTop * scale);
   for (const cone of frame.cones) {
-    if (Math.abs(cone[0] - camera[0]) < width / (2 * scale) + 1 &&
-        Math.abs(cone[1] - camera[1]) < height / (2 * scale) + 1) drawCone(cone);
+    if (Math.abs(cone[0] - camera[0]) < halfWidth + 2 &&
+        Math.abs(cone[1] - camera[1]) < halfHeight + 2) drawCone(cone);
   }
   drawCar(frame.car);
 }
@@ -844,8 +1071,11 @@ function updateFrame() {
   frame = JSON.parse(game.frame());
   const penalty = frame.penalty_time ? ` (+${frame.penalty_time.toFixed(2)} s)` : "";
   time.textContent = `${frame.adjusted_time.toFixed(2)} s${penalty}`;
-  const speedLabel = `${Math.round(frame.speed_kmh)} km/h${frame.gear === "R" ? " · R" : ""}`;
-  speed.textContent = speedLabel;
+  speed.textContent = `${Math.round(frame.speed_kmh)} km/h`;
+  gear.textContent = frame.gear;
+  progress.value = frame.progress * 100;
+  const surface = frame.off_track ? "off" : frame.surface;
+  if (telemetry.dataset.surface !== surface) telemetry.dataset.surface = surface;
   cones.textContent = frame.cones_hit;
   offTrack.textContent = `${frame.off_track_seconds.toFixed(2)} s`;
   offTrack.classList.toggle("off-track", frame.off_track);
@@ -854,23 +1084,41 @@ function updateFrame() {
 function retainLap() {
   const serialized = game.record();
   if (!serialized) return;
-  window.apexLastLap = JSON.parse(serialized);
+  const lap = window.apexLastLap = JSON.parse(serialized);
+  const eligible = savingAvailable && saveToggle.checked && hasDrivingInput(lap);
+  const nickname = eligible ? cleanNickname() : "";
+  const entry = lastResult = {
+    lap, nickname: NICKNAME_RULE.test(nickname) ? nickname : null,
+    waitingForSave: eligible, saving: false,
+  };
+  const score = lap.result;
+  const labels = {
+    lap: "Lap finished",
+    barrier: "Hit the barrier",
+    off_track: score.off_track_seconds >= 3 ? "Off the track for 3 seconds" : "Left the track",
+    step_limit: "Time limit",
+    restart: "Race restarted",
+  };
+  sheetOutcome.textContent = resultReason.textContent = labels[score.reason];
+  sheetAdjusted.textContent = resultTime.textContent = `${score.adjusted_time.toFixed(2)} s`;
+  sheetTime.textContent = `${score.raw_time.toFixed(2)} s`;
+  sheetCones.textContent = score.cones_hit;
+  sheetOffTrack.textContent = `${score.off_track_seconds.toFixed(2)} s`;
+  resultDetail.textContent = `${sheetTime.textContent} lap time · ${score.cones_hit} cones hit · ${sheetOffTrack.textContent} off track`;
   download.disabled = false;
-  saveLap(window.apexLastLap);
+  timingSheet.hidden = false;
+  if (eligible) sendLap(entry);
+  else showLapSave(entry, "Not saved");
+  return lap;
 }
 
 function finishRace() {
-  retainLap();
-  finished = true;
   status.stage = "finished";
-  const lap = window.apexLastLap.result;
-  const labels = {
-    lap: "Lap complete",
-    barrier: "Barrier crash",
-    off_track: "Run ended off track",
-    step_limit: "Time limit reached",
-  };
-  result.textContent = `${labels[lap.reason]} · ${lap.adjusted_time.toFixed(2)} s adjusted`;
+  resultRemaining = RESULT_MS;
+  clearDriveInput();
+  status.lapsCompleted += 1;
+  const { result: lap } = retainLap();
+  updateResultCountdown();
   if (lap.finished && (bestLap === null || lap.adjusted_time < bestLap)) showBestLap(lap.adjusted_time);
 }
 
@@ -880,22 +1128,124 @@ function randomSeed() {
 
 function startRace(seed) {
   const wet = JSON.parse(game.reset(seed));
-  held.clear();
-  finished = false;
-  lastFrame = null;
-  elapsedPhysics = 0;
+  clearDriveInput();
+  resetRaceClock();
   status.stage = "ready";
-  result.textContent = autodrive ? "Autodrive on" : "";
   updateFrame();
   camera = frame.car.slice(0, 2);
   paintScenery(wet);
+  draw(true);
+}
+
+function canAdvanceRace() {
+  return playing && walkthrough.hidden && !document.hidden;
+}
+
+function resetRaceClock() {
+  lastFrame = null;
+  elapsedPhysics = 0;
+}
+
+function driveMask() {
+  let mask = 0;
+  for (const key of held) mask |= bindings.get(key);
+  return mask;
+}
+
+function clearDriveInput() {
+  held.clear();
+  sampledMask = 0;
+  inputChanges.length = 0;
+  inputHead = 0;
+}
+
+function queueDriveInput(at) {
+  if (status.stage !== "driving") return;
+  const mask = driveMask();
+  if (mask !== (inputChanges.at(-1)?.mask ?? sampledMask)) inputChanges.push({ at, mask });
+}
+
+function sampleDriveInput(at) {
+  let pressed = 0;
+  while (inputHead < inputChanges.length && inputChanges[inputHead].at <= at + 1e-6) {
+    const { mask } = inputChanges[inputHead++];
+    pressed |= mask & ~sampledMask;
+    sampledMask = mask;
+  }
+  if (inputHead === inputChanges.length) {
+    inputChanges.length = 0;
+    inputHead = 0;
+  }
+  // Preserve a tap delivered between two 20 ms samples for one tick.
+  return sampledMask | pressed;
+}
+
+function setLamps(count, label) {
+  if (litLamps !== count) {
+    for (let i = 0; i < lamps.length; i += 1) lamps[i].classList.toggle("on", i < count);
+    litLamps = count;
+  }
+  if (lightsLabel.textContent !== label) lightsLabel.textContent = label;
+}
+
+function showGo() {
+  status.stage = "driving";
+  sampledMask = driveMask();
+  goRemaining = GO_MS;
+  setLamps(0, "Go");
+}
+
+function beginStartLights() {
+  if (reducedMotion.matches) {
+    showGo();
+    return;
+  }
+  status.stage = "lights";
+  lightsElapsed = 0;
+  goRemaining = 0;
+  setLamps(1, "Ready");
+}
+
+function updateResultCountdown() {
+  const label = resultRemaining > 0 ? `Next race in ${Math.ceil(resultRemaining / 1000)}` : "Next race after saving";
+  if (resultCountdown.textContent !== label) resultCountdown.textContent = label;
+}
+
+function syncRaceOverlays(active) {
+  const showResult = active && status.stage === "finished";
+  const showLights = active && (status.stage === "lights" || (status.stage === "driving" && goRemaining > 0));
+  if (resultOverlay.hidden === showResult) resultOverlay.hidden = !showResult;
+  if (startLights.hidden === showLights) startLights.hidden = !showLights;
+}
+
+function advanceResult() {
+  if (resultRemaining > 0 || lastResult.waitingForSave) {
+    updateResultCountdown();
+    return;
+  }
+  resetToNewRace();
+}
+
+function resetToNewRace() {
+  const seed = randomSeed();
+  startRace(seed === game.seed ? (seed + 1) >>> 0 : seed);
+  beginStartLights();
+  syncRaceOverlays(true);
 }
 
 function restartRace() {
-  if (restart.disabled) return;
+  if (restart.disabled || !canAdvanceRace()) return;
   try {
-    if (!finished) retainLap();
-    startRace(randomSeed());
+    if (status.stage === "finished") {
+      resultRemaining = 0;
+      advanceResult();
+    } else if (status.stage === "driving" && (goRemaining === 0 || frame.adjusted_time > 0)) {
+      // A repeated restart during Go must not reset the just-created, untouched race.
+      retainLap();
+      resetToNewRace();
+    } else {
+      return;
+    }
     canvas.focus({ preventScroll: true });
   } catch (error) {
     fail(error);
@@ -921,30 +1271,61 @@ function updateDiagnostics(now) {
 function animate(now) {
   if (status.stage === "error") return;
   try {
-    // Limit catch-up after a stall. Every simulated step still advances exactly 20 ms.
-    const delta = lastFrame === null ? 0 : Math.min(now - lastFrame, 100);
-    lastFrame = now;
-    if (playing && !document.hidden && !finished) {
-      let mask = 0;
-      for (const key of held) mask |= bindings.get(key);
-      elapsedPhysics += delta;
-      let advanced = false;
-      while (elapsedPhysics >= PHYSICS_MS && !finished) {
-        const start = performance.now();
-        const ended = game.step(mask, autodrive);
-        stepTimes.push(performance.now() - start);
-        elapsedPhysics -= PHYSICS_MS;
-        advanced = true;
-        if (ended) finishRace();
-      }
-      if (advanced) updateFrame();
+    const active = canAdvanceRace();
+    if (active && lastFrame === null && status.stage === "driving") {
+      // Resume from current held keys, with no queued input from before the pause.
+      sampledMask = driveMask();
+      inputChanges.length = 0;
+      inputHead = 0;
     }
-    draw(delta);
+    const delta = active && lastFrame !== null ? Math.max(0, now - lastFrame) : 0;
+    lastFrame = active ? now : null;
+    let advanced = 0;
+    if (active) {
+      if (status.stage === "ready") beginStartLights();
+      else if (status.stage === "lights") {
+        lightsElapsed += delta;
+        const count = 1 + Math.floor(lightsElapsed / LAMP_MS);
+        if (count > lamps.length) showGo();
+        else setLamps(count, "Ready");
+      } else if (status.stage === "finished") {
+        resultRemaining = Math.max(0, resultRemaining - delta);
+        advanceResult();
+      } else if (status.stage === "driving") {
+        goRemaining = Math.max(0, goRemaining - delta);
+        advanced = advancePhysics(now, delta);
+      }
+    }
+    syncRaceOverlays(active);
+    draw(advanced > 0);
     updateDiagnostics(now);
     requestAnimationFrame(animate);
   } catch (error) {
     fail(error);
   }
+}
+
+function advancePhysics(now, delta) {
+  // Limit work per render after a stall, carrying the full visible-time debt to later frames.
+  elapsedPhysics += delta;
+  let steps = 0;
+  let ended = false;
+  while (elapsedPhysics >= PHYSICS_MS - 1e-6 && steps < MAX_STEPS_PER_FRAME && !ended) {
+    elapsedPhysics -= PHYSICS_MS;
+    const mask = sampleDriveInput(now - elapsedPhysics);
+    const start = performance.now();
+    ended = game.step(mask, autodrive);
+    stepTimes.push(performance.now() - start);
+    steps += 1;
+  }
+  if (steps) {
+    simulatedSteps += steps;
+    status.simSeconds = simulatedSteps * PHYSICS_MS / 1000;
+    updateFrame();
+    followCamera(steps);
+    if (ended) finishRace();
+  }
+  return steps;
 }
 
 function readStored(key) {
@@ -971,30 +1352,10 @@ function store(key, value) {
   }
 }
 
-// Walkthrough: explains the game while Python loads, then holds the race until the visitor starts it.
+// Race briefing: one screen that explains the game while Python loads, then holds the race until the visitor starts it.
 
 function setMode(mode) {
   walkthrough.dataset.mode = mode;
-  if (mode !== "full") clearTimeout(advanceTimer);
-}
-
-function showCard(index, { manual = false } = {}) {
-  currentCard = Math.min(Math.max(index, 0), cards.length - 1);
-  cards.forEach((card, i) => card.classList.toggle("is-current", i === currentCard));
-  stepButtons.forEach((button, i) => {
-    if (i === currentCard) button.setAttribute("aria-current", "step");
-    else button.removeAttribute("aria-current");
-  });
-  const focused = document.activeElement;
-  back.disabled = currentCard === 0;
-  next.disabled = currentCard === cards.length - 1;
-  if (focused?.disabled) (startButton.disabled ? stepButtons[currentCard] : startButton).focus();
-
-  if (manual) autoAdvance = false;
-  clearTimeout(advanceTimer);
-  if (autoAdvance && walkthrough.dataset.mode === "full" && currentCard < cards.length - 1) {
-    advanceTimer = setTimeout(() => showCard(currentCard + 1), CARD_SECONDS * 1000);
-  }
 }
 
 function showLoadStage(stage) {
@@ -1023,7 +1384,6 @@ function beginDriving() {
     return;
   }
   if (!autodrive) store(SEEN_KEY, "1");
-  clearTimeout(advanceTimer);
   walkthrough.hidden = true;
   howToPlay.hidden = false;
   restart.disabled = false;
@@ -1037,7 +1397,7 @@ function beginDriving() {
 function openHowToPlay() {
   playing = false;
   held.clear();
-  setMode("compact");
+  setMode("brief");
   walkthrough.dataset.phase = "paused";
   stageLabel.textContent = "Race paused";
   note.textContent = "The clock is stopped until you go back to the race.";
@@ -1052,16 +1412,22 @@ function showBestLap(seconds) {
   updateYouRow();
 }
 
+// The briefing's three-row tower: the two robots and the visitor's best lap, ordered by time.
 function updateYouRow() {
-  const timeCell = document.querySelector("#wt-you-time");
-  timeCell.textContent = `${bestLap.toFixed(1)} s`;
-  timeCell.classList.remove("is-empty");
-  let text = "Your best finished lap so far.";
+  document.querySelector("#wt-you-time").textContent = bestLap === null ? "–" : bestLap.toFixed(1);
+  let note = bestLap === null ? "no finished lap yet" : "your best lap";
   if (bestLapRank) {
     const { rank, of } = bestLapRank;
-    text += of ? ` Ranked #${rank} of ${formatCount(of)} finished laps.` : ` Ranked #${rank}.`;
+    note = of ? `#${rank} of ${formatCount(of)} finished laps` : `#${rank} on the leaderboard`;
   }
-  document.querySelector("#wt-you-note").textContent = text;
+  document.querySelector("#wt-you-note").textContent = note;
+  const timeOf = row => (row.id === "wt-you" ? bestLap ?? Infinity : Number(row.dataset.time));
+  [...document.querySelectorAll("#wt-tower li")]
+    .sort((a, b) => timeOf(a) - timeOf(b))
+    .forEach((row, index) => {
+      row.style.order = index;
+      row.querySelector(".wt-pos").textContent = timeOf(row) === Infinity ? "" : index + 1;
+    });
 }
 
 // Lap saving and the leaderboard. Everything here is off when there is no leaderboard URL.
@@ -1102,58 +1468,63 @@ function hasDrivingInput(lap) {
   return lap.commands.some(([steering, throttle, brake]) => steering !== 0 || throttle > 0 || brake > 0);
 }
 
-function saveLap(lap) {
-  if (!savingAvailable || !saveToggle.checked || savedLaps.has(lap) || !hasDrivingInput(lap)) return;
-  savedLaps.add(lap);
-  sendLap(lap);
+function showLapSave(entry, message, retry = null) {
+  if (entry !== lastResult) return;
+  resultSave.textContent = message;
+  if (retry) saveStatus.replaceChildren(message, " ", retry);
+  else saveStatus.textContent = message;
 }
 
-// Runs in the background; the race never waits for the network.
-async function sendLap(lap) {
-  const attempt = ++saveAttempt;
-  const show = (...parts) => {
-    if (attempt === saveAttempt) saveStatus.replaceChildren(...parts);
-  };
-  const nickname = cleanNickname();
-  show("Saving…");
+async function sendLap(entry) {
+  if (entry.saving) return;
+  entry.saving = true;
+  const { lap, nickname } = entry;
+  showLapSave(entry, "Saving…");
   let saved;
   try {
     const response = await fetch(`${leaderboardBase}/laps`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nickname: NICKNAME_RULE.test(nickname) ? nickname : null, lap }),
+      body: JSON.stringify({ nickname, lap }),
       signal: AbortSignal.timeout(15000),
     });
-    saved = await response.json().catch(() => ({}));
+    const receipt = await response.json().catch(() => null);
     // The Worker's own message explains refused laps (bad name, rate limit); server faults get the plain line.
-    if (!response.ok) saved = { error: response.status < 500 ? saved.error ?? "" : "" };
+    saved = response.ok && receipt?.id
+      ? receipt
+      : { error: response.status < 500 ? receipt?.error ?? "" : "" };
   } catch {
     saved = { error: "" };
   }
+  entry.saving = false;
+  entry.waitingForSave = false;
   if ("error" in saved) {
     const retry = document.createElement("button");
     retry.type = "button";
     retry.textContent = "Retry";
-    retry.addEventListener("click", () => sendLap(lap));
-    show(`Could not save this lap.${saved.error ? ` ${saved.error}` : ""}`, retry);
+    retry.addEventListener("click", () => sendLap(entry));
+    showLapSave(entry, `Could not save this lap.${saved.error ? ` ${saved.error}` : ""}`, retry);
     return;
   }
 
   const { finished, adjusted_time: adjustedTime, raw_time: rawTime } = lap.result;
   if (finished && (!bestSavedLap || adjustedTime < bestSavedLap.adjusted_time)) {
-    bestSavedLap = { nickname: NICKNAME_RULE.test(nickname) ? nickname : "anonymous", adjusted_time: adjustedTime, raw_time: rawTime };
+    bestSavedLap = { nickname: nickname ?? "anonymous", adjusted_time: adjustedTime, raw_time: rawTime };
     store(BEST_KEY, JSON.stringify(bestSavedLap));
   }
-  await refreshLeaderboard();
+  // The POST acknowledgement opens the restart gate. Refresh ranking separately.
   if (!finished || !saved.rank) {
-    show("Saved. Only finished laps are ranked.");
+    showLapSave(entry, "Saved. Only finished laps are ranked.");
+    void refreshLeaderboard();
     return;
   }
+  showLapSave(entry, `Saved · you are #${saved.rank}`);
+  await refreshLeaderboard();
   if (adjustedTime === bestLap) {
     bestLapRank = { rank: saved.rank, of: finishedLaps };
     updateYouRow();
   }
-  show(finishedLaps
+  showLapSave(entry, finishedLaps
     ? `Saved · you are #${saved.rank} of ${formatCount(finishedLaps)} finished laps`
     : `Saved · you are #${saved.rank}`);
 }
@@ -1196,7 +1567,9 @@ function robotRow(robot) {
   const row = document.createElement("tr");
   row.className = "lb-robot";
   const name = rowName(robot.name, "Robot");
-  name.append(tableCell("small", "Average lap in my whitepaper"));
+  const method = tableCell("small", "average lap");
+  method.prepend(tableCell("span", `${robot.method}, `, "lb-method"));
+  name.append(method);
   row.append(
     tableCell("td", "", "lb-rank"), name, tableCell("td", `${robot.time.toFixed(1)} s`, "lb-num lb-time"),
     tableCell("td", "", "lb-num"), tableCell("td", "", "lb-num"), tableCell("td", "", "lb-num lb-date"),
@@ -1259,7 +1632,6 @@ function startLeaderboard() {
 
 function showError() {
   playing = false;
-  clearTimeout(advanceTimer);
   document.querySelector("#wt-error-title").textContent =
     loaded ? "The game stopped because of an error" : "The game could not load";
   document.querySelector("#wt-error-detail").textContent = `Details: ${status.error}`;
@@ -1273,11 +1645,17 @@ function syncKeyboardNote() {
 }
 
 window.addEventListener("keydown", event => {
-  if (!playing || restart.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (!canAdvanceRace() || event.altKey || event.ctrlKey || event.metaKey) return;
   const key = event.key.toLowerCase();
   if (bindings.has(key)) {
     event.preventDefault();
+    if (event.repeat || held.has(key)) return;
+    if (status.stage === "finished") {
+      restartRace();
+      return;
+    }
     held.add(key);
+    queueDriveInput(performance.now());
   } else if (key === "r" && !event.repeat) {
     event.preventDefault();
     restartRace();
@@ -1288,7 +1666,7 @@ window.addEventListener("keydown", event => {
   if (walkthrough.hidden || mode === "error" || event.altKey || event.ctrlKey || event.metaKey) return;
   const target = event.target instanceof Element ? event.target : null;
   if (target?.closest("input")) {
-    // Typing a name never moves the cards; Enter in the name field starts driving like a form.
+    // Enter in the name field starts driving, like submitting a form.
     if (event.key === "Enter" && target === nicknameInput && !startButton.disabled) {
       event.preventDefault();
       beginDriving();
@@ -1296,25 +1674,19 @@ window.addEventListener("keydown", event => {
     return;
   }
   const onControl = target?.closest("button, a, summary");
-  if ((event.key === "ArrowRight" || event.key === "ArrowLeft") && mode === "full") {
+  if ((event.key === "Enter" || event.key === " ") && !onControl && !event.repeat &&
+      !startButton.disabled && !noKeyboard.matches) {
     event.preventDefault();
-    showCard(currentCard + (event.key === "ArrowRight" ? 1 : -1), { manual: true });
-  } else if ((event.key === "Enter" || event.key === " ") && !onControl && !event.repeat) {
-    if (!startButton.disabled && !noKeyboard.matches) {
-      event.preventDefault();
-      beginDriving();
-    } else if (event.key === "Enter" && mode === "full") {
-      event.preventDefault();
-      showCard(currentCard + 1, { manual: true });
-    }
+    beginDriving();
   }
 });
-window.addEventListener("keyup", event => held.delete(event.key.toLowerCase()));
-window.addEventListener("blur", () => held.clear());
+window.addEventListener("keyup", event => {
+  if (held.delete(event.key.toLowerCase())) queueDriveInput(performance.now());
+});
+window.addEventListener("blur", clearDriveInput);
 document.addEventListener("visibilitychange", () => {
-  held.clear();
-  lastFrame = null;
-  elapsedPhysics = 0;
+  clearDriveInput();
+  resetRaceClock();
   statsStart = null;
   frames = 0;
   stepTimes = [];
@@ -1330,16 +1702,8 @@ download.addEventListener("click", () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-stepButtons.forEach((button, i) => button.addEventListener("click", () => showCard(i, { manual: true })));
-back.addEventListener("click", () => showCard(currentCard - 1, { manual: true }));
-next.addEventListener("click", () => showCard(currentCard + 1, { manual: true }));
 startButton.addEventListener("click", beginDriving);
 howToPlay.addEventListener("click", openHowToPlay);
-document.querySelector("#wt-show-all").addEventListener("click", () => {
-  setMode("full");
-  showCard(0, { manual: true });
-  stepButtons[0].focus();
-});
 document.querySelector("#wt-retry").addEventListener("click", () => location.reload());
 nicknameInput.addEventListener("change", checkNickname);
 nicknameInput.addEventListener("input", () => {
@@ -1347,11 +1711,6 @@ nicknameInput.addEventListener("input", () => {
 });
 saveToggle.addEventListener("change", () => store(SAVE_KEY, saveToggle.checked ? "1" : "0"));
 noKeyboard.addEventListener("change", syncKeyboardNote);
-reducedMotion.addEventListener("change", () => {
-  if (!reducedMotion.matches) return;
-  autoAdvance = false;
-  clearTimeout(advanceTimer);
-});
 
 async function loadGame() {
   const seedValue = query.get("seed");
@@ -1379,7 +1738,6 @@ async function loadGame() {
   game = pyodide.runPython("from apex_browser import BrowserGame; BrowserGame()");
   setTrack(JSON.parse(game.track()));
   startRace(seed);
-  draw(0);
   status.loadSeconds = (performance.now() - started) / 1000;
   clearInterval(loadClock);
   requestAnimationFrame(animate);
@@ -1387,8 +1745,8 @@ async function loadGame() {
 }
 
 syncKeyboardNote();
-setMode(readStored(SEEN_KEY) === "1" ? "compact" : "full");
-showCard(0);
+setMode("brief");
+if (readStored(SEEN_KEY) === "1") note.textContent = "This visit should load in a few seconds.";
 showLoadStage("runtime");
 startLeaderboard();
 loadGame().catch(fail);

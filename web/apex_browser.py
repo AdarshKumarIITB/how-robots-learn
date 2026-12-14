@@ -9,6 +9,7 @@ import numpy as np
 
 from game.dynamics.bicycle_model import VehicleCommand
 from game.env.racecar_env import RacecarGymEnv
+from game.env.surface import SurfaceType
 
 SCHEMA_VERSION = 1
 SETTINGS = {"dt": 0.02, "max_steps": 10000, "max_off_track_steps": 150}
@@ -38,7 +39,7 @@ def track_geometry(env):
     length = np.hypot(dx, dy)
     normal = np.column_stack((-dy / length, dx / length))
     edge = normal * track.half_width
-    left, right = center + edge, center - edge
+    kerb = normal * (track.half_width + track.kerb_width)
 
     sand_start, sand_end = env.surface_field.sand_s_range
     in_sand = (distance >= sand_start) & (distance <= sand_end)
@@ -52,14 +53,15 @@ def track_geometry(env):
     sand_outer = offset_right(sand_width[:, None])
     return {
         "center": center.tolist(),
-        "left": left.tolist(),
-        "right": right.tolist(),
+        "left": (center + edge).tolist(),
+        "right": (center - edge).tolist(),
+        "kerb_left": (center + kerb).tolist(),
+        "kerb_right": (center - kerb).tolist(),
+        "sample_interval": track.total_length / len(distance),
         "barriers": [track._barrier_left_poly.tolist(), track._barrier_right_poly.tolist()],
         "sand": np.vstack((sand_inner, sand_outer[::-1])).tolist(),
-        "kerb_width": track.kerb_width,
-        "road_width": track.width,
-        "start": list(track.to_cartesian(0, 0)),
         "car_size": [env.params.length, env.params.width],
+        "axles": [env.params.lf, env.params.lr],
     }
 
 
@@ -99,12 +101,7 @@ class BrowserGame:
         self.commands = []
         self.info = None
         self.reason = ""
-        wet_start, wet_end = self.env.surface_field.wet_s_range
-        track = self.env.track
-        distances = np.linspace(wet_start, wet_end, max(2, math.ceil(wet_end - wet_start) + 1))
-        left = [track.to_cartesian(s, track.half_width)[:2] for s in distances]
-        right = [track.to_cartesian(s, -track.half_width)[:2] for s in reversed(distances)]
-        return json.dumps(left + right)
+        return json.dumps(self.env.surface_field.wet_s_range)
 
     def step(self, key_mask, autodrive):
         state = self.env.model.state
@@ -122,7 +119,10 @@ class BrowserGame:
 
     def frame(self):
         state = self.env.model.state
-        info = self.info
+        surface_type = self.env._latest_surface.surface_type
+        off_track = surface_type in (SurfaceType.GRASS, SurfaceType.SAND)
+        surface = "off-track" if off_track else "wet" if surface_type == SurfaceType.WET_PATCH else "dry"
+        progress = self.env.cumulative_progress / self.env.track.total_length
         return json.dumps({
             "car": [state.x, state.y, state.psi, state.delta],
             "gear": self.env.model.gear,
@@ -130,7 +130,9 @@ class BrowserGame:
             "adjusted_time": self.env.timing.adjusted_time,
             "penalty_time": self.env.timing.penalty_time,
             "cones_hit": self.env.cone_hits,
-            "off_track": bool(info and info["off_track"]),
+            "progress": max(0.0, min(1.0, progress)),
+            "surface": surface,
+            "off_track": off_track,
             "off_track_seconds": self.env.timing.off_track_points / self.env.timing.config.points_per_off_track_second,
             "cones": [
                 [*cone.pos, cone.radius, cone.is_dislodged, cone.knock_angle]
